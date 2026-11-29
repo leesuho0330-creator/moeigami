@@ -664,6 +664,31 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important}
   }
+
+  /* ============ 주휴수당 · 결과 카드 저장 ============ */
+  .holiday-box{margin-top:9px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+  .holiday-box p{margin:0;font-size:11px;line-height:1.55;color:var(--muted-2)}
+  .holiday-box p + p{margin-top:5px}
+  .holiday-box b{color:var(--text)}
+  .holiday-warn{margin-top:7px !important;font-size:11px !important;line-height:1.55 !important;color:#ffcf9a !important;background:rgba(255,170,90,.08);border:1px solid rgba(255,170,90,.25);border-radius:8px;padding:7px 9px}
+  .holiday-ok{margin-top:7px !important;font-size:11px !important;line-height:1.55 !important;color:#8ff0c4 !important;background:rgba(90,210,160,.08);border:1px solid rgba(90,210,160,.22);border-radius:8px;padding:7px 9px}
+  .bd-row[hidden]{display:none !important}
+  .bd-row.holiday .k i{background:#ffd98a}
+  .bd-row.holiday .v{color:#ffd98a}
+  .monthly{margin-top:11px;padding:11px 12px;border:1px solid rgba(232,200,138,.28);border-radius:11px;background:linear-gradient(140deg,rgba(232,200,138,.10),rgba(232,200,138,.02))}
+  .monthly .t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#f0dcb4;margin-bottom:7px;text-transform:uppercase}
+  .monthly .t em{font-style:normal;font-size:10px;color:var(--muted-2);font-weight:500;letter-spacing:0;text-transform:none}
+  .monthly .m-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);padding:2px 0}
+  .monthly .m-row b{font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+  .card-save{width:100%;margin-top:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  #cardModal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px;background:rgba(3,7,6,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #cardModal.on{display:grid}
+  .card-modal{position:relative;width:100%;max-width:400px;text-align:center}
+  .card-modal img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;border:1px solid rgba(232,200,138,.35);box-shadow:0 26px 60px -22px #000;display:block;margin:0 auto;background:#04100c}
+  .card-modal p{font-size:11.5px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+  .card-modal .row{display:flex;gap:8px;margin-top:11px;justify-content:center;flex-wrap:wrap}
+  .card-modal .btn{text-decoration:none}
+  .card-close{position:absolute;top:-6px;right:-4px;width:34px;height:34px;border-radius:99px;border:1px solid var(--line-strong);background:rgba(10,18,14,.92);color:#fff;font-size:15px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -778,6 +803,19 @@
             </div>
           </div>
 
+          <div class="field">
+            <div class="field-label">주휴수당 <span class="hint">주 15시간 이상 근무 시</span></div>
+            <div class="segmented" id="holidayGroup" role="group" aria-label="주휴수당 포함 여부">
+              <button type="button" class="seg-btn" data-holiday="0" aria-pressed="true">제외</button>
+              <button type="button" class="seg-btn" data-holiday="1" aria-pressed="false">포함 <span class="rate">주 15h+</span></button>
+            </div>
+            <div class="holiday-box" id="holidayBox" hidden>
+              <p>이 기록의 근무시간을 <b>1주 근무시간</b>으로 보고 계산합니다. 정기알바라면 한 주 전체 근무를 기록해 주세요.</p>
+              <p>주 15시간 이상이면 시급 × 8시간 × (주 근무시간 ÷ 40)만큼 주 1회 붙습니다.</p>
+              <p id="holidayHint"></p>
+            </div>
+          </div>
+
           <div class="form-foot">
             <button class="btn btn-primary" type="submit">기록 추가하기</button>
             <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
@@ -836,6 +874,7 @@
 
         <div class="breakdown">
           <div class="bd-row"><span class="k"><i></i>총 지급액</span><span class="v num" id="bdGross">0원</span></div>
+          <div class="bd-row holiday" id="bdHolidayRow" hidden><span class="k"><i></i>주휴수당</span><span class="v num" id="bdHoliday">+0원</span></div>
           <div class="bd-row"><span class="k"><i></i>공제</span><span class="v minus num" id="bdDed">-0원</span></div>
           <div class="bd-row"><span class="k"><i></i>부대 비용</span><span class="v minus num" id="bdCost">-0원</span></div>
           <div class="bd-row total"><span class="k"><i></i>세후 순수익</span><span class="v num" id="bdNet">0원</span></div>
@@ -843,8 +882,18 @@
           <div class="bd-row"><span class="k"><i></i>작업 / 이동</span><span class="v num" id="bdSplit">0분 / 0분</span></div>
           <div class="bd-row"><span class="k"><i></i>표면 시급 대비</span><span class="v num" id="bdGap">0%</span></div>
         </div>
+        <div class="monthly" id="monthlyBox" hidden>
+          <div class="t">월 환산 <em>주 4.345주 기준</em></div>
+          <div class="m-row"><span>세전 월급</span><b class="num" id="mGross">0원</b></div>
+          <div class="m-row"><span>실수령 월급</span><b class="num" id="mNet">0원</b></div>
+        </div>
         <div class="insight" id="insight" hidden></div>
         <div class="idle-note" id="idleNote">표면 시급은 지급액을 작업 시간으로만 나눈 값입니다. 이동·준비 시간과 부대비용이 빠져 있어 실제보다 높게 보입니다.</div>
+
+        <button class="btn btn-primary card-save" id="saveCardBtn" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="12" cy="11" r="3.2"></circle><path d="M7 19l4.5-4 3 2.5L18 14"></path></svg>
+          결과 카드 이미지 저장
+        </button>
       </section>
 
       <section class="card" aria-labelledby="gradeGuideTitle">
@@ -925,6 +974,18 @@
   </footer>
 </main>
 
+<div id="cardModal" role="dialog" aria-modal="true" aria-label="결과 카드 이미지">
+  <div class="card-modal">
+    <button class="card-close" id="cardClose" type="button" aria-label="닫기">✕</button>
+    <img id="cardImg" alt="진짜 시급 결과 카드" src="" />
+    <p>이미지를 <b>길게 눌러 ‘사진에 저장’</b>하거나 아래 버튼으로 내려받으세요. 인스타 스토리·카톡 공유에 바로 붙여 넣을 수 있습니다.</p>
+    <div class="row">
+      <a class="btn btn-primary" id="cardDownload" download="진짜시급_카드.png" href="#">PNG 다운로드</a>
+      <button class="btn btn-ghost" id="cardClose2" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -961,8 +1022,12 @@
     deduction: 'tax3',
     sort: 'rate',
     month: 'all',
+    holiday: false,
     items: []
   };
+
+  var WEEKS_PER_MONTH = 4.345;
+  var HOLIDAY_MIN_MINUTES = 15 * 60;   /* 주 15시간 이상이어야 주휴수당 발생 */
 
   /* ---------------- helpers ---------------- */
   function $(id) { return document.getElementById(id); }
@@ -1057,12 +1122,17 @@
   }
 
   /* ---------------- core math ---------------- */
+  function holidayPayOf(gross, workMin, workH, useHoliday) {
+    /* 주휴수당 = 시급 × 8시간 × (주 근무시간 ÷ 40), 주 15시간 이상만 */
+    if (!useHoliday || workMin < HOLIDAY_MIN_MINUTES || workH <= 0) { return 0; }
+    var hourly = gross / workH;
+    return Math.round(hourly * 8 * Math.min(1, workH / 40));
+  }
+
   function compute(item) {
     var gross = Math.max(0, Number(item.gross) || 0);
     var cost = Math.max(0, Number(item.cost) || 0);
     var rate = rateOf(item.deduction);
-    var ded = Math.round(gross * rate);
-    var net = gross - ded - cost;
 
     var workMin = Math.max(0, Math.round(Number(item.workMin) || 0));
     var travelMin = Math.max(0, Math.round(Number(item.travelMin) || 0));
@@ -1071,13 +1141,24 @@
     var workH = workMin / 60;
     var totalH = totalMin / 60;
 
-    var surface = workH > 0 ? gross / workH : 0;
+    var holidayOn = !!item.holiday;
+    var holidayPay = holidayPayOf(gross, workMin, workH, holidayOn);
+    var holidayApplied = holidayPay > 0;
+    var paid = gross + holidayPay;
+
+    var ded = Math.round(paid * rate);
+    var net = paid - ded - cost;
+
+    var surface = workH > 0 ? paid / workH : 0;
     var real = totalH > 0 ? net / totalH : 0;
     var eff = MIN_WAGE > 0 ? (real / MIN_WAGE) * 100 : 0;
     var gap = surface > 0 ? (1 - real / surface) * 100 : 0;
 
     return {
       gross: gross, cost: cost, ded: ded, net: net,
+      holidayOn: holidayOn, holidayPay: holidayPay, holidayApplied: holidayApplied, paid: paid,
+      monthlyGross: Math.round(paid * WEEKS_PER_MONTH),
+      monthlyNet: Math.round(net * WEEKS_PER_MONTH),
       workMin: workMin, travelMin: travelMin, totalMin: totalMin,
       workH: workH, totalH: totalH,
       surface: surface, real: real, eff: eff, gap: gap,
@@ -1100,6 +1181,7 @@
       gross: Math.max(0, Number(raw.gross) || 0),
       cost: Math.max(0, Number(raw.cost) || 0),
       deduction: dedOk ? raw.deduction : 'none',
+      holiday: !!raw.holiday,
       workMin: Math.max(0, Math.round(Number(raw.workMin) || 0)),
       travelMin: Math.max(0, Math.round(Number(raw.travelMin) || 0)),
       createdAt: isFinite(ts) && ts > 0 ? ts : Date.now()
@@ -1189,6 +1271,7 @@
       gross: digitsOf($('gross')),
       cost: digitsOf($('cost')),
       deduction: state.deduction,
+      holiday: !!state.holiday,
       workMin: minutesOf($('workH'), $('workM')),
       travelMin: minutesOf($('travelH'), $('travelM'))
     };
@@ -1197,6 +1280,29 @@
   function onFormChange() {
     var f = readForm();
     renderLive(f);
+    syncHolidayUI();
+  }
+
+  function syncHolidayUI() {
+    var on = !!state.holiday;
+    var btns = $('holidayGroup').querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var isOn = btns[i].getAttribute('data-holiday') === '1';
+      btns[i].setAttribute('aria-pressed', String(isOn === on));
+    }
+    $('holidayBox').hidden = !on;
+    if (!on) { return; }
+
+    var mins = minutesOf($('workH'), $('workM'));
+    var hint = $('holidayHint');
+    if (mins >= HOLIDAY_MIN_MINUTES) {
+      var c = compute({ gross: digitsOf($('gross')), cost: digitsOf($('cost')), deduction: state.deduction, holiday: true, workMin: mins, travelMin: minutesOf($('travelH'), $('travelM')) });
+      hint.className = 'holiday-ok';
+      hint.textContent = '주 ' + hm(mins) + ' 근무 — 주휴수당 ' + won(c.holidayPay) + '이 붙습니다.';
+    } else {
+      hint.className = 'holiday-warn';
+      hint.textContent = '주 15시간 미만(' + hm(mins) + ')이라 주휴수당이 나오지 않습니다. 주 근무시간을 확인해 주세요.';
+    }
   }
 
   function paintIdle(c) {
@@ -1213,6 +1319,8 @@
     $('barReal').style.width = '0%';
     $('effFill').style.width = '0%';
     $('bdGross').textContent = won(c.gross);
+    $('bdHolidayRow').hidden = true;
+    $('monthlyBox').hidden = true;
     $('bdDed').textContent = '-' + won(c.ded);
     $('bdCost').textContent = '-' + won(c.cost);
     $('bdNet').textContent = won(c.net);
@@ -1253,6 +1361,15 @@
     $('bdTime').textContent = hm(c.totalMin);
     $('bdSplit').textContent = hm(c.workMin) + ' / ' + hm(c.travelMin);
 
+    /* 주휴수당 · 월 환산 */
+    $('bdHolidayRow').hidden = !c.holidayApplied;
+    $('bdHoliday').textContent = '+' + won(c.holidayPay);
+    $('monthlyBox').hidden = !c.holidayApplied;
+    if (c.holidayApplied) {
+      $('mGross').textContent = won(c.monthlyGross);
+      $('mNet').textContent = won(c.monthlyNet);
+    }
+
     var gapEl = $('bdGap');
     if (c.gap >= 0) {
       gapEl.textContent = '-' + c.gap.toFixed(1) + '%';
@@ -1277,6 +1394,9 @@
       ins.push('공제 ' + won(c.ded) + '이 빠져 순수익은 <b>' + won(c.net) + '</b>입니다.');
     } else if (c.cost > 0) {
       ins.push('부대비용 ' + won(c.cost) + '이 빠져 순수익은 <b>' + won(c.net) + '</b>입니다.');
+    }
+    if (c.holidayApplied) {
+      ins.push('주휴수당 <b>' + won(c.holidayPay) + '</b> 포함 — 주 ' + hm(c.workMin) + ' 근무 기준입니다.');
     }
     if (!ins.length) {
       ins.push('이동·부대비용이 없는 순수 작업이라 표면 시급과 거의 같습니다.');
@@ -1403,7 +1523,7 @@
             '<span class="rank-name" title="' + esc(it.name) + '">' + esc(it.name) + '</span>' +
             '<span class="type-chip" style="color:' + t.color + ';border-color:' + t.color + '3d;background:' + t.color + '14">' + esc(t.label) + '</span>' +
           '</div>' +
-          '<div class="rank-meta">순수익 ' + fmt(c.net) + '원 · ' + hm(c.totalMin) + ' · ' + dateLabel(it.createdAt) + '</div>' +
+          '<div class="rank-meta">순수익 ' + fmt(c.net) + '원 · ' + hm(c.totalMin) + ' · ' + dateLabel(it.createdAt) + (c.holidayApplied ? ' · 주휴 포함' : '') + '</div>' +
           '<div class="rank-bar"><span style="width:' + width.toFixed(1) + '%"></span></div>' +
         '</div>' +
         '<div class="rank-val">' +
@@ -1460,6 +1580,7 @@
       gross: f.gross,
       cost: f.cost,
       deduction: f.deduction,
+      holiday: !!f.holiday,
       workMin: f.workMin,
       travelMin: f.travelMin,
       createdAt: Date.now()
@@ -1546,6 +1667,183 @@
   }
 
   /* ---------------- events ---------------- */
+  /* ================ 결과 카드 이미지 (Canvas 직접 렌더 · 외부 의존 없음) ================ */
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif';
+
+  function roundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function setFont(ctx, size, weight, color) {
+    ctx.font = (weight || '600') + ' ' + size + 'px ' + CARD_FONT;
+    ctx.fillStyle = color || '#ffffff';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  function wrapCanvas(ctx, text, maxW, maxLines) {
+    var out = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (line && ctx.measureText(line + ch).width > maxW) { out.push(line); line = ch; }
+      else { line += ch; }
+      if (maxLines && out.length >= maxLines) { break; }
+    }
+    if (line && (!maxLines || out.length < maxLines)) { out.push(line); }
+    if (maxLines && out.length === maxLines && text.length > out.join('').length) {
+      out[maxLines - 1] = out[maxLines - 1].slice(0, -1) + '…';
+    }
+    return out;
+  }
+
+  function buildCardCanvas(f) {
+    var c = compute(f);
+    var W = 1080, H = 1920;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+
+    var bg = ctx.createLinearGradient(0, 0, W * .45, H);
+    bg.addColorStop(0, '#06120d'); bg.addColorStop(.52, '#081910'); bg.addColorStop(1, '#0b2016');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W * .84, 180, 0, W * .84, 180, 780);
+    glow.addColorStop(0, 'rgba(232,200,138,.26)'); glow.addColorStop(1, 'rgba(232,200,138,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    var glow2 = ctx.createRadialGradient(70, H * .8, 0, 70, H * .8, 760);
+    glow2.addColorStop(0, 'rgba(90,210,160,.22)'); glow2.addColorStop(1, 'rgba(90,210,160,0)');
+    ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(232,200,138,.28)'; ctx.lineWidth = 2.5;
+    roundRect(ctx, 44, 44, W - 88, H - 88, 40); ctx.stroke();
+
+    var now = new Date();
+    var dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
+
+    setFont(ctx, 25, '700', 'rgba(232,200,138,.85)');
+    ctx.fillText('R E A L   W A G E   C A R D', 96, 150);
+    setFont(ctx, 25, '500', 'rgba(220,235,225,.55)');
+    ctx.textAlign = 'right'; ctx.fillText(dateStr, W - 96, 150); ctx.textAlign = 'left';
+
+    setFont(ctx, 52, '800', '#f4fbf6');
+    ctx.fillText('표면 시급 말고,', 96, 262);
+    setFont(ctx, 52, '800', '#e8c88a');
+    ctx.fillText('진짜 시급으로', 96, 332);
+
+    var nm = (f.name || typeInfo(f.type).label + ' 기록');
+    setFont(ctx, 34, '600', 'rgba(224,240,231,.72)');
+    var nameLines = wrapCanvas(ctx, nm, 700, 2);
+    for (var i = 0; i < nameLines.length; i++) { ctx.fillText(nameLines[i], 96, 410 + i * 46); }
+
+    setFont(ctx, 28, '600', 'rgba(215,232,222,.55)');
+    ctx.fillText(c.holidayApplied ? '진짜 시급 · 주휴수당 포함' : '진짜 시급 · 세후 기준', 96, 540);
+
+    var numSize = 168;
+    setFont(ctx, numSize, '800', '#ffffff');
+    while (ctx.measureText(fmt(c.real)).width > 620 && numSize > 92) {
+      numSize -= 8;
+      setFont(ctx, numSize, '800', '#ffffff');
+    }
+    ctx.fillText(fmt(c.real), 96, 700);
+    var numW = ctx.measureText(fmt(c.real)).width;
+    setFont(ctx, 46, '700', 'rgba(232,200,138,.92)');
+    ctx.fillText('원', 96 + numW + 18, 700);
+    setFont(ctx, 34, '600', 'rgba(215,232,222,.6)');
+    ctx.fillText('/ 시간', 96 + numW + 18 + ctx.measureText('원').width + 14, 700);
+
+    /* 등급 배지 */
+    var g = GRADES[c.grade];
+    var bx = W - 96 - 200, by = 566;
+    ctx.fillStyle = 'rgba(232,200,138,.12)'; roundRect(ctx, bx, by, 200, 138, 26); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,200,138,.45)'; ctx.lineWidth = 2; roundRect(ctx, bx, by, 200, 138, 26); ctx.stroke();
+    setFont(ctx, 66, '800', '#e8c88a');
+    ctx.textAlign = 'center'; ctx.fillText(c.grade, bx + 100, by + 84);
+    setFont(ctx, 24, '600', 'rgba(232,200,138,.82)');
+    ctx.fillText(g.label, bx + 100, by + 118); ctx.textAlign = 'left';
+
+    ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(96, 780); ctx.lineTo(W - 96, 780); ctx.stroke();
+
+    var rows = [
+      ['표면 시급', won(c.surface)],
+      ['세후 순수익', won(c.net)],
+      ['총 투입 시간', hm(c.totalMin) + ' (이동 ' + hm(c.travelMin) + ')'],
+      ['최저시급 대비', c.eff.toFixed(1) + '%']
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      var ry = 862 + r * 86;
+      setFont(ctx, 31, '500', 'rgba(215,232,222,.6)');
+      ctx.fillText(rows[r][0], 96, ry);
+      setFont(ctx, 37, '700', '#ffffff');
+      ctx.textAlign = 'right'; ctx.fillText(rows[r][1], W - 96, ry); ctx.textAlign = 'left';
+    }
+
+    /* 비교 바 */
+    var maxBar = Math.max(c.surface, c.real, 1);
+    function drawBar(label, val, y, color) {
+      setFont(ctx, 27, '600', 'rgba(215,232,222,.62)');
+      ctx.fillText(label, 96, y);
+      setFont(ctx, 29, '700', color);
+      ctx.textAlign = 'right'; ctx.fillText(won(val), W - 96, y); ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255,255,255,.07)';
+      roundRect(ctx, 96, y + 18, W - 192, 16, 8); ctx.fill();
+      ctx.fillStyle = color;
+      roundRect(ctx, 96, y + 18, Math.max(8, (W - 192) * Math.min(1, val / maxBar)), 16, 8); ctx.fill();
+    }
+    drawBar('표면 시급', c.surface, 1236, 'rgba(132,184,255,.9)');
+    drawBar('진짜 시급', Math.max(0, c.real), 1330, '#5ad2a0');
+
+    if (c.holidayApplied) {
+      ctx.fillStyle = 'rgba(232,200,138,.10)'; roundRect(ctx, 96, 1430, W - 192, 168, 24); ctx.fill();
+      ctx.strokeStyle = 'rgba(232,200,138,.32)'; ctx.lineWidth = 2; roundRect(ctx, 96, 1430, W - 192, 168, 24); ctx.stroke();
+      setFont(ctx, 32, '700', '#f0dcb4'); ctx.fillText('주휴수당 포함', 128, 1484);
+      setFont(ctx, 38, '800', '#ffffff');
+      ctx.textAlign = 'right'; ctx.fillText('+' + won(c.holidayPay), W - 128, 1484); ctx.textAlign = 'left';
+      setFont(ctx, 28, '600', 'rgba(232,240,235,.72)');
+      ctx.fillText('월 환산 세전 ' + won(c.monthlyGross) + ' · 실수령 ' + won(c.monthlyNet), 128, 1544);
+    } else {
+      setFont(ctx, 28, '600', 'rgba(215,232,222,.5)');
+      ctx.fillText('주휴수당 미포함 · 실제로 받은 돈과 쓴 시간만 계산', 96, 1480);
+    }
+
+    ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(96, 1680); ctx.lineTo(W - 96, 1680); ctx.stroke();
+    setFont(ctx, 29, '600', 'rgba(215,232,222,.66)');
+    ctx.fillText('2026 최저시급 10,030원 기준 · 이동·준비 시간 반영', 96, 1740);
+    setFont(ctx, 27, '500', 'rgba(215,232,222,.42)');
+    ctx.fillText('진짜 시급 계산기', 96, 1792);
+
+    return cv;
+  }
+
+  function openCard() {
+    var f = readForm();
+    if (!(f.gross > 0 && f.workMin > 0)) {
+      toast('총 지급액과 근무 시간을 먼저 입력해 주세요.');
+      $('gross').focus();
+      return;
+    }
+    var cv = buildCardCanvas(f);
+    var url = cv.toDataURL('image/png');
+    $('cardImg').src = url;
+    var dl = $('cardDownload');
+    dl.href = url;
+    var safeName = (f.name || '진짜시급').replace(/[\\/:*?"<>|]/g, '').slice(0, 20);
+    dl.setAttribute('download', '진짜시급_' + safeName + '.png');
+    $('cardModal').classList.add('on');
+  }
+
+  function closeCard() {
+    $('cardModal').classList.remove('on');
+  }
+
   function bindEvents() {
     $('wageForm').addEventListener('submit', handleSubmit);
     $('sampleBtn').addEventListener('click', loadSamples);
@@ -1557,6 +1855,7 @@
       $('workM').value = '0';
       $('travelH').value = '0';
       $('travelM').value = '0';
+      state.holiday = false;
       formMsg('');
       onFormChange();
       $('itemName').focus();
@@ -1569,6 +1868,19 @@
     bindTime($('travelH'), 99);
     bindTime($('travelM'), 59);
     $('itemName').addEventListener('input', onFormChange);
+
+    $('holidayGroup').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-holiday]');
+      if (!btn) { return; }
+      state.holiday = btn.getAttribute('data-holiday') === '1';
+      onFormChange();
+    });
+
+    $('saveCardBtn').addEventListener('click', openCard);
+    $('cardClose').addEventListener('click', closeCard);
+    $('cardClose2').addEventListener('click', closeCard);
+    $('cardModal').addEventListener('click', function (e) { if (e.target === $('cardModal')) { closeCard(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeCard(); } });
 
     var sortBox = $('sortGroup');
     sortBox.addEventListener('click', function (e) {

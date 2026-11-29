@@ -704,6 +704,31 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
 }
 
 /* ============================================================
+   6.5 거절 의사 템플릿 · 인쇄 설정
+   ============================================================ */
+.tpl-lead{font-size:11.5px;line-height:1.6;color:var(--muted);margin:0 0 11px}
+.tpl-list{display:flex;flex-direction:column;gap:9px}
+.tpl{border:1px solid var(--line);border-radius:12px;background:rgba(15,23,41,.55);padding:11px 12px;transition:border-color .18s,background .18s}
+.tpl:hover{border-color:var(--line-strong);background:rgba(19,31,56,.66)}
+.tpl-top{display:flex;align-items:center;gap:7px;margin-bottom:7px;min-width:0}
+.tpl-tag{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#a5b4fc;background:rgba(99,102,241,.16);border:1px solid rgba(129,140,248,.3);border-radius:99px;padding:2px 8px}
+.tpl-name{font-size:12px;font-weight:800;color:#e3e9ff;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpl-text{font-size:11.8px;line-height:1.66;color:#c7d2e6;white-space:pre-line;margin:0 0 9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tpl.open .tpl-text{display:block;overflow:visible}
+.tpl-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tpl-foot .btn{flex:0 0 auto}
+.tpl-more{font-size:10.5px;font-weight:700;color:var(--dim);background:none;border:0;padding:4px 2px;cursor:pointer}
+.tpl-more:hover{color:var(--indigo-2)}
+.tpl-note{font-size:10.5px;line-height:1.6;color:var(--dim);margin:11px 0 0;padding-top:9px;border-top:1px dashed var(--line)}
+.print-opts{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.print-opt{display:flex;align-items:flex-start;gap:10px;font-size:11.5px;color:var(--muted);line-height:1.55;cursor:pointer;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(15,23,41,.5)}
+.print-opt:hover{border-color:var(--line-strong)}
+.print-opt input{margin:2px 0 0;accent-color:#6366f1;width:15px;height:15px;flex:0 0 auto}
+.print-opt b{display:block;color:#e8eeff;font-size:12px;font-weight:800;margin-bottom:1px}
+.print-tip{font-size:10.5px;color:var(--dim);line-height:1.55;margin:11px 0 0}
+.modal--print{max-width:430px}
+
+/* ============================================================
    7. 인쇄용 리포트
    ============================================================ */
 #printReport{display:none}
@@ -855,6 +880,34 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
   .panel,.case-panel,.dash,.ev-card{
     backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
   }
+}
+
+/* 인쇄 보강 — 요약 박스·부록·여백 정리 (버튼·배경·그림자는 인쇄에서 완전 제거) */
+@media print{
+  @page{size:A4;margin:14mm 13mm 15mm}
+  html,body{background:#fff !important;color:#000 !important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body *{box-shadow:none !important;text-shadow:none !important}
+  .topbar,.top-actions,.hero,.case-panel,.dash,.layout,.side-col,.tl-panel,.filters,.result-bar,.tabs,.seg,#toastRoot,.modal-back,#lightbox,.bg-scene,.bg-canvas,.no-print{display:none !important}
+  #printReport{display:block !important;font-size:9.6pt;line-height:1.48}
+  #printReport a{color:#000 !important;text-decoration:none}
+  .pr-summary{display:flex;border:.7pt solid #999;border-radius:1.5mm;overflow:hidden;margin:0 0 5mm}
+  .pr-summary div{flex:1;padding:2.6mm 3mm;border-right:.6pt solid #ccc;min-width:0}
+  .pr-summary div:last-child{border-right:0}
+  .pr-summary span{display:block;font-size:7.4pt;color:#555 !important;margin-bottom:.8mm;letter-spacing:.02em}
+  .pr-summary b{font-size:11pt;font-weight:800;letter-spacing:-.01em}
+  .pr-sec{break-inside:auto}
+  .pr-sec h2{margin-top:0;break-after:avoid;page-break-after:avoid}
+  .pr-timeline td{vertical-align:top}
+  .pr-tpl{list-style:none;margin:0;padding:0;display:grid;gap:2.5mm}
+  .pr-tpl li{border:.6pt solid #bbb;border-radius:1mm;padding:2.4mm 3mm;break-inside:avoid}
+  .pr-tpl b{display:block;font-size:8.6pt;margin-bottom:1mm}
+  .pr-tpl p{margin:0;font-size:8.4pt;line-height:1.5;white-space:pre-line}
+  .pr-timeline.no-quote .c-body{width:61%}
+  .pr-timeline.no-quote .c-file{width:11%}
+  .pr-photo{break-inside:avoid}
+  .pr-photo img{max-height:48mm}
+  .pr-foot{break-inside:avoid;page-break-inside:avoid}
 }
 </style>
 </head>
@@ -1126,6 +1179,19 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
         <p class="guide-foot">기록은 감정보다 사실 중심으로. 이 가이드는 기록 정리를 돕기 위한 참고 자료이며 법률 자문이 아닙니다.</p>
       </div>
     </section>
+
+    <!-- 거절 의사 템플릿 -->
+    <section class="panel tpl-panel" aria-labelledby="tplTitle">
+      <div class="panel-head">
+        <h2 id="tplTitle"><span class="dot" aria-hidden="true"></span>거절 의사 문자 템플릿</h2>
+        <span class="pill pill--none">1초 복사</span>
+      </div>
+      <div class="panel-body">
+        <p class="tpl-lead">직접 말로 하기 어려울 때는 문자·쪽지로 남기세요. 보낸 문자 자체가 ‘거절 의사 전달’ 기록이 됩니다.</p>
+        <div class="tpl-list" id="tplList"></div>
+        <p class="tpl-note">○○ 부분은 상황에 맞게 고쳐 쓰세요. 보낸 뒤 타임라인에 <b>거절 의사 전달</b>로 한 줄 남겨 두면 제출용 리포트에 함께 정리됩니다.</p>
+      </div>
+    </section>
     </div>
 
     <!-- 타임라인 -->
@@ -1242,8 +1308,53 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
     filterQuery: '',
     sortDesc: true,
     type: null,
-    saveTimer: null
+    saveTimer: null,
+    printOpts: { photos: true, quote: true, templates: false },
+    tplOpen: {}
   };
+
+  var PRINT_OPTS_KEY = 'dispute_print_opts_v1';
+
+  /* 거절 의사 문자 템플릿 — 보낸 문자 자체가 '거절 의사 전달' 증거가 된다 */
+  var TEMPLATES = [
+    {
+      id: 'noise',
+      tag: '층간소음',
+      name: '야간 소음 중단 요청',
+      build: function () {
+        var who = state.dispute.counterpart || '윗집';
+        var me = state.dispute.address || '○○호';
+        return '안녕하세요, ' + me + ' 거주자입니다.\n' +
+          '최근 밤 10시 이후 ' + who + ' 쪽에서 나는 발소리·가구 끄는 소리가 반복되어 잠을 이루기 어렵습니다.\n' +
+          '늦은 시간에는 소리가 줄어들도록 부탁드립니다. 계속될 경우 관리사무소를 통해 정식으로 요청드리겠습니다.\n' +
+          '이해해 주셔서 감사합니다.';
+      }
+    },
+    {
+      id: 'visit',
+      tag: '방문 거절',
+      name: '직접 방문·초인종 자제 요청',
+      build: function () {
+        var me = state.dispute.address || '○○호';
+        return '안녕하세요, ' + me + ' 거주자입니다.\n' +
+          '직접 방문이나 초인종 누르기는 자제해 주시고, 필요한 말씀은 관리사무소를 통해 전달해 주시면 감사하겠습니다.\n' +
+          '반복되는 방문은 날짜와 시각을 기록으로 남기고 있습니다.\n' +
+          '불편을 드리려는 뜻은 아니니 양해 부탁드립니다.';
+      }
+    },
+    {
+      id: 'lease',
+      tag: '임대차 하자',
+      name: '하자 수리 요청 (문자·내용증명 전 단계)',
+      build: function () {
+        var me = state.dispute.address || '○○호';
+        return '안녕하세요, ' + me + ' 임차인입니다.\n' +
+          '○○년 ○○월 ○○일 발견한 (하자 내용: 누수·곰팡이·보일러 등)에 대해 수리를 요청드립니다.\n' +
+          '○○월 ○○일까지 회신 부탁드리며, 회신이 없으면 내용증명으로 다시 요청하겠습니다.\n' +
+          '확인 후 연락 주시면 감사하겠습니다.';
+      }
+    }
+  ];
 
   function blankState() {
     return {
@@ -1438,6 +1549,64 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
     }, ms || 2600);
   }
 
+  /* ==========================================================
+     거절 의사 템플릿 · 클립보드 복사
+     ========================================================== */
+  function renderTemplates() {
+    var box = document.getElementById('tplList');
+    if (!box) return;
+    var html = '';
+    TEMPLATES.forEach(function (t) {
+      var open = !!ui.tplOpen[t.id];
+      html += '<article class="tpl' + (open ? ' open' : '') + '" data-tpl="' + t.id + '">' +
+        '<div class="tpl-top"><span class="tpl-tag">' + esc(t.tag) + '</span><span class="tpl-name">' + esc(t.name) + '</span></div>' +
+        '<p class="tpl-text">' + esc(t.build()) + '</p>' +
+        '<div class="tpl-foot">' +
+          '<button type="button" class="btn btn--primary btn--sm" data-copy="' + t.id + '">' +
+            '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>' +
+            '복사</button>' +
+          '<button type="button" class="tpl-more" data-toggle="' + t.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '접기' : '전체 보기') + '</button>' +
+        '</div>' +
+      '</article>';
+    });
+    box.innerHTML = html;
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyPlain(text, okMsg) {
+    var done = function (ok) {
+      if (ok) toast(okMsg || '복사 완료 · 문자에 붙여넣으세요', 'ok');
+      else toast('복사가 막혔습니다. 템플릿을 길게 눌러 직접 선택해 주세요.', 'err', 3600);
+    };
+    var fallback = function () { done(legacyCopy(text)); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function closeModal() {
     var root = document.getElementById('modalRoot');
     if (root) root.innerHTML = '';
@@ -1505,6 +1674,7 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
     document.getElementById('cCounterpart').value = state.dispute.counterpart;
     document.getElementById('cAuthor').value = state.dispute.author;
     document.getElementById('cMemo').value = state.dispute.memo;
+    renderTemplates();
   }
 
   /* ==========================================================
@@ -2259,6 +2429,10 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
     var d = DISPUTES[state.dispute.type] || DISPUTES.noise;
     var events = sortedEvents(false);
     var info = state.dispute;
+    var po = ui.printOpts || {};
+    var showQuote = po.quote !== false;
+    var showPhotos = po.photos !== false;
+    var showTemplates = !!po.templates;
 
     var checklistRows = a.items.map(function (it) {
       var stateText = it.status === 'ok' ? '충족' : it.status === 'warn' ? '보완 필요' : '미기록';
@@ -2273,7 +2447,7 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
         '<td>' + esc(fmtDate(e.date)) + (weekdayOf(e.date) ? ' (' + weekdayOf(e.date) + ')' : '') + '<br />' + esc(e.time) + '</td>' +
         '<td>' + esc(t.label) + '</td>' +
         '<td>' + esc(e.detail) + (e.place ? '<br /><span style="color:#555">장소: ' + esc(e.place) + '</span>' : '') + '</td>' +
-        '<td>' + (e.opponent ? '“' + esc(cleanQuote(e.opponent)) + '”' : '-') + '</td>' +
+        (showQuote ? '<td>' + (e.opponent ? '“' + esc(cleanQuote(e.opponent)) + '”' : '-') + '</td>' : '') +
         '<td>' + esc(fileCell) + '</td>' +
       '</tr>';
     }).join('');
@@ -2295,6 +2469,22 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
     });
 
     var period = a.period.from ? fmtDate(a.period.from) + ' ~ ' + fmtDate(a.period.to) : '-';
+    var secNo = 4;
+    var photoSection = (showPhotos && photoFigs.length)
+      ? '<section class="pr-sec">' +
+          '<h2>' + (secNo++) + '. 첨부 증거 사진 (' + photoFigs.length + '장)</h2>' +
+          '<div class="pr-photos">' + photoFigs.join('') + '</div>' +
+        '</section>'
+      : '';
+    var tplSection = showTemplates
+      ? '<section class="pr-sec">' +
+          '<h2>' + (secNo++) + '. 요청 · 거절 의사 문구</h2>' +
+          '<p style="font-size:8pt;color:#444;margin:0 0 2.5mm;line-height:1.5">아래는 발송한 문자·쪽지 문구를 정리한 참고문입니다. 실제 발송 시각과 수신 여부는 위 타임라인 기록과 대조해 주세요.</p>' +
+          '<ul class="pr-tpl">' + TEMPLATES.map(function (t) {
+            return '<li><b>' + esc(t.tag) + ' · ' + esc(t.name) + '</b><p>' + esc(t.build()) + '</p></li>';
+          }).join('') + '</ul>' +
+        '</section>'
+      : '';
     var html = '' +
       '<div class="pr-head">' +
         '<p class="pr-kicker">Written record · Evidence timeline</p>' +
@@ -2304,6 +2494,14 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
           '<br />주소 ' + esc(info.address || '-') + ' · 상대방 ' + esc(info.counterpart || '-') +
           ' · 작성자 ' + esc(info.author || '-') +
         '</p>' +
+      '</div>' +
+
+      '<div class="pr-summary">' +
+        '<div><span>기록 건수</span><b>' + events.length + '건</b></div>' +
+        '<div><span>발생 일수</span><b>' + a.dayCount + '일</b></div>' +
+        '<div><span>기록 기간</span><b style="font-size:9pt">' + esc(period) + '</b></div>' +
+        '<div><span>증거 충족도</span><b>' + a.totalScore + '%</b></div>' +
+        '<div><span>첨부 사진</span><b>' + a.photoCount + '장</b></div>' +
       '</div>' +
 
       '<section class="pr-sec">' +
@@ -2328,22 +2526,18 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
       '<section class="pr-sec">' +
         '<h2>3. 시간순 타임라인</h2>' +
         (events.length
-          ? '<table class="pr-timeline">' +
+          ? '<table class="pr-timeline' + (showQuote ? '' : ' no-quote') + '">' +
               '<thead><tr>' +
                 '<th class="c-no">No</th><th class="c-when">일시</th><th class="c-type">유형</th>' +
-                '<th class="c-body">내용</th><th class="c-opp">상대방 언행</th><th class="c-file">첨부</th>' +
+                '<th class="c-body">내용</th>' + (showQuote ? '<th class="c-opp">상대방 언행</th>' : '') + '<th class="c-file">첨부</th>' +
               '</tr></thead>' +
               '<tbody>' + rows + '</tbody>' +
             '</table>'
           : '<p class="pr-empty">기록된 사건이 없습니다.</p>') +
       '</section>' +
 
-      (photoFigs.length
-        ? '<section class="pr-sec">' +
-            '<h2>4. 첨부 증거 사진</h2>' +
-            '<div class="pr-photos">' + photoFigs.join('') + '</div>' +
-          '</section>'
-        : '') +
+      photoSection +
+      tplSection +
 
       '<section class="pr-sec">' +
         '<p class="pr-note">※ 본 문서는 위 작성자가 직접 기록한 사실관계 정리 자료이며, 법률 자문이 아닌 기록 정리용 참고 도구의 출력물입니다. 기재된 내용의 사실 여부는 작성자에게 있으며, 법적 판단은 변호사·주민센터 등 전문가 상담을 통해 확인하시기 바랍니다.</p>' +
@@ -2355,6 +2549,59 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
     var target = document.getElementById('printReport');
     target.innerHTML = html;
     return target;
+  }
+
+  function savePrintOpts() {
+    try { window.localStorage.setItem(PRINT_OPTS_KEY, JSON.stringify(ui.printOpts)); } catch (err) {}
+  }
+
+  function loadPrintOpts() {
+    try {
+      var raw = window.localStorage.getItem(PRINT_OPTS_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      ui.printOpts.photos = o.photos !== false;
+      ui.printOpts.quote = o.quote !== false;
+      ui.printOpts.templates = !!o.templates;
+    } catch (err) {}
+  }
+
+  function openPrintOptions() {
+    if (!state.events.length) {
+      toast('인쇄할 기록이 없습니다. 사건을 추가하거나 샘플을 불러오세요.', 'err', 3200);
+      return;
+    }
+    var root = document.getElementById('modalRoot');
+    var o = ui.printOpts;
+    root.innerHTML =
+      '<div class="modal-back" role="dialog" aria-modal="true" aria-labelledby="mTitle">' +
+        '<div class="modal modal--print">' +
+          '<h3 id="mTitle">제출용 리포트 인쇄 · PDF</h3>' +
+          '<p>A4 용지에 맞춘 정리본을 만듭니다. 인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 파일로 받을 수 있습니다.</p>' +
+          '<div class="print-opts">' +
+            '<label class="print-opt"><input type="checkbox" id="poPhotos"' + (o.photos ? ' checked' : '') + ' /><span><b>첨부 사진 포함</b>증거 사진을 리포트 뒤에 함께 인쇄</span></label>' +
+            '<label class="print-opt"><input type="checkbox" id="poQuote"' + (o.quote ? ' checked' : '') + ' /><span><b>상대방 언행 열 포함</b>인용한 말을 별도 열로 정리</span></label>' +
+            '<label class="print-opt"><input type="checkbox" id="poTpl"' + (o.templates ? ' checked' : '') + ' /><span><b>거절 의사 문구 포함</b>문자·쪽지 문구를 부록으로 첨부</span></label>' +
+          '</div>' +
+          '<p class="print-tip">화면의 버튼·배경은 인쇄되지 않고, 요약 · 충족도 표 · 타임라인만 깔끔하게 나갑니다.</p>' +
+          '<div class="modal-foot">' +
+            '<button type="button" class="btn btn--ghost" data-modal="cancel">취소</button>' +
+            '<button type="button" class="btn btn--primary" data-modal="ok">인쇄 / PDF 저장</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    var back = root.firstChild;
+    back.addEventListener('click', function (ev) { if (ev.target === back) closeModal(); });
+    root.querySelector('[data-modal="cancel"]').addEventListener('click', closeModal);
+    root.querySelector('[data-modal="ok"]').addEventListener('click', function () {
+      ui.printOpts.photos = document.getElementById('poPhotos').checked;
+      ui.printOpts.quote = document.getElementById('poQuote').checked;
+      ui.printOpts.templates = document.getElementById('poTpl').checked;
+      savePrintOpts();
+      closeModal();
+      printReport();
+    });
   }
 
   function printReport() {
@@ -2493,7 +2740,28 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
       ev.target.value = '';
     });
     document.getElementById('btnReset').addEventListener('click', resetAll);
-    document.getElementById('btnPrint').addEventListener('click', printReport);
+    document.getElementById('btnPrint').addEventListener('click', openPrintOptions);
+
+    // 거절 의사 템플릿 — 복사 / 펼치기
+    var tplList = document.getElementById('tplList');
+    if (tplList) {
+      tplList.addEventListener('click', function (ev) {
+        var copyBtn = ev.target.closest('[data-copy]');
+        if (copyBtn) {
+          var cid = copyBtn.getAttribute('data-copy');
+          var tpl = null;
+          for (var ti = 0; ti < TEMPLATES.length; ti++) { if (TEMPLATES[ti].id === cid) { tpl = TEMPLATES[ti]; } }
+          if (tpl) copyPlain(tpl.build(), '복사 완료 · 문자에 붙여넣으세요');
+          return;
+        }
+        var toggleBtn = ev.target.closest('[data-toggle]');
+        if (toggleBtn) {
+          var tid = toggleBtn.getAttribute('data-toggle');
+          ui.tplOpen[tid] = !ui.tplOpen[tid];
+          renderTemplates();
+        }
+      });
+    }
 
     // 라이트박스
     document.getElementById('lbClose').addEventListener('click', closeLightbox);
@@ -2555,6 +2823,7 @@ input.err,textarea.err,select.err{border-color:rgba(251,113,133,.9);box-shadow:0
      ========================================================== */
   function init() {
     state = loadState();
+    loadPrintOpts();
     renderTypeChips();
     renderFilterOptions();
     resetForm(true);

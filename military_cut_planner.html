@@ -189,6 +189,9 @@
     border:1px solid var(--line2);border-radius:7px;padding:4px 8px;
     transition:color .15s,border-color .15s,background .15s;
   }
+  #copySummary{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  #copySummary:hover{color:#7ff0da;border-color:rgba(94,234,212,.55);background:rgba(20,60,52,.35)}
+  #copySummary:active{transform:scale(.97)}
   .ghost:hover{color:#fff;border-color:rgba(148,163,184,.4);background:rgba(148,163,184,.08)}
   .ghost:focus-visible,.opt:focus-visible,.stepper button:focus-visible,.switch:focus-visible,.fchip:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 
@@ -536,12 +539,16 @@
 
   /* ---------- mobile bar ---------- */
   .mbar{
-    display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
     align-items:center;justify-content:space-between;gap:10px;
-    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
-    background:rgba(6,11,18,.94);border-top:1px solid rgba(34,211,238,.22);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    padding:9px 12px;
+    background:rgba(6,11,18,.93);border:1px solid rgba(34,211,238,.28);border-radius:14px;
+    box-shadow:0 16px 36px -16px #000, 0 1px 0 rgba(255,255,255,.04) inset;
+    backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);
+    transition:transform .26s cubic-bezier(.22,1,.36,1), opacity .22s ease;
+    will-change:transform;
   }
+  .mbar.hide{transform:translateY(calc(100% + 26px));opacity:0;pointer-events:none}
   .mbar .mp{display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--mut);min-width:0}
   .mbar .mp b{font-family:var(--mono);font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
   .mbar .mp .ar{color:var(--cy);font-family:var(--mono)}
@@ -558,8 +565,11 @@
     .tab .tk{font-size:11.5px}
     .tab .ts{font-size:9px}
     .mbar{display:flex}
-    body{padding-bottom:76px}
+    html{scroll-padding-bottom:96px}
+    body{padding-bottom:104px}
     .app{padding:14px 12px 24px}
+    .panel{scroll-margin-bottom:92px}
+    .tabs{position:relative;z-index:1}
     .hud{padding:16px 13px 16px;gap:12px;border-radius:14px}
     .hud-right{gap:6px}
     .chip{font-size:10px;padding:5px 9px}
@@ -575,6 +585,24 @@
     .opt-grid{grid-template-columns:minmax(0,1fr)}
     .totalnum span{font-size:40px}
   }
+
+  /* ---------- toast ---------- */
+  #toastRoot{
+    position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;
+    width:calc(100% - 36px);max-width:380px;pointer-events:none;
+  }
+  .toast{
+    display:flex;align-items:center;gap:8px;max-width:100%;
+    background:rgba(9,16,26,.97);border:1px solid rgba(94,234,212,.5);border-radius:11px;
+    color:#eafff9;font-size:12px;font-weight:700;line-height:1.45;text-align:left;
+    padding:10px 14px;box-shadow:0 16px 34px -18px #000;
+    animation:toastIn .24s ease both;
+  }
+  .toast.err{border-color:rgba(251,113,133,.6);color:#ffe4e6}
+  .toast.out{animation:toastOut .22s ease forwards}
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.98)}}
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important}
   }
@@ -829,6 +857,10 @@
         <div class="panel-head">
           <span class="idx">04</span>
           <h2>입영 전략 요약</h2>
+          <button class="ghost" id="copySummary" type="button" title="내 점수·추천 특기·전략을 문자로 복사">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            요약 복사
+          </button>
         </div>
 
         <div class="reco">
@@ -857,10 +889,12 @@
   </div>
 </div>
 
-<div class="mbar" aria-hidden="false">
+<div class="mbar" role="region" aria-label="내 점수 요약">
   <div class="mp">현재 <b id="mNow">40</b><span class="ar">→</span>다음 달 <b class="nx" id="mNext">40</b><span id="mDelta" style="font-family:var(--mono);font-size:10px;"></span></div>
   <a id="mJump" role="button" tabindex="0">점수 조정</a>
 </div>
+
+<div id="toastRoot" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 (function () {
@@ -1012,6 +1046,150 @@
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg, kind, ms) {
+    var root = $('toastRoot');
+    if (!root) return;
+    var el = document.createElement('div');
+    el.className = 'toast' + (kind === 'err' ? ' err' : '');
+    el.setAttribute('role', 'status');
+    el.textContent = msg;
+    root.appendChild(el);
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () {
+      el.classList.add('out');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 240);
+    }, ms || 2600);
+  }
+
+  /* ---------------- 요약 복사 ---------------- */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyPlain(text, okMsg) {
+    var done = function (ok) {
+      if (ok) { toast(okMsg || '복사 완료 · 문자에 붙여넣으세요'); }
+      else { toast('복사가 막혔습니다. 요약을 길게 눌러 직접 선택해 주세요.', 'err', 3600); }
+    };
+    var fallback = function () { done(legacyCopy(text)); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function stamp() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function summaryText() {
+    var now = calc(state);
+    var next = calcNext(state);
+    var diff = next.total - now.total;
+    var qual = QUAL.filter(function (q) { return q.v === state.qual; })[0] || QUAL[0];
+    var major = MAJOR.filter(function (m) { return m.v === state.major; })[0] || MAJOR[0];
+    var scored = SPECS.map(function (s) { return { s: s, j: judge(next.total, s.cutMax) }; });
+    var safeNext = scored.filter(function (r) { return r.j.d >= 0; }).length;
+    var good = scored.filter(function (r) { return r.j.d >= 2; });
+    var pool = (good.length ? good : scored.filter(function (r) { return r.j.d >= 0; }))
+      .sort(function (a, b) { return b.s.slots - a.s.slots || b.j.d - a.j.d; })
+      .slice(0, 3);
+
+    var lines = [];
+    lines.push('[육군 기술행정병 컷 비교기]');
+    lines.push(stamp() + ' 기준 · 26-11회차 공개 컷');
+    lines.push('');
+    lines.push('■ 내 점수 ' + now.total + '점');
+    lines.push('자격·면허 ' + now.qual + ' / 전공학과 ' + now.major + ' / 가산점 ' + now.add);
+    lines.push('· 자격: ' + qual.l + (qual.note ? ' (' + qual.note + ')' : '') + ' — ' + qual.s + '점');
+    lines.push('· 전공: ' + major.l + ' — ' + major.s + '점');
+    lines.push('');
+    lines.push('■ 다음 달 예상 ' + next.total + '점 (' + signed(diff) + ')');
+    lines.push('· 안정권(컷 상단 이상) 특기 ' + safeNext + '/' + SPECS.length + '개');
+    lines.push('');
+    lines.push('■ 추천 특기');
+    if (pool.length) {
+      pool.forEach(function (r, i) {
+        lines.push((i + 1) + '. ' + r.s.name + ' — ' + r.s.slots + '명 · 컷 ' + cutLabel(r.s) + ' · ' +
+          r.j.label + ' (' + signed(r.j.d) + ')');
+      });
+    } else {
+      lines.push('아직 컷에 닿는 특기가 없습니다. 가산점·자격증으로 41~43점을 먼저 확보하세요.');
+    }
+    lines.push('');
+    lines.push('■ 지원 전략');
+    lines.push('· 3월 정시: 12/03 14:00 마감');
+    lines.push('· 1월 추가모집: 11/30 14:00 선착순 · 866명 (점수 컷 아님)');
+    lines.push('· 3월 정시와 1월 추가모집은 중복 지원 불가 — 하나만 선택');
+    lines.push('· 일반병 본인선택(2027-08-02)은 보험으로 유지');
+    lines.push('');
+    lines.push('※ 26-11회차 공개 컷 기준. 실제 선발은 특기 공고·신체검사·면접에 따라 달라집니다.');
+    return lines.join('\n');
+  }
+
+  /* 모바일 하단 바 — 스크롤 내리면 숨기고 올리면 다시 표시 (본문 가림 최소화) */
+  function initMobileBar() {
+    var bar = document.querySelector('.mbar');
+    if (!bar) return;
+    var lastY = window.scrollY;
+    var queued = false;
+    var hidden = false;
+
+    function layout() {
+      if (window.matchMedia('(max-width:720px)').matches) {
+        document.body.style.paddingBottom = (bar.getBoundingClientRect().height + 40) + 'px';
+      } else {
+        document.body.style.paddingBottom = '';
+      }
+    }
+
+    function sync() {
+      queued = false;
+      var y = window.scrollY;
+      var doc = document.documentElement;
+      var nearBottom = y + window.innerHeight >= doc.scrollHeight - 12;
+      var next = hidden;
+      if (nearBottom || y < 140) { next = false; }
+      else if (y > lastY + 10) { next = true; }
+      else if (y < lastY - 6) { next = false; }
+      if (next !== hidden) {
+        hidden = next;
+        bar.classList.toggle('hide', hidden);
+      }
+      lastY = y;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; window.requestAnimationFrame(sync); }
+    }, { passive: true });
+    window.addEventListener('resize', function () { settimeoutLayout(); }, { passive: true });
+    var t = null;
+    function settimeoutLayout() { if (t) clearTimeout(t); t = setTimeout(layout, 120); }
+    layout();
+    setTimeout(layout, 400);
   }
 
   /* ---------------- storage ---------------- */
@@ -1526,6 +1704,10 @@
       save();
     });
 
+    $('copySummary').addEventListener('click', function () {
+      copyPlain(summaryText(), '요약 복사 완료 · 문자에 붙여넣으세요');
+    });
+
     $('resetBtn').addEventListener('click', function () {
       var keepTab = { tab: state.tab, janFilter: 'all', janSort: DEFAULTS.janSort };
       state = Object.assign({}, DEFAULTS, keepTab);
@@ -1686,6 +1868,7 @@
   $('janSearch').value = state.janSearch;
   $('janSort').value = state.janSort;
   setTab(state.tab);
+  initMobileBar();
   initFx();
   setInterval(function () { updateDday(); updateJanOpen(); }, 30000);
 })();
