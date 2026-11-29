@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060807">
+<meta name="description" content="이동·준비 시간과 부대비용까지 반영해 다시 계산한 진짜 시급 계산기">
+<title>진짜 시급 계산기 · 단기알바 · 체험단</title>
+<style>
+  :root{
+    --bg:#060807;
+    --panel:#0f1412;
+    --panel-2:#131a17;
+    --panel-3:#18211d;
+    --line:rgba(255,255,255,.075);
+    --line-strong:rgba(255,255,255,.15);
+    --text:#eaf2ed;
+    --muted:#8b9c95;
+    --muted-2:#61736c;
+    --emerald:#1ec27c;
+    --emerald-soft:#7de3b6;
+    --emerald-deep:#0a5f41;
+    --gold:#e8c88a;
+    --gold-2:#f8e7bd;
+    --red:#ff6f6f;
+    --red-soft:#ffa6a6;
+    --violet:#c3a6ff;
+    --blue:#84b8ff;
+    --radius:20px;
+    --shadow:0 24px 60px -34px rgba(0,0,0,.95);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 520px at 12% -12%, rgba(16,86,62,.55) 0%, rgba(6,8,7,0) 62%),
+      radial-gradient(900px 520px at 100% 0%, rgba(92,74,32,.42) 0%, rgba(6,8,7,0) 58%),
+      radial-gradient(700px 420px at 50% 110%, rgba(12,60,45,.35) 0%, rgba(6,8,7,0) 60%),
+      #060807;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+    -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+    z-index:0;
+  }
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  button{font-family:inherit;color:inherit;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:relative;z-index:2;
+    max-width:1180px;
+    margin:0 auto;
+    padding:22px 24px 0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{
+    width:36px;height:36px;flex:0 0 36px;
+    border-radius:11px;
+    display:grid;place-items:center;
+    background:linear-gradient(160deg,#123a2c,#0a1b15);
+    border:1px solid rgba(30,194,124,.32);
+    box-shadow:inset 0 0 18px rgba(30,194,124,.18);
+  }
+  .brand-mark svg{width:19px;height:19px;display:block}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-text b{font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+  .brand-text span{font-size:11px;color:var(--muted-2);letter-spacing:.04em;white-space:nowrap}
+  .top-spacer{flex:1 1 auto}
+  .mw-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 13px;
+    border-radius:999px;
+    background:rgba(232,200,138,.07);
+    border:1px solid rgba(232,200,138,.22);
+    font-size:12px;color:var(--gold-2);
+    white-space:nowrap;
+    max-width:100%;
+  }
+  .mw-chip b{font-size:13px;color:var(--gold)}
+  .mw-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald)}
+
+  /* ---------- layout ---------- */
+  main{
+    position:relative;z-index:2;
+    max-width:1180px;
+    margin:0 auto;
+    padding:22px 24px 72px;
+  }
+  .hero{padding:10px 2px 22px}
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--emerald-soft);margin-bottom:12px;
+  }
+  .hero .eyebrow::before{content:"";width:18px;height:1px;background:var(--emerald);opacity:.8}
+  .hero h1{
+    margin:0;
+    font-size:clamp(27px,4.6vw,44px);
+    line-height:1.16;
+    letter-spacing:-.035em;
+    font-weight:800;
+    background:linear-gradient(180deg,#ffffff 6%,#d7efe4 52%,#8fb7a7 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold) 62%,#b98f45 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{margin:12px 0 0;color:var(--muted);font-size:14px;max-width:56ch}
+  .hero p b{color:var(--emerald-soft);font-weight:600}
+
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+    gap:18px;
+    align-items:start;
+  }
+  .col{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+  /* ---------- cards ---------- */
+  .card{
+    position:relative;
+    border-radius:var(--radius);
+    background:linear-gradient(168deg,rgba(21,29,26,.96),rgba(12,17,15,.98));
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    padding:20px;
+    min-width:0;
+  }
+  .card::before{
+    content:"";
+    position:absolute;left:18px;right:18px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .card-title{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .card-title h2{margin:0;font-size:15.5px;letter-spacing:-.02em;font-weight:700}
+  .card-title span{font-size:11.5px;color:var(--muted-2)}
+
+  /* ---------- form ---------- */
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:0}
+  .field > label,.field-label{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:12px;color:var(--muted);
+    margin-bottom:8px;
+    letter-spacing:.01em;
+  }
+  .field-label .hint{font-size:10.5px;color:var(--muted-2)}
+  .segmented{display:flex;flex-wrap:wrap;gap:7px}
+  .segmented .seg-btn{flex:1 1 auto;text-align:center}
+  #typeGroup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seg-btn{
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.022);
+    border-radius:11px;
+    padding:9px 12px;
+    font-size:12.5px;
+    color:var(--muted);
+    transition:border-color .18s,background .18s,color .18s,transform .12s;
+    white-space:nowrap;
+  }
+  .seg-btn:hover{border-color:var(--line-strong);color:var(--text)}
+  .seg-btn:active{transform:scale(.98)}
+  .seg-btn[aria-pressed="true"]{
+    color:#eafff6;
+    border-color:rgba(30,194,124,.55);
+    background:linear-gradient(180deg,rgba(30,194,124,.20),rgba(30,194,124,.07));
+    box-shadow:0 0 0 1px rgba(30,194,124,.12) inset,0 6px 18px -12px rgba(30,194,124,.9);
+  }
+  .seg-btn .rate{font-size:10.5px;color:var(--muted-2);margin-left:5px}
+  .seg-btn[aria-pressed="true"] .rate{color:rgba(125,227,182,.8)}
+
+  .input-shell{
+    display:flex;align-items:center;gap:8px;
+    border-radius:13px;
+    background:rgba(0,0,0,.32);
+    border:1px solid var(--line);
+    padding:0 13px;
+    transition:border-color .18s,box-shadow .18s,background .18s;
+    min-width:0;
+  }
+  .input-shell:focus-within{
+    border-color:rgba(30,194,124,.55);
+    background:rgba(0,0,0,.45);
+    box-shadow:0 0 0 3px rgba(30,194,124,.10);
+  }
+  .input-shell input{
+    flex:1 1 auto;
+    min-width:0;width:100%;
+    background:none;border:0;outline:none;
+    color:var(--text);
+    font-family:inherit;
+    font-size:16px;
+    font-variant-numeric:tabular-nums;
+    padding:13px 0;
+    letter-spacing:-.01em;
+  }
+  .input-shell input::placeholder{color:#4c5b55;font-size:14px}
+  .input-shell .suffix{flex:0 0 auto;font-size:12px;color:var(--muted-2);white-space:nowrap}
+  .input-shell.big input{font-size:19px;font-weight:600;letter-spacing:-.02em}
+
+  .time-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .time-box{
+    display:flex;align-items:center;gap:6px;
+    border-radius:12px;background:rgba(0,0,0,.32);
+    border:1px solid var(--line);
+    padding:4px 11px;
+    transition:border-color .18s,box-shadow .18s;
+    min-width:0;
+  }
+  .time-box:focus-within{border-color:rgba(30,194,124,.5);box-shadow:0 0 0 3px rgba(30,194,124,.09)}
+  .time-box input{
+    width:100%;min-width:0;
+    background:none;border:0;outline:none;
+    color:var(--text);font-family:inherit;font-size:16px;
+    font-variant-numeric:tabular-nums;
+    text-align:right;padding:9px 0;
+  }
+  .time-box span{font-size:11.5px;color:var(--muted-2);flex:0 0 auto}
+
+  .form-foot{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:13px;border:1px solid transparent;
+    padding:13px 16px;
+    font-size:14px;font-weight:700;letter-spacing:-.01em;
+    transition:transform .12s,box-shadow .18s,background .18s,border-color .18s,color .18s;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{
+    color:#04150e;
+    background:linear-gradient(180deg,#3ce09a,#16a86b 60%,#0e8a58);
+    box-shadow:0 12px 26px -14px rgba(30,194,124,.95),0 1px 0 rgba(255,255,255,.35) inset;
+  }
+  .btn-primary:hover{box-shadow:0 14px 30px -12px rgba(30,194,124,1)}
+  .btn-ghost{
+    background:rgba(255,255,255,.035);
+    border-color:var(--line);
+    color:var(--muted);
+    font-weight:600;
+    font-size:12.5px;
+    padding:10px 13px;
+  }
+  .btn-ghost:hover{color:var(--text);border-color:var(--line-strong)}
+  .btn-danger:hover{color:var(--red-soft);border-color:rgba(255,111,111,.4);background:rgba(255,111,111,.08)}
+  .msg{min-height:16px;font-size:11.5px;color:var(--red-soft);padding-left:2px}
+  .msg.ok{color:var(--emerald-soft)}
+
+  /* ---------- result ---------- */
+  .result-card{
+    background:
+      radial-gradient(560px 240px at 88% -12%, rgba(30,194,124,.16), transparent 68%),
+      linear-gradient(170deg,rgba(19,30,26,.98),rgba(9,14,12,.99));
+    border-color:rgba(30,194,124,.16);
+    overflow:hidden;
+  }
+  .result-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .result-top .label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald-soft)}
+  .grade-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 11px 6px 8px;
+    border-radius:999px;
+    font-size:11.5px;font-weight:700;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.03);
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .grade-badge .letter{
+    width:19px;height:19px;border-radius:7px;
+    display:grid;place-items:center;
+    font-size:11px;font-weight:800;
+    background:rgba(255,255,255,.07);
+    color:var(--muted);
+  }
+  .grade-badge.g-s{border-color:rgba(232,200,138,.45);color:var(--gold-2);background:rgba(232,200,138,.10)}
+  .grade-badge.g-s .letter{background:linear-gradient(180deg,#f6e2b4,#b98f45);color:#241a06}
+  .grade-badge.g-a{border-color:rgba(30,194,124,.45);color:var(--emerald-soft);background:rgba(30,194,124,.10)}
+  .grade-badge.g-a .letter{background:linear-gradient(180deg,#5ef0b4,#12905e);color:#04150e}
+  .grade-badge.g-b{border-color:rgba(132,184,255,.4);color:#b9d7ff;background:rgba(132,184,255,.09)}
+  .grade-badge.g-b .letter{background:linear-gradient(180deg,#a8ccff,#4b81cc);color:#04101f}
+  .grade-badge.g-c{border-color:rgba(255,196,110,.38);color:#ffd39a;background:rgba(255,196,110,.08)}
+  .grade-badge.g-c .letter{background:linear-gradient(180deg,#ffd9a3,#c48a34);color:#241603}
+  .grade-badge.g-d{border-color:rgba(255,111,111,.4);color:var(--red-soft);background:rgba(255,111,111,.09)}
+  .grade-badge.g-d .letter{background:linear-gradient(180deg,#ff9d9d,#b93a3a);color:#200505}
+
+  .real-wage{
+    display:flex;align-items:flex-end;gap:6px;
+    margin:2px 0 4px;
+    flex-wrap:wrap;
+  }
+  .real-wage .value{
+    font-size:clamp(38px,7.4vw,54px);
+    font-weight:800;
+    line-height:1.02;
+    letter-spacing:-.045em;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#ffffff 10%,#ffedc7 55%,#d9ac5c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    word-break:break-all;
+  }
+  .real-wage .value.neg{background:linear-gradient(180deg,#ffd9d9 10%,#ff9a9a 60%,#d94f4f 100%);-webkit-background-clip:text;background-clip:text}
+  .real-wage .unit{font-size:14px;color:var(--muted);padding-bottom:9px;white-space:nowrap}
+  .result-sub{font-size:11.5px;color:var(--muted-2);margin-bottom:16px}
+  .result-sub b{color:var(--muted);font-weight:600}
+
+  .compare{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+  .cmp-row{display:flex;align-items:center;gap:10px;font-size:12px}
+  .cmp-row .nm{width:58px;flex:0 0 58px;color:var(--muted-2);font-size:11.5px}
+  .cmp-track{flex:1 1 auto;height:7px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;min-width:0}
+  .cmp-fill{display:block;height:100%;border-radius:99px;transition:width .45s cubic-bezier(.22,.9,.3,1)}
+  .cmp-fill.surface{background:linear-gradient(90deg,#3a4a44,#6d7f78)}
+  .cmp-fill.real{background:linear-gradient(90deg,#0e8a58,#3ce09a)}
+  .cmp-row .val{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+
+  .eff-block{margin-bottom:16px}
+  .eff-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .eff-head .t{font-size:11.5px;color:var(--muted-2)}
+  .eff-head .p{font-size:14px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  .eff-track{
+    position:relative;height:9px;border-radius:99px;
+    background:linear-gradient(90deg,rgba(255,111,111,.20),rgba(255,196,110,.14) 38%,rgba(30,194,124,.12) 62%,rgba(30,194,124,.22));
+    overflow:hidden;
+  }
+  .eff-fill{
+    position:absolute;left:0;top:0;bottom:0;border-radius:99px;
+    background:linear-gradient(90deg,#b8862f,#ffd99a 60%,#fff3d4);
+    box-shadow:0 0 18px -4px rgba(232,200,138,.85);
+    transition:width .45s cubic-bezier(.22,.9,.3,1);
+  }
+  .eff-marker{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.55)}
+  .eff-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted-2);margin-top:6px;font-variant-numeric:tabular-nums}
+
+  .breakdown{border-top:1px dashed rgba(255,255,255,.1);padding-top:13px;display:flex;flex-direction:column;gap:7px}
+  .bd-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+  .bd-row .k{display:flex;align-items:center;gap:6px;min-width:0}
+  .bd-row .k i{width:3px;height:3px;border-radius:50%;background:var(--muted-2);display:inline-block;flex:0 0 auto}
+  .bd-row .v{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text);white-space:nowrap}
+  .bd-row .v.minus{color:var(--red-soft)}
+  .bd-row.total{border-top:1px solid var(--line);margin-top:4px;padding-top:9px;font-size:13px;color:var(--text)}
+  .bd-row.total .v{font-size:15px;font-weight:800;color:var(--emerald-soft)}
+  .idle-note{
+    font-size:12px;color:var(--muted-2);line-height:1.65;
+    padding:10px 0 2px;
+  }
+  .insight{
+    margin-top:13px;padding:11px 13px;border-radius:12px;
+    background:linear-gradient(120deg,rgba(30,194,124,.09),rgba(232,200,138,.05));
+    border:1px solid rgba(30,194,124,.18);
+    font-size:11.5px;line-height:1.7;color:#a8bdb4;
+    word-break:keep-all;
+  }
+  .insight b{color:var(--emerald-soft);font-weight:700}
+  .insight[hidden]{display:none}
+
+  .grade-legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .lg{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:9px 4px;border-radius:10px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.02);
+    font-size:10px;color:var(--muted-2);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .lg b{font-size:12.5px;font-weight:800}
+  .lg.g-s{border-color:rgba(232,200,138,.3);background:rgba(232,200,138,.07)}
+  .lg.g-s b{color:var(--gold-2)}
+  .lg.g-a{border-color:rgba(30,194,124,.3);background:rgba(30,194,124,.07)}
+  .lg.g-a b{color:var(--emerald-soft)}
+  .lg.g-b{border-color:rgba(132,184,255,.28);background:rgba(132,184,255,.06)}
+  .lg.g-b b{color:#b9d7ff}
+  .lg.g-c{border-color:rgba(255,196,110,.28);background:rgba(255,196,110,.06)}
+  .lg.g-c b{color:#ffd39a}
+  .lg.g-d{border-color:rgba(255,111,111,.28);background:rgba(255,111,111,.06)}
+  .lg.g-d b{color:var(--red-soft)}
+  .lg-note{margin:11px 0 0;font-size:11px;line-height:1.7;color:var(--muted-2);word-break:keep-all}
+
+  /* ---------- stats ---------- */
+  .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .stat{
+    border-radius:15px;
+    border:1px solid var(--line);
+    background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+    padding:14px 13px;
+    min-width:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat .k{font-size:10.5px;color:var(--muted-2);letter-spacing:.02em;margin-bottom:7px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat .v{font-size:clamp(15px,2.1vw,20px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block;line-height:1.2;word-break:break-all}
+  .stat .sub{display:block;font-size:10.5px;color:var(--muted-2);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat.accent{border-color:rgba(232,200,138,.22);background:linear-gradient(170deg,rgba(232,200,138,.11),rgba(232,200,138,.02))}
+  .stat.accent .v{color:var(--gold-2)}
+  .stat.wealth .v{color:var(--emerald-soft)}
+  .month-select{
+    appearance:none;-webkit-appearance:none;
+    background:rgba(255,255,255,.04) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238b9c95' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--muted);
+    font-family:inherit;font-size:12px;
+    padding:8px 30px 8px 11px;
+    outline:none;
+    max-width:170px;
+  }
+  .month-select:focus{border-color:rgba(30,194,124,.5)}
+
+  /* ---------- ranking ---------- */
+  .sort-group{display:inline-flex;padding:3px;border-radius:11px;background:rgba(0,0,0,.32);border:1px solid var(--line);gap:2px}
+  .sort-btn{
+    border:0;background:none;border-radius:8px;
+    padding:7px 11px;font-size:11.5px;color:var(--muted-2);
+    transition:background .18s,color .18s;white-space:nowrap;
+  }
+  .sort-btn[aria-pressed="true"]{background:rgba(255,255,255,.08);color:var(--text);font-weight:700}
+  .rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .rank-item{
+    display:grid;
+    grid-template-columns:26px minmax(0,1fr) auto 26px;
+    align-items:center;
+    gap:10px;
+    padding:12px 12px 12px 10px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:linear-gradient(170deg,rgba(255,255,255,.032),rgba(255,255,255,.006));
+    transition:border-color .18s,background .18s;
+  }
+  .rank-item:hover{border-color:var(--line-strong)}
+  .rank-item.top{border-color:rgba(232,200,138,.3);background:linear-gradient(170deg,rgba(232,200,138,.10),rgba(232,200,138,.015))}
+  .rank-no{
+    width:24px;height:24px;border-radius:8px;
+    display:grid;place-items:center;
+    font-size:11px;font-weight:800;
+    color:var(--muted-2);
+    background:rgba(255,255,255,.05);
+    font-variant-numeric:tabular-nums;
+  }
+  .rank-item.top .rank-no{background:linear-gradient(180deg,#f6e2b4,#b98f45);color:#241a06}
+  .rank-main{min-width:0;display:flex;flex-direction:column;gap:5px}
+  .rank-name-row{display:flex;align-items:center;gap:6px;min-width:0}
+  .rank-name{
+    font-size:13px;font-weight:700;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .type-chip{
+    flex:0 0 auto;
+    font-size:9.5px;line-height:1;
+    padding:3px 6px;border-radius:5px;
+    border:1px solid var(--line);
+    color:var(--muted-2);
+    white-space:nowrap;
+    background:rgba(255,255,255,.03);
+  }
+  .rank-meta{font-size:10.5px;color:var(--muted-2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .rank-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0e8a58,#3ce09a);transition:width .5s cubic-bezier(.22,.9,.3,1)}
+  .rank-item.top .rank-bar span{background:linear-gradient(90deg,#a8792b,#f6e2b4)}
+  .rank-val{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto}
+  .rank-val strong{font-size:14px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rank-val .u{font-size:9.5px;color:var(--muted-2);letter-spacing:.02em}
+  .mini-badge{
+    font-size:9.5px;font-weight:800;line-height:1;
+    padding:2px 5px;border-radius:4px;
+    font-variant-numeric:tabular-nums;
+  }
+  .mini-badge.g-s{background:rgba(232,200,138,.18);color:var(--gold-2)}
+  .mini-badge.g-a{background:rgba(30,194,124,.16);color:var(--emerald-soft)}
+  .mini-badge.g-b{background:rgba(132,184,255,.15);color:#b9d7ff}
+  .mini-badge.g-c{background:rgba(255,196,110,.14);color:#ffd39a}
+  .mini-badge.g-d{background:rgba(255,111,111,.15);color:var(--red-soft)}
+  .del-btn{
+    width:26px;height:26px;flex:0 0 26px;
+    border-radius:8px;border:1px solid transparent;
+    background:rgba(255,255,255,.03);
+    color:var(--muted-2);
+    font-size:15px;line-height:1;
+    display:grid;place-items:center;
+    transition:color .18s,background .18s,border-color .18s;
+  }
+  .del-btn:hover{color:var(--red-soft);background:rgba(255,111,111,.1);border-color:rgba(255,111,111,.3)}
+  .empty{
+    border:1px dashed rgba(255,255,255,.12);
+    border-radius:14px;
+    padding:26px 18px;
+    text-align:center;
+    color:var(--muted-2);
+    font-size:12.5px;
+    line-height:1.7;
+  }
+  .empty b{display:block;color:var(--muted);font-size:13px;margin-bottom:4px;font-weight:700}
+  .rank-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .foot-note{font-size:10.5px;color:var(--muted-2)}
+
+  footer.page-foot{
+    margin-top:26px;padding:0 2px;
+    font-size:10.5px;color:var(--muted-2);line-height:1.75;
+  }
+  footer.page-foot b{color:var(--muted)}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    z-index:50;
+    display:flex;align-items:center;gap:8px;
+    padding:11px 16px;border-radius:12px;
+    background:rgba(16,26,22,.97);
+    border:1px solid rgba(30,194,124,.35);
+    color:#dff7ec;font-size:12.5px;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.9);
+    opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s;
+    max-width:calc(100vw - 32px);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);flex:0 0 auto}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .result-card{position:relative;top:auto}
+    .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:600px){
+    body{font-size:14.5px}
+    .topbar{padding:16px 16px 0}
+    main{padding:16px 16px 60px}
+    .card{padding:17px;border-radius:18px}
+    .card-head{margin-bottom:14px}
+    .hero{padding:6px 0 16px}
+    .hero p{font-size:13px}
+    .mw-chip{font-size:11px;padding:7px 11px}
+    .seg-btn{font-size:12px;padding:8px 10px}
+    .real-wage .value{font-size:clamp(34px,11vw,46px)}
+    .rank-item{grid-template-columns:24px minmax(0,1fr) auto 24px;gap:8px;padding:11px 10px}
+    .rank-val strong{font-size:13px}
+    .stat{padding:12px 11px}
+    .stat .v{font-size:16px}
+    .time-grid{gap:7px}
+    .rank-foot{gap:8px}
+  }
+  @media(max-width:380px){
+    .stat-grid{grid-template-columns:minmax(0,1fr)}
+    .mw-chip .dot{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 17.5 9.2 11l3.3 3.2L20 5.5" stroke="#3ce09a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15.4 5.5H20v4.6" stroke="#e8c88a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <b>진짜 시급 계산기</b>
+      <span>REAL WAGE CALCULATOR</span>
+    </div>
+  </div>
+  <div class="top-spacer"></div>
+  <div class="mw-chip"><span class="dot" aria-hidden="true"></span>2026 최저시급 <b class="num">10,030원</b></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Short-term work &amp; review value audit</div>
+    <h1>표면 시급 말고,<br><em>진짜 시급</em>으로 계산해라</h1>
+    <p>왕복 이동과 준비 시간, 교통비·식비, 세금 공제까지 전부 넣고 다시 계산합니다. <b>지급액 ÷ 실제로 쓴 모든 시간</b>이 진짜 시급입니다.</p>
+  </section>
+
+  <div class="layout">
+    <!-- ============ FORM ============ -->
+    <div class="col">
+      <section class="card" aria-labelledby="formTitle">
+        <div class="card-head">
+          <div class="card-title">
+            <h2 id="formTitle">항목 입력</h2>
+            <span>입력하는 즉시 오른쪽에서 계산됩니다</span>
+          </div>
+        </div>
+
+        <form id="wageForm" novalidate>
+          <div class="field">
+            <div class="field-label">유형</div>
+            <div class="segmented" id="typeGroup" role="group" aria-label="알바 유형 선택"></div>
+          </div>
+
+          <div class="field">
+            <label for="itemName">항목명 <span class="hint">예: 안내데스크 1일 알바</span></label>
+            <div class="input-shell">
+              <input id="itemName" type="text" maxlength="40" placeholder="어떤 일인지 적어두세요" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gross">총 지급액 <span class="hint">현물·포인트는 환산 가치로</span></label>
+            <div class="input-shell big">
+              <input id="gross" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="suffix">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">공제 방식</div>
+            <div class="segmented" id="dedGroup" role="group" aria-label="공제 방식 선택"></div>
+          </div>
+
+          <div class="field">
+            <label for="cost">부대 비용 <span class="hint">왕복 교통비 · 식비 등</span></label>
+            <div class="input-shell">
+              <input id="cost" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="suffix">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">투입 시간 <span class="hint">작업 + 이동·준비</span></div>
+            <div class="time-grid" style="margin-bottom:8px">
+              <div>
+                <div class="hint" style="font-size:10.5px;color:var(--muted-2);margin-bottom:5px">실제 작업·근무</div>
+                <div class="time-box">
+                  <input id="workH" type="text" inputmode="numeric" maxlength="2" placeholder="0" aria-label="작업 시간(시간)">
+                  <span>시간</span>
+                  <input id="workM" type="text" inputmode="numeric" maxlength="2" placeholder="0" aria-label="작업 시간(분)">
+                  <span>분</span>
+                </div>
+              </div>
+              <div>
+                <div class="hint" style="font-size:10.5px;color:var(--muted-2);margin-bottom:5px">왕복 이동·준비</div>
+                <div class="time-box">
+                  <input id="travelH" type="text" inputmode="numeric" maxlength="2" placeholder="0" aria-label="이동 준비 시간(시간)">
+                  <span>시간</span>
+                  <input id="travelM" type="text" inputmode="numeric" maxlength="2" placeholder="0" aria-label="이동 준비 시간(분)">
+                  <span>분</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">기록 추가하기</button>
+            <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-ghost" type="button" id="sampleBtn">샘플 데이터 채우기</button>
+              <button class="btn btn-ghost" type="button" id="clearFormBtn">입력 비우기</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ============ RESULT ============ -->
+    <div class="col">
+      <section class="card result-card" aria-labelledby="resultTitle">
+        <div class="result-top">
+          <div>
+            <div class="label" id="resultTitle">실시간 분석</div>
+            <div class="result-sub" id="resultName">입력 중인 항목</div>
+          </div>
+          <div class="grade-badge" id="gradeBadge" title="최저시급 대비 가성비 등급">
+            <span class="letter" id="gradeLetter">–</span><span id="gradeText">등급 대기</span>
+          </div>
+        </div>
+
+        <div class="real-wage">
+          <span class="value num" id="outReal">0</span>
+          <span class="unit">원 / 시간</span>
+        </div>
+        <div class="result-sub" id="outRealNote">지급액과 근무 시간을 넣으면 진짜 시급이 나옵니다</div>
+
+        <div class="compare" aria-hidden="true">
+          <div class="cmp-row">
+            <span class="nm">표면 시급</span>
+            <span class="cmp-track"><span class="cmp-fill surface" id="barSurface" style="width:0%"></span></span>
+            <span class="val num" id="outSurface">0원</span>
+          </div>
+          <div class="cmp-row">
+            <span class="nm">진짜 시급</span>
+            <span class="cmp-track"><span class="cmp-fill real" id="barReal" style="width:0%"></span></span>
+            <span class="val num" id="outRealSm">0원</span>
+          </div>
+        </div>
+
+        <div class="eff-block">
+          <div class="eff-head">
+            <span class="t">2026 최저시급 대비 효율</span>
+            <span class="p num" id="outEff">0%</span>
+          </div>
+          <div class="eff-track">
+            <div class="eff-fill" id="effFill" style="width:0%"></div>
+            <div class="eff-marker" title="최저시급 100%"></div>
+          </div>
+          <div class="eff-scale"><span>0%</span><span>최저 100%</span><span>200%+</span></div>
+        </div>
+
+        <div class="breakdown">
+          <div class="bd-row"><span class="k"><i></i>총 지급액</span><span class="v num" id="bdGross">0원</span></div>
+          <div class="bd-row"><span class="k"><i></i>공제</span><span class="v minus num" id="bdDed">-0원</span></div>
+          <div class="bd-row"><span class="k"><i></i>부대 비용</span><span class="v minus num" id="bdCost">-0원</span></div>
+          <div class="bd-row total"><span class="k"><i></i>세후 순수익</span><span class="v num" id="bdNet">0원</span></div>
+          <div class="bd-row"><span class="k"><i></i>총 투입 시간</span><span class="v num" id="bdTime">0분</span></div>
+          <div class="bd-row"><span class="k"><i></i>작업 / 이동</span><span class="v num" id="bdSplit">0분 / 0분</span></div>
+          <div class="bd-row"><span class="k"><i></i>표면 시급 대비</span><span class="v num" id="bdGap">0%</span></div>
+        </div>
+        <div class="insight" id="insight" hidden></div>
+        <div class="idle-note" id="idleNote">표면 시급은 지급액을 작업 시간으로만 나눈 값입니다. 이동·준비 시간과 부대비용이 빠져 있어 실제보다 높게 보입니다.</div>
+      </section>
+
+      <section class="card" aria-labelledby="gradeGuideTitle">
+        <div class="card-head" style="margin-bottom:11px">
+          <div class="card-title">
+            <h2 id="gradeGuideTitle" style="font-size:13.5px">가성비 등급 기준</h2>
+            <span>진짜 시급 ÷ 2026 최저시급 10,030원</span>
+          </div>
+        </div>
+        <div class="grade-legend">
+          <span class="lg g-s"><b>S</b>150%↑</span>
+          <span class="lg g-a"><b>A</b>120%↑</span>
+          <span class="lg g-b"><b>B</b>100%↑</span>
+          <span class="lg g-c"><b>C</b>70%↑</span>
+          <span class="lg g-d"><b>D</b>70%↓</span>
+        </div>
+        <p class="lg-note">이동·준비 시간을 빼고 계산한 표면 시급은 대개 한 등급 위로 나옵니다. 진짜 시급이 최저시급보다 낮으면 일해서 손해 보는 시간이 있다는 뜻입니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ STATS + RANKING ============ -->
+  <section class="card" style="margin-top:18px" aria-labelledby="statTitle">
+    <div class="card-head">
+      <div class="card-title">
+        <h2 id="statTitle">월간 통계 · 가성비 랭킹</h2>
+        <span id="statSub">기록된 항목 기준 요약</span>
+      </div>
+      <select class="month-select" id="monthSelect" aria-label="통계 기간 선택"></select>
+    </div>
+
+    <div class="stat-grid" style="margin-bottom:18px">
+      <div class="stat wealth">
+        <span class="k">누적 순수익</span>
+        <span class="v num" id="sNet">0원</span>
+        <span class="sub" id="sNetSub">0건</span>
+      </div>
+      <div class="stat">
+        <span class="k">총 투입 시간</span>
+        <span class="v num" id="sTime">0시간</span>
+        <span class="sub" id="sTimeSub">작업 + 이동</span>
+      </div>
+      <div class="stat">
+        <span class="k">평균 진짜 시급</span>
+        <span class="v num" id="sAvg">0원</span>
+        <span class="sub">시간 가중 평균</span>
+      </div>
+      <div class="stat accent">
+        <span class="k">최고 가성비</span>
+        <span class="v num" id="sBest">–</span>
+        <span class="sub" id="sBestSub">기록 없음</span>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <div class="foot-note" id="rankCount">0건</div>
+      <div class="sort-group" id="sortGroup" role="group" aria-label="정렬 방식">
+        <button class="sort-btn" type="button" data-sort="rate" aria-pressed="true">진짜 시급 높은 순</button>
+        <button class="sort-btn" type="button" data-sort="recent" aria-pressed="false">최신순</button>
+      </div>
+    </div>
+
+    <ul class="rank-list" id="rankList"></ul>
+    <div class="empty" id="rankEmpty">
+      <b>아직 기록이 없습니다</b>
+      위 입력 폼으로 첫 항목을 추가하거나<br>샘플 데이터로 비교를 바로 볼 수 있습니다.
+    </div>
+
+    <div class="rank-foot">
+      <span class="foot-note">막대 길이 = 이 목록 최고 진짜 시급 대비 비율</span>
+      <button class="btn btn-ghost btn-danger" type="button" id="resetBtn">전체 초기화</button>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <b>기준</b> · 2026년 최저시급 10,030원. 3.3% 사업소득 공제와 4대보험 약 9.4%는 개략 추정치이며 실제 고지액과 다를 수 있습니다.<br>
+    등급은 진짜 시급 ÷ 최저시급 비율로 S(150%↑) · A(120%↑) · B(100%↑) · C(70%↑) · D(70% 미만)로 나눕니다. 기록은 이 브라우저에만 저장됩니다.
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MIN_WAGE = 10030;
+  var STORE_KEY = 'realWageCalc.items.v1';
+
+  var TYPES = [
+    { id: 'short',   label: '단기알바',   color: '#5ad2a0' },
+    { id: 'regular', label: '정기알바',   color: '#84b8ff' },
+    { id: 'review',  label: '체험단·리뷰', color: '#e8c88a' },
+    { id: 'apptech', label: '앱테크·설문', color: '#c3a6ff' },
+    { id: 'etc',     label: '기타 부업',  color: '#9fb0a9' }
+  ];
+
+  var DEDUCTIONS = [
+    { id: 'tax3', label: '사업소득', note: '3.3%', rate: 0.033 },
+    { id: 'ins',  label: '4대보험', note: '약 9.4%', rate: 0.094 },
+    { id: 'none', label: '공제 없음', note: '0%', rate: 0 }
+  ];
+
+  var GRADES = {
+    S: { label: '최상', cls: 'g-s' },
+    A: { label: '우수', cls: 'g-a' },
+    B: { label: '적정', cls: 'g-b' },
+    C: { label: '주의', cls: 'g-c' },
+    D: { label: '비효율', cls: 'g-d' }
+  };
+
+  var state = {
+    type: 'short',
+    deduction: 'tax3',
+    sort: 'rate',
+    month: 'all',
+    items: []
+  };
+
+  /* ---------------- helpers ---------------- */
+  function $(id) { return document.getElementById(id); }
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmt(n) {
+    var v = Math.round(Number(n) || 0);
+    return v.toLocaleString('ko-KR');
+  }
+
+  function won(n) { return fmt(n) + '원'; }
+
+  function digitsOf(el) { return Number(String(el.value || '').replace(/[^0-9]/g, '')) || 0; }
+
+  function bindMoney(el) {
+    el.addEventListener('focus', function () { try { el.select(); } catch (e) {} });
+    el.addEventListener('input', function () {
+      var d = String(el.value || '').replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+      if (d.length > 12) { d = d.slice(0, 12); }
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+      onFormChange();
+    });
+  }
+
+  function bindTime(el, max) {
+    el.addEventListener('focus', function () { try { el.select(); } catch (e) {} });
+    el.addEventListener('input', function () {
+      var d = String(el.value || '').replace(/[^0-9]/g, '');
+      if (d.length > 2) { d = d.slice(0, 2); }
+      var n = Number(d) || 0;
+      if (n > max) { n = max; }
+      el.value = d === '' ? '' : String(n);
+      onFormChange();
+    });
+    el.addEventListener('blur', function () {
+      if (el.value === '') { el.value = '0'; onFormChange(); }
+    });
+  }
+
+  function minutesOf(hEl, mEl) {
+    var h = Number(String(hEl.value || '').replace(/[^0-9]/g, '')) || 0;
+    var m = Number(String(mEl.value || '').replace(/[^0-9]/g, '')) || 0;
+    if (m > 59) { m = 59; }
+    return h * 60 + m;
+  }
+
+  function hm(minutes) {
+    var m = Math.max(0, Math.round(minutes));
+    var h = Math.floor(m / 60);
+    var mm = m % 60;
+    if (h && mm) { return h + '시간 ' + mm + '분'; }
+    if (h) { return h + '시간'; }
+    return mm + '분';
+  }
+
+  function typeInfo(id) {
+    for (var i = 0; i < TYPES.length; i++) { if (TYPES[i].id === id) { return TYPES[i]; } }
+    return TYPES[TYPES.length - 1];
+  }
+
+  function rateOf(id) {
+    for (var i = 0; i < DEDUCTIONS.length; i++) { if (DEDUCTIONS[i].id === id) { return DEDUCTIONS[i].rate; } }
+    return 0;
+  }
+
+  function gradeOf(eff) {
+    if (eff >= 150) { return 'S'; }
+    if (eff >= 120) { return 'A'; }
+    if (eff >= 100) { return 'B'; }
+    if (eff >= 70) { return 'C'; }
+    return 'D';
+  }
+
+  function dateLabel(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '.' + d.getDate();
+  }
+
+  function monthKey(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  function monthLabel(key) {
+    var parts = key.split('-');
+    return parts[0] + '년 ' + Number(parts[1]) + '월';
+  }
+
+  /* ---------------- core math ---------------- */
+  function compute(item) {
+    var gross = Math.max(0, Number(item.gross) || 0);
+    var cost = Math.max(0, Number(item.cost) || 0);
+    var rate = rateOf(item.deduction);
+    var ded = Math.round(gross * rate);
+    var net = gross - ded - cost;
+
+    var workMin = Math.max(0, Math.round(Number(item.workMin) || 0));
+    var travelMin = Math.max(0, Math.round(Number(item.travelMin) || 0));
+    var totalMin = workMin + travelMin;
+
+    var workH = workMin / 60;
+    var totalH = totalMin / 60;
+
+    var surface = workH > 0 ? gross / workH : 0;
+    var real = totalH > 0 ? net / totalH : 0;
+    var eff = MIN_WAGE > 0 ? (real / MIN_WAGE) * 100 : 0;
+    var gap = surface > 0 ? (1 - real / surface) * 100 : 0;
+
+    return {
+      gross: gross, cost: cost, ded: ded, net: net,
+      workMin: workMin, travelMin: travelMin, totalMin: totalMin,
+      workH: workH, totalH: totalH,
+      surface: surface, real: real, eff: eff, gap: gap,
+      grade: gradeOf(eff)
+    };
+  }
+
+  /* ---------------- storage ---------------- */
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') { return null; }
+    var typeOk = false;
+    for (var i = 0; i < TYPES.length; i++) { if (TYPES[i].id === raw.type) { typeOk = true; } }
+    var dedOk = false;
+    for (var j = 0; j < DEDUCTIONS.length; j++) { if (DEDUCTIONS[j].id === raw.deduction) { dedOk = true; } }
+    var ts = Number(raw.createdAt);
+    return {
+      id: String(raw.id || ('it' + Math.random().toString(36).slice(2, 9))),
+      type: typeOk ? raw.type : 'etc',
+      name: String(raw.name || '이름 없는 기록').slice(0, 40),
+      gross: Math.max(0, Number(raw.gross) || 0),
+      cost: Math.max(0, Number(raw.cost) || 0),
+      deduction: dedOk ? raw.deduction : 'none',
+      workMin: Math.max(0, Math.round(Number(raw.workMin) || 0)),
+      travelMin: Math.max(0, Math.round(Number(raw.travelMin) || 0)),
+      createdAt: isFinite(ts) && ts > 0 ? ts : Date.now()
+    };
+  }
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) { return []; }
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) { return []; }
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var n = normalize(arr[i]);
+        if (n) { out.push(n); }
+      }
+      return out;
+    } catch (e) { return []; }
+  }
+
+  function save() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state.items)); } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------------- build static controls ---------------- */
+  function buildTypeButtons() {
+    var box = $('typeGroup');
+    box.innerHTML = '';
+    TYPES.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'seg-btn';
+      b.dataset.type = t.id;
+      b.textContent = t.label;
+      b.setAttribute('aria-pressed', String(state.type === t.id));
+      b.addEventListener('click', function () {
+        state.type = t.id;
+        var all = box.querySelectorAll('.seg-btn');
+        for (var i = 0; i < all.length; i++) {
+          all[i].setAttribute('aria-pressed', String(all[i].dataset.type === t.id));
+        }
+        onFormChange();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function buildDedButtons() {
+    var box = $('dedGroup');
+    box.innerHTML = '';
+    DEDUCTIONS.forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'seg-btn';
+      b.dataset.ded = d.id;
+      b.setAttribute('aria-pressed', String(state.deduction === d.id));
+      b.innerHTML = esc(d.label) + '<span class="rate">' + esc(d.note) + '</span>';
+      b.setAttribute('aria-label', d.label + ' ' + d.note);
+      b.addEventListener('click', function () {
+        state.deduction = d.id;
+        var all = box.querySelectorAll('.seg-btn');
+        for (var i = 0; i < all.length; i++) {
+          all[i].setAttribute('aria-pressed', String(all[i].dataset.ded === d.id));
+        }
+        onFormChange();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------------- live result ---------------- */
+  function readForm() {
+    return {
+      type: state.type,
+      name: $('itemName').value.trim(),
+      gross: digitsOf($('gross')),
+      cost: digitsOf($('cost')),
+      deduction: state.deduction,
+      workMin: minutesOf($('workH'), $('workM')),
+      travelMin: minutesOf($('travelH'), $('travelM'))
+    };
+  }
+
+  function onFormChange() {
+    var f = readForm();
+    renderLive(f);
+  }
+
+  function paintIdle(c) {
+    $('idleNote').style.display = '';
+    $('insight').hidden = true;
+    $('resultName').textContent = '입력 중인 항목';
+    $('outReal').textContent = '0';
+    $('outReal').className = 'value num';
+    $('outRealSm').textContent = '0원';
+    $('outSurface').textContent = '0원';
+    $('outEff').textContent = '0%';
+    $('outRealNote').textContent = '지급액과 근무 시간을 넣으면 진짜 시급이 나옵니다';
+    $('barSurface').style.width = '0%';
+    $('barReal').style.width = '0%';
+    $('effFill').style.width = '0%';
+    $('bdGross').textContent = won(c.gross);
+    $('bdDed').textContent = '-' + won(c.ded);
+    $('bdCost').textContent = '-' + won(c.cost);
+    $('bdNet').textContent = won(c.net);
+    $('bdTime').textContent = hm(c.totalMin);
+    $('bdSplit').textContent = hm(0) + ' / ' + hm(0);
+    $('bdGap').textContent = '0%';
+    $('bdGap').classList.remove('minus');
+    $('gradeBadge').className = 'grade-badge';
+    $('gradeLetter').textContent = '–';
+    $('gradeText').textContent = '등급 대기';
+  }
+
+  function paint(c, opts) {
+    $('idleNote').style.display = 'none';    $('resultName').textContent = opts.preview
+      ? '최고 기록 미리보기 · ' + opts.name
+      : (opts.name ? opts.name : typeInfo(state.type).label + ' · 입력 중');
+
+    $('outReal').textContent = fmt(c.real);
+    $('outReal').className = 'value num' + (c.real < 0 ? ' neg' : '');
+    $('outRealSm').textContent = won(c.real);
+    $('outSurface').textContent = won(c.surface);
+    $('outEff').textContent = c.eff.toFixed(1) + '%';
+    $('outRealNote').textContent = opts.preview
+      ? '저장된 기록 중 가성비 최고 · 입력을 시작하면 내 항목 기준으로 바뀝니다'
+      : hm(c.totalMin) + ' 투입 · 세후 순수익 ' + won(c.net) + ' 기준';
+
+    var maxBar = Math.max(c.surface, Math.max(c.real, 0), 1);
+    $('barSurface').style.width = Math.max(2, (c.surface / maxBar) * 100).toFixed(1) + '%';
+    $('barReal').style.width = (c.real > 0 ? Math.max(1.5, (c.real / maxBar) * 100) : 0).toFixed(1) + '%';
+
+    var effWidth = Math.max(0, Math.min(c.eff, 200)) / 200 * 100;
+    $('effFill').style.width = effWidth.toFixed(1) + '%';
+
+    $('bdGross').textContent = won(c.gross);
+    $('bdDed').textContent = '-' + won(c.ded);
+    $('bdCost').textContent = '-' + won(c.cost);
+    $('bdNet').textContent = won(c.net);
+    $('bdTime').textContent = hm(c.totalMin);
+    $('bdSplit').textContent = hm(c.workMin) + ' / ' + hm(c.travelMin);
+
+    var gapEl = $('bdGap');
+    if (c.gap >= 0) {
+      gapEl.textContent = '-' + c.gap.toFixed(1) + '%';
+      gapEl.classList.add('minus');
+    } else {
+      gapEl.textContent = '+' + Math.abs(c.gap).toFixed(1) + '%';
+      gapEl.classList.remove('minus');
+    }
+
+    var g = GRADES[c.grade];
+    $('gradeBadge').className = 'grade-badge ' + g.cls;
+    $('gradeLetter').textContent = c.grade;
+    $('gradeText').textContent = g.label;
+
+    var ins = [];
+    if (c.travelMin > 0) {
+      ins.push('왕복 이동·준비 ' + hm(c.travelMin) + ' 때문에 진짜 시급이 표면보다 <b>' + Math.abs(c.gap).toFixed(1) + '%</b> ' + (c.gap >= 0 ? '낮습니다' : '높습니다') + '.');
+    }
+    if (c.ded > 0 && c.cost > 0) {
+      ins.push('공제 ' + won(c.ded) + ' + 부대비용 ' + won(c.cost) + '이 빠져 순수익은 <b>' + won(c.net) + '</b>입니다.');
+    } else if (c.ded > 0) {
+      ins.push('공제 ' + won(c.ded) + '이 빠져 순수익은 <b>' + won(c.net) + '</b>입니다.');
+    } else if (c.cost > 0) {
+      ins.push('부대비용 ' + won(c.cost) + '이 빠져 순수익은 <b>' + won(c.net) + '</b>입니다.');
+    }
+    if (!ins.length) {
+      ins.push('이동·부대비용이 없는 순수 작업이라 표면 시급과 거의 같습니다.');
+    }
+    $('insight').innerHTML = ins.join(' ');
+    $('insight').hidden = false;
+  }
+
+  function renderLive(f) {
+    var c = compute(f);
+    var typing = c.gross > 0 || c.workMin > 0 || !!f.name;
+
+    if (typing) {
+      if (c.gross > 0 && c.workMin > 0) {
+        paint(c, { name: f.name, preview: false });
+      } else {
+        paintIdle(c);
+      }
+      return;
+    }
+
+    if (state.items.length) {
+      var best = null, bestC = null;
+      state.items.forEach(function (it) {
+        var cc = compute(it);
+        if (!bestC || cc.real > bestC.real) { best = it; bestC = cc; }
+      });
+      paint(bestC, { name: best.name, preview: true });
+      return;
+    }
+
+    paintIdle(c);
+  }
+
+
+  /* ---------------- stats ---------------- */
+  function filteredItems() {
+    if (state.month === 'all') { return state.items.slice(); }
+    return state.items.filter(function (it) { return monthKey(it.createdAt) === state.month; });
+  }
+
+  function rebuildMonthOptions() {
+    var sel = $('monthSelect');
+    var keys = {};
+    state.items.forEach(function (it) { keys[monthKey(it.createdAt)] = true; });
+    var list = Object.keys(keys).sort().reverse();
+
+    if (state.month !== 'all' && list.indexOf(state.month) === -1) { state.month = 'all'; }
+
+    var html = '<option value="all">전체 기간</option>';
+    list.forEach(function (k) {
+      html += '<option value="' + esc(k) + '">' + esc(monthLabel(k)) + '</option>';
+    });
+    sel.innerHTML = html;
+    sel.value = state.month;
+  }
+
+  function renderStats() {
+    var list = filteredItems();
+    var sumNet = 0, sumMin = 0, best = null, bestVal = -Infinity;
+
+    list.forEach(function (it) {
+      var c = compute(it);
+      sumNet += c.net;
+      sumMin += c.totalMin;
+      if (c.real > bestVal) { bestVal = c.real; best = { item: it, c: c }; }
+    });
+
+    var avg = sumMin > 0 ? sumNet / (sumMin / 60) : 0;
+
+    $('sNet').textContent = won(sumNet);
+    $('sNet').className = 'v num';
+    $('sNetSub').textContent = list.length + '건 기록';
+    $('sTime').textContent = sumMin > 0 ? hm(sumMin) : '0시간';
+    $('sTimeSub').textContent = list.length ? '작업 + 이동 포함' : '기록 없음';
+    $('sAvg').textContent = list.length && sumMin > 0 ? won(avg) : '0원';
+
+    if (best) {
+      $('sBest').textContent = won(best.c.real);
+      $('sBestSub').textContent = best.item.name + ' · ' + best.c.grade + '급';
+      $('sBestSub').title = best.item.name;
+    } else {
+      $('sBest').textContent = '–';
+      $('sBestSub').textContent = '기록 없음';
+    }
+
+    $('statSub').textContent = state.month === 'all'
+      ? '전체 기록 ' + state.items.length + '건 요약'
+      : monthLabel(state.month) + ' 기록 ' + list.length + '건 요약';
+  }
+
+  /* ---------------- ranking ---------------- */
+  function renderRank() {
+    var list = filteredItems();
+    var map = list.map(function (it) { return { item: it, c: compute(it) }; });
+
+    if (state.sort === 'rate') {
+      map.sort(function (a, b) { return b.c.real - a.c.real || b.item.createdAt - a.item.createdAt; });
+    } else {
+      map.sort(function (a, b) { return b.item.createdAt - a.item.createdAt; });
+    }
+
+    var maxReal = 1;
+    map.forEach(function (m) { if (m.c.real > maxReal) { maxReal = m.c.real; } });
+
+    var ul = $('rankList');
+    ul.innerHTML = '';
+
+    $('rankEmpty').style.display = map.length ? 'none' : '';
+    $('rankCount').textContent = map.length ? map.length + '건 · ' + (state.sort === 'rate' ? '진짜 시급 높은 순' : '최신순') : '0건';
+
+    map.forEach(function (m, idx) {
+      var it = m.item, c = m.c;
+      var t = typeInfo(it.type);
+      var g = GRADES[c.grade];
+      var width = c.real > 0 ? Math.max(3, Math.min(100, (c.real / maxReal) * 100)) : 0;
+
+      var li = document.createElement('li');
+      li.className = 'rank-item' + (state.sort === 'rate' && idx === 0 && c.real > 0 ? ' top' : '');
+      li.innerHTML =
+        '<div class="rank-no num">' + (idx + 1) + '</div>' +
+        '<div class="rank-main">' +
+          '<div class="rank-name-row">' +
+            '<span class="rank-name" title="' + esc(it.name) + '">' + esc(it.name) + '</span>' +
+            '<span class="type-chip" style="color:' + t.color + ';border-color:' + t.color + '3d;background:' + t.color + '14">' + esc(t.label) + '</span>' +
+          '</div>' +
+          '<div class="rank-meta">순수익 ' + fmt(c.net) + '원 · ' + hm(c.totalMin) + ' · ' + dateLabel(it.createdAt) + '</div>' +
+          '<div class="rank-bar"><span style="width:' + width.toFixed(1) + '%"></span></div>' +
+        '</div>' +
+        '<div class="rank-val">' +
+          '<strong class="num"' + (c.real < 0 ? ' style="color:var(--red-soft)"' : '') + '>' + fmt(c.real) + '<span class="u"> 원/시</span></strong>' +
+          '<span class="mini-badge ' + g.cls + '">' + c.grade + ' · ' + c.eff.toFixed(0) + '%</span>' +
+        '</div>' +
+        '<button class="del-btn" type="button" aria-label="' + esc(it.name) + ' 삭제" data-id="' + esc(it.id) + '">×</button>';
+      ul.appendChild(li);
+    });
+  }
+
+  function renderAll() {
+    rebuildMonthOptions();
+    renderStats();
+    renderRank();
+    onFormChange();
+  }
+
+  /* ---------------- actions ---------------- */
+  var msgTimer = null;
+  function formMsg(text, ok) {
+    var el = $('formMsg');
+    el.textContent = text || '';
+    el.className = 'msg' + (ok ? ' ok' : '');
+    if (msgTimer) { clearTimeout(msgTimer); }
+    if (text) {
+      msgTimer = setTimeout(function () { el.textContent = ''; el.className = 'msg'; }, 3200);
+    }
+  }
+
+  function addItem(item, silent) {
+    var c = compute(item);
+    state.items.push(item);
+    if (state.month !== 'all') { state.month = 'all'; }
+    save();
+    renderAll();
+    if (!silent) {
+      toast('기록 추가 · 진짜 시급 ' + fmt(Math.max(c.real, 0)) + '원 (' + c.grade + '급)');
+    }
+  }
+
+  function handleSubmit(e) {
+    if (e) { e.preventDefault(); }
+    var f = readForm();
+
+    if (f.gross <= 0) { formMsg('총 지급액을 입력해 주세요.'); $('gross').focus(); return; }
+    if (f.workMin <= 0) { formMsg('실제 작업·근무 시간을 1분 이상 입력해 주세요.'); $('workH').focus(); return; }
+
+    var name = f.name || (typeInfo(f.type).label + ' ' + dateLabel(Date.now()));
+    var item = normalize({
+      id: 'it' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      type: f.type,
+      name: name,
+      gross: f.gross,
+      cost: f.cost,
+      deduction: f.deduction,
+      workMin: f.workMin,
+      travelMin: f.travelMin,
+      createdAt: Date.now()
+    });
+
+    addItem(item, false);
+    formMsg('방금 항목을 기록에 추가했습니다.', true);
+
+    $('itemName').value = '';
+    $('gross').value = '';
+    $('cost').value = '';
+    $('workH').value = '';
+    $('workM').value = '';
+    $('travelH').value = '';
+    $('travelM').value = '';
+    onFormChange();
+  }
+
+  var SAMPLES = [
+    { type: 'review',  name: '체험단 리뷰 작성',      gross: 45000,  cost: 0,     deduction: 'tax3', workMin: 90,  travelMin: 0,   daysAgo: 1 },
+    { type: 'apptech', name: '앱테크 설문 6건',       gross: 6500,   cost: 0,     deduction: 'none', workMin: 30,  travelMin: 0,   daysAgo: 2 },
+    { type: 'short',   name: '안내데스크 1일 알바',   gross: 120000, cost: 12000, deduction: 'tax3', workMin: 480, travelMin: 120, daysAgo: 4 },
+    { type: 'regular', name: '주말 카페 정기알바',    gross: 88000,  cost: 6000,  deduction: 'ins',  workMin: 480, travelMin: 60,  daysAgo: 7 },
+    { type: 'etc',     name: '지방 행사 스태프',      gross: 100000, cost: 35000, deduction: 'tax3', workMin: 300, travelMin: 300, daysAgo: 15 }
+  ];
+
+  function loadSamples() {
+    var existing = {};
+    state.items.forEach(function (it) { existing[it.name] = true; });
+
+    var added = 0;
+    var now = Date.now();
+    SAMPLES.forEach(function (s, i) {
+      if (existing[s.name]) { return; }
+      addItem(normalize({
+        id: 'sm' + now.toString(36) + i,
+        type: s.type,
+        name: s.name,
+        gross: s.gross,
+        cost: s.cost,
+        deduction: s.deduction,
+        workMin: s.workMin,
+        travelMin: s.travelMin,
+        createdAt: now - s.daysAgo * 86400000
+      }), true);
+      added++;
+    });
+
+    if (added) {
+      toast('샘플 ' + added + '건을 불러왔습니다. 비교해 보세요.');
+      formMsg('샘플 ' + added + '건을 불러왔습니다.', true);
+    } else {
+      toast('샘플 항목은 이미 모두 들어 있습니다.');
+    }
+  }
+
+  /* ---------------- reset (2단계 확인) ---------------- */
+  var resetArmed = false, resetTimer = null;
+  function onResetClick() {
+    var btn = $('resetBtn');
+    if (!resetArmed) {
+      resetArmed = true;
+      btn.textContent = '한 번 더 누르면 전체 삭제';
+      btn.style.color = 'var(--red-soft)';
+      btn.style.borderColor = 'rgba(255,111,111,.5)';
+      resetTimer = setTimeout(disarmReset, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    disarmReset();
+    var n = state.items.length;
+    state.items = [];
+    state.month = 'all';
+    save();
+    renderAll();
+    toast(n ? n + '건을 모두 지웠습니다.' : '이미 기록이 없습니다.');
+  }
+  function disarmReset() {
+    resetArmed = false;
+    var btn = $('resetBtn');
+    btn.textContent = '전체 초기화';
+    btn.style.color = '';
+    btn.style.borderColor = '';
+  }
+
+  /* ---------------- events ---------------- */
+  function bindEvents() {
+    $('wageForm').addEventListener('submit', handleSubmit);
+    $('sampleBtn').addEventListener('click', loadSamples);
+    $('clearFormBtn').addEventListener('click', function () {
+      $('itemName').value = '';
+      $('gross').value = '';
+      $('cost').value = '';
+      $('workH').value = '0';
+      $('workM').value = '0';
+      $('travelH').value = '0';
+      $('travelM').value = '0';
+      formMsg('');
+      onFormChange();
+      $('itemName').focus();
+    });
+
+    bindMoney($('gross'));
+    bindMoney($('cost'));
+    bindTime($('workH'), 99);
+    bindTime($('workM'), 59);
+    bindTime($('travelH'), 99);
+    bindTime($('travelM'), 59);
+    $('itemName').addEventListener('input', onFormChange);
+
+    var sortBox = $('sortGroup');
+    sortBox.addEventListener('click', function (e) {
+      var btn = e.target.closest('.sort-btn');
+      if (!btn) { return; }
+      state.sort = btn.dataset.sort;
+      var all = sortBox.querySelectorAll('.sort-btn');
+      for (var i = 0; i < all.length; i++) {
+        all[i].setAttribute('aria-pressed', String(all[i].dataset.sort === state.sort));
+      }
+      renderRank();
+    });
+
+    $('monthSelect').addEventListener('change', function (e) {
+      state.month = e.target.value;
+      renderStats();
+      renderRank();
+    });
+
+    $('rankList').addEventListener('click', function (e) {
+      var btn = e.target.closest('.del-btn');
+      if (!btn) { return; }
+      var id = btn.dataset.id;
+      var removed = null;
+      state.items = state.items.filter(function (it) {
+        if (it.id === id) { removed = it; return false; }
+        return true;
+      });
+      if (removed) {
+        save();
+        renderAll();
+        toast('"' + removed.name + '" 삭제됨');
+      }
+    });
+
+    $('resetBtn').addEventListener('click', onResetClick);
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    state.items = load();
+    buildTypeButtons();
+    buildDedButtons();
+    bindEvents();
+    $('workH').value = '';
+    renderAll();
+    if (state.items.length) {
+      $('sNetSub').textContent = state.items.length + '건 기록';
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
