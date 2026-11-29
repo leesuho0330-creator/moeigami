@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 육군 기술행정병 컷 비교기 · 입영 전략 플래너</title>
-<meta name="description" content="2027년 육군 기술행정병 배점 계산기와 특기별 최근 커트라인 비교, 다음 달 점수 시뮬레이터.">
+<title>2027 육군 기술행정병 컷 비교기 · 1월 추가모집 공석 · 입영 전략 플래너</title>
+<meta name="description" content="2027년 육군 기술행정병 배점 계산기와 특기별 최근 커트라인 비교, 1월 입영 추가모집 특기별 공석, 다음 달 점수 시뮬레이터.">
 <style>
   :root{
     --bg:#05080e;
@@ -104,7 +104,7 @@
     color:#0a0f16;background:var(--am);
   }
   .alert.cyan .alert-ico{background:var(--cy)}
-  .alert p{margin:0;min-width:0;overflow-wrap:anywhere}
+  .alert p{margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 
   /* ---------- layout ---------- */
   .layout{display:grid;grid-template-columns:minmax(0,396px) minmax(0,1fr);gap:16px;align-items:start}
@@ -391,6 +391,73 @@
     border-radius:11px;color:var(--mut);font-size:12.5px;
   }
 
+  /* ---------- recruitment tabs ---------- */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 13px}
+  .tab{
+    all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;
+    padding:9px 10px;border-radius:10px;border:1px solid var(--line2);
+    background:rgba(148,163,184,.035);
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .tab .tk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#c7d6e8;line-height:1.25}
+  .tab .ts{font-family:var(--mono);font-size:9.5px;color:var(--mut2);letter-spacing:.01em;line-height:1.35}
+  .tab em{
+    font-style:normal;font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.06em;
+    color:#062b20;background:#5eead4;border-radius:4px;padding:1px 4px;
+  }
+  .tab:hover{border-color:rgba(148,163,184,.34);background:rgba(148,163,184,.07)}
+  .tab[aria-selected="true"]{
+    border-color:rgba(52,211,153,.55);
+    background:linear-gradient(140deg,rgba(52,211,153,.16),rgba(34,211,238,.05));
+    box-shadow:inset 0 0 0 1px rgba(52,211,153,.16),0 10px 24px -20px rgba(52,211,153,.9);
+  }
+  .tab[aria-selected="true"] .tk{color:#fff}
+  .tab[aria-selected="true"] .ts{color:#8fe6cd}
+  .tab:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+  .alert .jump{
+    all:unset;cursor:pointer;flex:0 0 auto;white-space:nowrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:#062430;
+    background:#67e8f9;padding:5px 8px;border-radius:6px;margin-left:2px;
+  }
+  .alert .jump:hover{background:#a5f3fc}
+
+  /* ---------- january pane ---------- */
+  .jan-sum{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;
+    padding:12px;border-radius:11px;margin-bottom:10px;
+    border:1px solid rgba(34,211,238,.24);
+    background:linear-gradient(120deg,rgba(34,211,238,.10),rgba(52,211,153,.03));
+  }
+  .jan-total{display:grid;gap:1px;min-width:0}
+  .jan-total small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#7dd3fc;text-transform:uppercase}
+  .jan-total b{
+    font-size:clamp(28px,5vw,34px);font-weight:800;line-height:1.05;letter-spacing:-.045em;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#ffffff,#7ff0da);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .jan-total b em{font-style:normal;font-size:12px;color:var(--mut);-webkit-text-fill-color:var(--mut);margin-left:2px}
+  .jan-total span{font-size:10px;color:var(--mut2);font-family:var(--mono)}
+  .jan-open{font-size:10.5px;color:#9fe8cf;font-family:var(--mono);margin-top:2px;overflow-wrap:anywhere}
+  .jan-dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+  .jd{min-width:0;padding:7px 7px 6px;border-radius:8px;border:1px solid var(--line3);background:rgba(148,163,184,.045)}
+  .jd i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--mut2);white-space:nowrap}
+  .jd b{display:block;font-family:var(--mono);font-size:14px;color:#eaf6ff;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:1px}
+  .jd .jbar{height:4px;border-radius:99px;background:rgba(148,163,184,.14);margin-top:3px;overflow:hidden}
+  .jd .jbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#34d399)}
+  .dcrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 4px}
+  .dc{
+    display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;
+    padding:5px 2px;border-radius:7px;border:1px solid var(--line3);background:rgba(148,163,184,.04);
+  }
+  .dc i{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--mut2)}
+  .dc b{font-family:var(--mono);font-size:12px;color:#dfeafb;font-variant-numeric:tabular-nums}
+  .dc.off{opacity:.32}
+  .dc.top{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.09)}
+  .dc.top b{color:#a5f3fc}
+  .badge.slot{color:#052027;background:#67e8f9;border-color:#67e8f9}
+  .jan-card .gauge .fill{background:linear-gradient(90deg,rgba(34,211,238,.5),#22d3ee)}
+  .jan-card.j-big .gauge .fill{background:linear-gradient(90deg,rgba(52,211,153,.55),#34d399)}
+
   /* ---------- strategy ---------- */
   .reco{
     padding:12px;border-radius:11px;margin-bottom:12px;
@@ -443,6 +510,11 @@
   }
 
   @media (max-width:720px){
+    .jan-sum{grid-template-columns:minmax(0,1fr);gap:10px}
+    .tabs{gap:6px}
+    .tab{padding:8px 9px}
+    .tab .tk{font-size:11.5px}
+    .tab .ts{font-size:9px}
     .mbar{display:flex}
     body{padding-bottom:76px}
     .app{padding:14px 12px 24px}
@@ -473,16 +545,21 @@
     <div>
       <div class="eyebrow">Selection Console · ROKA 2027</div>
       <h1>육군 기술행정병 <span class="accent">컷 비교기</span></h1>
-      <p class="sub">내 점수로 특기별 합격 가능성을 실시간 판정 · 3월 입영 전략 플래너</p>
+      <p class="sub">내 점수로 특기별 합격 가능성을 실시간 판정 · 3월 정시 + 1월 추가모집 전략 플래너</p>
     </div>
     <div class="hud-right">
       <span class="chip live"><span class="dot"></span>26-11회차 컷 반영</span>
-      <span class="chip">27년 3월 모집</span>
-      <span class="chip warn" id="ddayChip" title="2026-12-03 14:00 마감">접수 마감 계산 중</span>
+      <span class="chip" id="periodChip">27년 3월 정시</span>
+      <span class="chip warn" id="ddayChip" title="2026-12-03 14:00 마감">마감 계산 중</span>
     </div>
   </header>
 
   <div class="alerts">
+    <div class="alert cyan">
+      <span class="alert-ico">!</span>
+      <p><b>1월 추가모집이 11/30(월) 14:00에 열립니다</b> — 1/4·1/11·1/18·1/25 입영 총 866명. 점수 컷이 아니라 <b>자격 충족 시 선착순(처리완료 순) 마감</b>입니다.</p>
+      <button class="jump" id="janJump" type="button">공석 보기</button>
+    </div>
     <div class="alert">
       <span class="alert-ico">!</span>
       <p><b>한국사능력검정시험 가산점 폐지</b> — 2025년 10월부터 0점 처리. 이 계산기의 가산점에 포함되지 않습니다.</p>
@@ -621,9 +698,22 @@
       <section class="panel" id="p-specs">
         <div class="panel-head">
           <span class="idx">03</span>
-          <h2>특기별 컷 비교</h2>
+          <h2 id="specTitle">특기별 컷 비교</h2>
           <span class="livechip" id="specCount">11개</span>
         </div>
+
+        <div class="tabs" role="tablist" aria-label="모집 구분">
+          <button class="tab" type="button" role="tab" id="tabMarch" aria-selected="true" aria-controls="paneMarch" data-tab="march">
+            <span class="tk">3월 정시</span>
+            <span class="ts">점수 경쟁 · 12/03 14:00 마감</span>
+          </button>
+          <button class="tab" type="button" role="tab" id="tabJan" aria-selected="false" aria-controls="paneJan" data-tab="jan" tabindex="-1">
+            <span class="tk">1월 추가모집 <em>NEW</em></span>
+            <span class="ts">11/30 14:00 선착순 · 866명</span>
+          </button>
+        </div>
+
+        <div id="paneMarch" role="tabpanel" aria-labelledby="tabMarch">
 
         <div class="toolbar">
           <div class="search">
@@ -648,6 +738,45 @@
         </div>
 
         <div class="spec-grid" id="specGrid"></div>
+
+        </div>
+
+        <div id="paneJan" role="tabpanel" aria-labelledby="tabJan" hidden>
+
+          <div class="alert" style="margin-bottom:10px">
+            <span class="alert-ico">!</span>
+            <p><b>중복 지원 불가</b> — 현재 3월 정시 등 모집병에 접수 중이거나 1차·최종합격한 경우 추가모집에 지원할 수 없습니다. <b>둘 중 하나만 선택</b>해야 합니다.</p>
+          </div>
+
+          <div class="jan-sum" id="janSummary"></div>
+
+          <p class="note cy">점수 컷 경쟁이 아니라 <b>자격 요건 충족 시 선착순(처리완료 순) 마감</b>입니다. 배점 계산기와 컷 비교는 <b>3월 정시</b> 탭에서 그대로 쓸 수 있습니다. 운전·의무·정비 계열은 면허 종류·자격 요건이 특기별로 다르니 공고문을 먼저 확인하세요.</p>
+
+          <div class="toolbar">
+            <div class="search">
+              <input id="janSearch" type="search" placeholder="특기 검색 (예: 조리, 수송, 탄약)" autocomplete="off" aria-label="1월 추가모집 특기 검색">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+            </div>
+            <div class="chips" id="janChips">
+              <button class="fchip" type="button" data-jfilter="all" aria-pressed="true">전체 <b id="jCntAll">48</b></button>
+              <button class="fchip" type="button" data-jfilter="big" aria-pressed="false">50명 이상 <b id="jCntBig">2</b></button>
+              <button class="fchip" type="button" data-jfilter="mid" aria-pressed="false">20~49명 <b id="jCntMid">11</b></button>
+              <button class="fchip" type="button" data-jfilter="small" aria-pressed="false">20명 미만 <b id="jCntSmall">35</b></button>
+            </div>
+            <div class="selwrap sm"><select class="sel sm" id="janSort" aria-label="1월 추가모집 정렬 기준">
+              <option value="total">공석 많은순</option>
+              <option value="date">빠른 입영일순</option>
+              <option value="name">이름순</option>
+            </select></div>
+          </div>
+
+          <div class="legend">
+            카드 아래 4칸은 <em>1/4 · 1/11 · 1/18 · 1/25</em> 입영일 공석 수 · 밝게 표시된 칸이 그 특기의 최다 입영일 · 배점 컷 없음
+          </div>
+
+          <div class="spec-grid" id="janGrid"></div>
+
+        </div>
       </section>
 
       <section class="panel" id="p-strategy">
@@ -668,11 +797,13 @@
           <li><span class="n">04</span><p><b>신체 조건을 먼저 확인.</b> 군사경찰은 175cm 이상·신체 1~2급·문신/색약 제한, 방공작전통제·휴대용유도무기는 색맹·색약 제한이 있습니다. 점수가 높아도 신체에서 막히면 지원이 무의미합니다.</p></li>
           <li><span class="n">05</span><p class="hot"><b>4월 입영부터 자격증 198개 폐지.</b> 3월 입영이면 현행 기준으로 인정되지만, 4월 이후로 밀리면 정찰 특기 태권도·유도 2단 이상만 남습니다. 자격증으로 점수를 만드는 전략은 3월에 걸어야 합니다.</p></li>
           <li><span class="n">06</span><p><b>컷은 회차마다 흔들립니다.</b> 26-11회차 공개 컷 기준입니다. <b>+2점 이상 여유</b>를 두고 1지망을 정하고, 경합권이면 2지망까지 같이 준비하세요.</p></li>
+          <li><span class="n">07</span><p class="hot"><b>11/30 14:00은 정각 경쟁.</b> 1월 추가모집은 점수전이 아니라 속도전입니다. 조리(217명)·수송운용(106명)은 여유가 있지만 군사경찰(39명)·방공작전통제(3명)·K-9자주포조종(5명)처럼 작은 특기는 오픈 직후 마감될 수 있으니, 특기와 입영일(1/4·1/11·1/18·1/25)을 미리 정해 두고 13:50까지는 로그인해 두세요.</p></li>
         </ul>
       </section>
 
       <div class="foot">
         <b>참고 자료</b> · 배점은 자격·면허 50 + 전공학과 40 + 가산점 10, 커트라인은 26-11회차(2027년 2월 입영) 공개 기준입니다.<br>
+        1월 추가모집 공석은 병무청 「’27년 1월 입영 육군 기술행정병 추가모집 인원」 공석현황(총 866명, 입영부대 육군훈련소) 기준입니다.<br>
         실제 선발은 특기별 공고문·신체검사·면접에 따라 달라지므로 최종 지원 전 병무청 공고를 확인하세요.
       </div>
 
@@ -691,7 +822,8 @@
 
   /* ---------------- data ---------------- */
   var KEY = 'mcp2027.state.v1';
-  var DEADLINE = new Date('2026-12-03T14:00:00+09:00');
+  var DEADLINE = new Date('2026-12-03T14:00:00+09:00');   /* 3월 정시 접수 마감 */
+  var JAN_OPEN = new Date('2026-11-30T14:00:00+09:00');   /* 1월 추가모집 오픈 (선착순) */
   var SCALE_MIN = 30, SCALE_MAX = 50;
 
   var QUAL = [
@@ -737,10 +869,66 @@
       tags: ['방공 계열', '정비 병행'], cond: '운용과 정비를 함께' }
   ];
 
+  /* 병무청 「’27년 1월 입영 육군 기술행정병 추가모집 인원」 공석현황 (2026-11-29 기준)
+     d = [1/4, 1/11, 1/18, 1/25] 입영일별 공석 수 */
+  var JAN_DATES = ['1/4', '1/11', '1/18', '1/25'];
+
+  var JAN = [
+    { code: '231.107', name: '조리', d: [0, 28, 96, 93] },
+    { code: '241.100', name: '수송운용(차량운전)', d: [3, 3, 5, 95] },
+    { code: '225.101', name: '탄약관리', d: [1, 9, 20, 19] },
+    { code: '241.106', name: '차륜형장갑차운전', d: [18, 0, 28, 0] },
+    { code: '321.101', name: '군사경찰', d: [0, 0, 0, 39] },
+    { code: '153.101', name: '감시장비운용', d: [2, 0, 0, 35] },
+    { code: '161.102', name: '장애물운용(M)', d: [14, 19, 0, 0] },
+    { code: '131.101', name: '견인포병', d: [0, 0, 29, 0] },
+    { code: '161.103', name: '장애물운용(E)', d: [10, 17, 0, 0] },
+    { code: '133.103', name: '사격지휘', d: [0, 0, 26, 0] },
+    { code: '131.103', name: '155mm자주포병', d: [0, 0, 24, 0] },
+    { code: '241.113', name: '크레인차량운전', d: [0, 21, 0, 0] },
+    { code: '132.102', name: 'K239포병', d: [0, 0, 20, 0] },
+    { code: '231.104', name: '연료관리', d: [0, 0, 0, 19] },
+    { code: '121.101', name: 'K계열전차승무', d: [0, 0, 2, 14] },
+    { code: '241.104', name: '견인차량운전', d: [15, 0, 0, 0] },
+    { code: '241.107', name: '차량부대정비', d: [14, 0, 0, 0] },
+    { code: '241.109', name: '구난차량운전', d: [13, 0, 0, 0] },
+    { code: '412.101', name: '전문간호', d: [0, 0, 11, 0], x: true },
+    { code: '412.105', name: '전문약제', d: [0, 0, 11, 0], x: true },
+    { code: '123.101', name: '장갑차조종', d: [0, 0, 0, 10] },
+    { code: '174.101', name: '레이다운용/정비', d: [1, 0, 0, 9] },
+    { code: '161.101', name: '야전공병', d: [0, 0, 7, 0] },
+    { code: '121.102', name: 'M계열전차승무', d: [0, 0, 6, 0] },
+    { code: '224.101', name: '차량정비', d: [0, 2, 0, 0] },
+    { code: '226.101', name: '장비수리부속공구보급', d: [0, 0, 0, 6] },
+    { code: '412.102', name: '전문치과', d: [0, 0, 6, 0], x: true },
+    { code: '123.103', name: 'K-21보병전투차량승무', d: [0, 0, 5, 0] },
+    { code: '131.107', name: 'K-9자주포조종', d: [5, 0, 0, 0] },
+    { code: '141.107', name: '천호운용/정비', d: [5, 0, 0, 0] },
+    { code: '163.108', name: '크레인운용', d: [0, 0, 5, 0] },
+    { code: '412.104', name: '전문방사선', d: [0, 0, 4, 0], x: true },
+    { code: '141.104', name: '방공작전통제', d: [3, 0, 0, 0] },
+    { code: '141.101', name: '발칸운용/정비', d: [2, 0, 0, 0] },
+    { code: '175.103', name: '정보체계운용정비', d: [0, 0, 0, 2] },
+    { code: '231.103', name: '지원보급', d: [0, 0, 0, 2] },
+    { code: '231.106', name: '물자근무지원', d: [0, 2, 0, 0] },
+    { code: '133.107', name: '포병측지', d: [0, 0, 1, 0] },
+    { code: '134.101', name: '현무포병', d: [0, 1, 0, 0] },
+    { code: '143.101', name: '방공레이더운용/정비', d: [1, 0, 0, 0] },
+    { code: '163.114', name: '발전기운용/정비', d: [1, 0, 0, 0] },
+    { code: '171.102', name: '무선전송장비운용/정비', d: [0, 1, 0, 0] },
+    { code: '171.104', name: '이동통신장비운용/정비', d: [0, 1, 0, 0] },
+    { code: '171.105', name: '정보통신망관리장비운용/정비', d: [0, 0, 0, 1] },
+    { code: '182.104', name: '기동헬기운용', d: [0, 0, 0, 1] },
+    { code: '211.103', name: '화생방제독', d: [0, 0, 0, 1] },
+    { code: '224.102', name: '공병장비정비', d: [0, 0, 1, 0] },
+    { code: '412.103', name: '전문임상병리', d: [0, 0, 1, 0], x: true }
+  ];
+
   var DEFAULTS = {
     qual: 20, major: 20, vol: 0, exam: false, multi: 0, extra: 0,
     simBlood: 0, simMajor: false, simCert: false,
-    search: '', filter: 'all', sort: 'cut'
+    search: '', filter: 'all', sort: 'cut',
+    tab: 'march', janSearch: '', janFilter: 'all', janSort: 'total'
   };
 
   var state = Object.assign({}, DEFAULTS);
@@ -774,6 +962,12 @@
 
   function signed(n) { return (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n); }
 
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
   /* ---------------- storage ---------------- */
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
@@ -799,6 +993,10 @@
     if (typeof o.search === 'string') state.search = o.search.slice(0, 40);
     if (['all', 'safe', 'small', 'large'].indexOf(o.filter) >= 0) state.filter = o.filter;
     if (['cut', 'slots', 'name'].indexOf(o.sort) >= 0) state.sort = o.sort;
+    if (o.tab === 'jan' || o.tab === 'march') state.tab = o.tab;
+    if (typeof o.janSearch === 'string') state.janSearch = o.janSearch.slice(0, 40);
+    if (['all', 'big', 'mid', 'small'].indexOf(o.janFilter) >= 0) state.janFilter = o.janFilter;
+    if (['total', 'date', 'name'].indexOf(o.janSort) >= 0) state.janSort = o.janSort;
   }
 
   /* ---------------- build static controls ---------------- */
@@ -910,6 +1108,7 @@
     $('simNote').innerHTML = note;
 
     renderSpecs(now, next);
+    renderJan();
     renderReco(next);
     save();
   }
@@ -959,7 +1158,7 @@
       return a.s.cutMax - b.s.cutMax || b.s.slots - a.s.slots;
     });
 
-    $('specCount').textContent = list.length + ' / ' + rows.length + '개';
+    if (state.tab === 'march') $('specCount').textContent = list.length + ' / ' + rows.length + '개';
 
     if (!list.length) {
       grid.innerHTML = '<div class="empty">조건에 맞는 특기가 없습니다. 검색어를 지우거나 필터를 <b style="color:#a5f3fc">전체</b>로 바꿔 보세요.</div>';
@@ -1026,20 +1225,175 @@
       '</span></div>';
   }
 
-  /* ---------------- D-day ---------------- */
-  function updateDday() {
-    var el = $('ddayChip');
-    var ms = DEADLINE.getTime() - Date.now();
-    if (ms <= 0) {
-      el.textContent = '3월 정시 접수 마감';
-      el.classList.add('closed');
-      el.classList.remove('warn');
-      return;
-    }
+  /* ---------------- D-day / tabs ---------------- */
+  function fmtRemain(ms) {
     var d = Math.floor(ms / 86400000);
     var h = Math.floor((ms % 86400000) / 3600000);
     var m = Math.floor((ms % 3600000) / 60000);
-    el.textContent = d >= 1 ? '접수 마감 D-' + d : '접수 마감 ' + h + '시간 ' + m + '분 전';
+    if (d >= 1) return d + '일 ' + h + '시간';
+    if (h >= 1) return h + '시간 ' + m + '분';
+    return Math.max(1, m) + '분';
+  }
+
+  function updateDday() {
+    var el = $('ddayChip');
+    el.classList.remove('warn', 'closed', 'live');
+
+    if (state.tab === 'jan') {
+      var msj = JAN_OPEN.getTime() - Date.now();
+      el.title = '2026-11-30(월) 14:00 오픈 · 선착순 마감';
+      if (msj > 0) {
+        var dj = Math.floor(msj / 86400000);
+        el.classList.add('warn');
+        el.textContent = dj >= 1 ? '추가모집 오픈 D-' + dj : '추가모집 오픈 ' + fmtRemain(msj) + ' 전';
+      } else {
+        el.classList.add('live');
+        el.textContent = '1월 추가모집 접수 중 · 선착순';
+      }
+      return;
+    }
+
+    var ms = DEADLINE.getTime() - Date.now();
+    el.title = '2026-12-03(목) 14:00 마감';
+    if (ms <= 0) {
+      el.classList.add('closed');
+      el.textContent = '3월 정시 접수 마감';
+      return;
+    }
+    el.classList.add('warn');
+    var d = Math.floor(ms / 86400000);
+    el.textContent = d >= 1 ? '3월 정시 마감 D-' + d : '3월 정시 마감 ' + fmtRemain(ms) + ' 전';
+  }
+
+  function updateJanOpen() {
+    var el = $('janOpenLine');
+    if (!el) return;
+    var ms = JAN_OPEN.getTime() - Date.now();
+    el.textContent = ms > 0
+      ? '11/30(월) 14:00 오픈 · ' + fmtRemain(ms) + ' 남음'
+      : '11/30(월) 14:00 오픈 · 접수 중 (선착순 마감)';
+  }
+
+  function setTab(name) {
+    state.tab = name === 'jan' ? 'jan' : 'march';
+    var march = state.tab === 'march';
+    var tm = $('tabMarch'), tj = $('tabJan');
+    tm.setAttribute('aria-selected', String(march));
+    tm.tabIndex = march ? 0 : -1;
+    tj.setAttribute('aria-selected', String(!march));
+    tj.tabIndex = march ? -1 : 0;
+    $('paneMarch').hidden = !march;
+    $('paneJan').hidden = march;
+    $('specTitle').textContent = march ? '특기별 컷 비교' : '1월 추가모집 공석';
+    $('periodChip').textContent = march ? '27년 3월 정시' : '27년 1월 추가모집';
+    updateDday();
+    updateJanOpen();
+    update();
+  }
+
+  /* ---------------- january additional recruitment ---------------- */
+  var JAN_MAX = 0, JAN_SUM = 0, JAN_DATES_SUM = [0, 0, 0, 0];
+  JAN.forEach(function (s) {
+    var t = 0;
+    for (var i = 0; i < 4; i++) { t += s.d[i]; JAN_DATES_SUM[i] += s.d[i]; }
+    s.total = t;
+    if (t > JAN_MAX) JAN_MAX = t;
+    JAN_SUM += t;
+  });
+
+  function janFirstDate(s) {
+    for (var i = 0; i < 4; i++) if (s.d[i] > 0) return i;
+    return 9;
+  }
+
+  function renderJanSummary() {
+    var maxDate = Math.max.apply(null, JAN_DATES_SUM);
+    var html = '<div class="jan-total">' +
+      '<small>추가모집 총 공석</small>' +
+      '<b>' + JAN_SUM + '<em>명</em></b>' +
+      '<span>입영부대 육군훈련소(충남 논산시)</span>' +
+      '<span class="jan-open" id="janOpenLine"></span>' +
+      '</div><div class="jan-dates">' +
+      JAN_DATES.map(function (lb, i) {
+        var v = JAN_DATES_SUM[i];
+        var w = maxDate ? Math.round(v / maxDate * 100) : 0;
+        return '<div class="jd"><i>' + lb + ' (월)</i><b>' + v + '</b>' +
+          '<div class="jbar"><span style="width:' + w + '%"></span></div></div>';
+      }).join('') + '</div>';
+    $('janSummary').innerHTML = html;
+  }
+
+  function renderJan() {
+    var q = state.janSearch.trim().toLowerCase();
+    var counts = {
+      all: JAN.length,
+      big: JAN.filter(function (s) { return s.total >= 50; }).length,
+      mid: JAN.filter(function (s) { return s.total >= 20 && s.total < 50; }).length,
+      small: JAN.filter(function (s) { return s.total < 20; }).length
+    };
+    $('jCntAll').textContent = counts.all;
+    $('jCntBig').textContent = counts.big;
+    $('jCntMid').textContent = counts.mid;
+    $('jCntSmall').textContent = counts.small;
+
+    Array.prototype.forEach.call(document.querySelectorAll('#janChips .fchip'), function (c) {
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-jfilter') === state.janFilter));
+    });
+
+    var list = JAN.filter(function (s) {
+      if (q && (s.name + ' ' + s.code).toLowerCase().indexOf(q) < 0) return false;
+      if (state.janFilter === 'big') return s.total >= 50;
+      if (state.janFilter === 'mid') return s.total >= 20 && s.total < 50;
+      if (state.janFilter === 'small') return s.total < 20;
+      return true;
+    });
+
+    list.sort(function (a, b) {
+      if (state.janSort === 'name') return a.name.localeCompare(b.name, 'ko');
+      if (state.janSort === 'date') {
+        var fa = janFirstDate(a), fb = janFirstDate(b);
+        if (fa !== fb) return fa - fb;
+        return b.total - a.total;
+      }
+      return b.total - a.total || a.name.localeCompare(b.name, 'ko');
+    });
+
+    if (state.tab === 'jan') $('specCount').textContent = list.length + ' / ' + JAN.length + '개';
+
+    var grid = $('janGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty">조건에 맞는 특기가 없습니다. 검색어를 지우거나 필터를 <b style="color:#a5f3fc">전체</b>로 바꿔 보세요.</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function (s) {
+      var top = 0;
+      for (var i = 1; i < 4; i++) if (s.d[i] > s.d[top]) top = i;
+      var nd = 0;
+      for (var j = 0; j < 4; j++) if (s.d[j] > 0) nd++;
+      var w = JAN_MAX ? s.total / JAN_MAX * 100 : 0;
+      var share = JAN_SUM ? s.total / JAN_SUM * 100 : 0;
+      var cond = s.x ? '면허·자격 요건 필수'
+        : s.total >= 50 ? '대규모 · 마감 여유'
+        : nd === 1 ? '단일 입영일 · 조기 마감 주의'
+        : s.total >= 20 ? '중간 규모'
+        : '소수 · 조기 마감 주의';
+      return '<article class="spec jan-card' + (s.total >= 50 ? ' j-big' : '') + '">' +
+        '<div class="spec-top">' +
+          '<div><h3>' + esc(s.name) + '</h3>' +
+            '<div class="spec-meta"><span class="slots">공석 ' + s.total + '명</span>' +
+            '<span class="cut">전체의 ' + share.toFixed(1) + '%</span></div>' +
+          '</div>' +
+          '<span class="badge slot">선착순</span>' +
+        '</div>' +
+        '<div class="dcrow">' + s.d.map(function (v, i) {
+          return '<span class="dc' + (v ? '' : ' off') + (v && i === top ? ' top' : '') + '">' +
+            '<i>' + JAN_DATES[i] + '</i><b>' + (v || '–') + '</b></span>';
+        }).join('') + '</div>' +
+        '<div class="grow"><div class="gauge"><div class="fill" style="width:' + w.toFixed(1) + '%"></div></div></div>' +
+        '<div class="spec-foot"><span class="cond">' + cond + '</span><span>' + s.code + '</span></div>' +
+        '</article>';
+    }).join('');
   }
 
   /* ---------------- events ---------------- */
@@ -1089,11 +1443,51 @@
       renderOnly();
     });
 
+    /* ---- recruitment tabs ---- */
+    $('tabMarch').addEventListener('click', function () { setTab('march'); });
+    $('tabJan').addEventListener('click', function () { setTab('jan'); });
+    $('janJump').addEventListener('click', function () {
+      setTab('jan');
+      var el = $('p-specs');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs'), function (bar) {
+      bar.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        var next = state.tab === 'march' ? 'jan' : 'march';
+        setTab(next);
+        $(next === 'march' ? 'tabMarch' : 'tabJan').focus();
+      });
+    });
+
+    /* ---- january pane controls ---- */
+    $('janSearch').addEventListener('input', function () {
+      state.janSearch = $('janSearch').value;
+      renderJan();
+      save();
+    });
+    $('janChips').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-jfilter]');
+      if (!btn) return;
+      state.janFilter = btn.getAttribute('data-jfilter');
+      renderJan();
+      save();
+    });
+    $('janSort').addEventListener('change', function () {
+      state.janSort = $('janSort').value;
+      renderJan();
+      save();
+    });
+
     $('resetBtn').addEventListener('click', function () {
-      state = Object.assign({}, DEFAULTS);
+      var keepTab = { tab: state.tab, janFilter: 'all', janSort: DEFAULTS.janSort };
+      state = Object.assign({}, DEFAULTS, keepTab);
       $('search').value = '';
       $('sortSel').value = DEFAULTS.sort;
-      update();
+      $('janSearch').value = '';
+      $('janSort').value = DEFAULTS.janSort;
+      setTab(state.tab);
     });
 
     $('mJump').addEventListener('click', function () {
@@ -1116,11 +1510,13 @@
   buildQual();
   buildMajor();
   bind();
+  renderJanSummary();
   $('search').value = state.search;
   $('sortSel').value = state.sort;
-  update();
-  updateDday();
-  setInterval(updateDday, 60000);
+  $('janSearch').value = state.janSearch;
+  $('janSort').value = state.janSort;
+  setTab(state.tab);
+  setInterval(function () { updateDday(); updateJanOpen(); }, 30000);
 })();
 </script>
 </body>
