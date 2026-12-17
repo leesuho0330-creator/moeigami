@@ -153,7 +153,10 @@
     { re: /(toilet seat|paper)/, category: "paper", ambiguous: true },
 
     // glass
-    { re: /(wine bottle|beer bottle|pop bottle|pill bottle|water bottle|whiskey jug|jug|jar|vase|goblet|beaker|measuring cup|water jug|milk can)/, category: "glass", ambiguous: true },
+    { re: /(wine bottle|beer bottle|whiskey jug|jug|jar|vase|goblet|beaker|measuring cup|milk can)/, category: "glass", ambiguous: true },
+
+    // single-use drink bottles are PET by default in Korea; still confirmable
+    { re: /(water bottle|pop bottle|soda bottle|pill bottle|water jug)/, category: "pet" },
     { re: /(cork|wine)/, category: "general" },
 
     // metal
