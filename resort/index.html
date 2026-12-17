@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ReSort — AI 분리배출 도우미</title>
+<meta name="description" content="ReSort sorts household waste with on-device computer vision. Photograph an item, get the material and the right bin — no upload, no account, no server." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">♻</span>
+    <div>
+      <h1>ReSort</h1>
+      <p class="tagline">사진 한 장으로 분리배출 판정 · on-device vision</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="#sort">분류하기</a>
+    <a href="#log">기록</a>
+    <a href="#about">원리</a>
+  </nav>
+</header>
+
+<main>
+  <section id="sort" class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button"
+         aria-label="사진을 끌어다 놓거나 눌러서 선택하세요">
+      <input type="file" id="file" accept="image/*" hidden />
+      <div class="drop-inner">
+        <div class="drop-icon" aria-hidden="true">📷</div>
+        <p class="drop-title">사진을 끌어다 놓거나 눌러서 고르세요</p>
+        <p class="drop-sub">이미지는 기기 밖으로 나가지 않습니다. 서버 전송 없음.</p>
+        <div class="drop-actions">
+          <button type="button" class="btn" id="pick">사진 선택</button>
+          <button type="button" class="btn ghost" id="cam"> 카메라</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" hidden>
+      <figure class="shot">
+        <img id="preview" alt="분류할 물체 사진" />
+      </figure>
+      <div class="result" id="result" aria-live="polite">
+        <div class="status" id="status">모델 준비 중…</div>
+      </div>
+    </div>
+
+    <div class="manual" id="manual" hidden>
+      <p class="manual-title">모델이 확신하지 못했습니다. 재질을 직접 골라 주세요.</p>
+      <div class="chips" id="manualChips"></div>
+    </div>
+  </section>
+
+  <section class="panel intro" id="about">
+    <h2>무엇을 하는가</h2>
+    <p>
+      ReSort는 브라우저 안에서 바로 도는 이미지 분류기로 물건의 재질을 추정하고,
+      한국의 분리배출 기준(비우기 · 헹구기 · 분리하기 · 섞지 않기)에 맞춰
+      어느 수거함에 넣어야 하는지 알려 줍니다. 판정 근거가 된 상위 예측과
+      신뢰도를 함께 보여 주기 때문에, 확신이 낮을 때는 기계를 믿지 않고
+      직접 재질을 고를 수 있습니다.
+    </p>
+    <ul class="facts">
+      <li><strong>100% 로컬 추론</strong> — TensorFlow.js + MobileNet이 사용자의 브라우저에서 실행됩니다. 사진이 업로드되지 않습니다.</li>
+      <li><strong>설명 가능한 판정</strong> — 상위 5개 예측, 신뢰도, 매칭된 규칙을 그대로 노출합니다.</li>
+      <li><strong>오프라인 기록</strong> — 분류 기록은 localStorage에만 남습니다.</li>
+    </ul>
+  </section>
+
+  <section class="panel log" id="log">
+    <div class="log-head">
+      <h2>분류 기록</h2>
+      <button type="button" class="btn ghost small" id="clearLog">비우기</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <ul class="loglist" id="loglist"><li class="empty">아직 기록이 없습니다.</li></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>ReSort · an open-source browser tool. 모델: MobileNet v2 (ImageNet) · 규칙: 한국 분리배출 표시제도 기준 정리.</p>
+  <p class="warn">분류 결과는 참고용입니다. 지자체별 수거 기준이 다를 수 있으니, 헷갈리는 품목은 관할 지자체 안내를 확인하세요.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script src="src/rules.js"></script>
+<script src="src/classify.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
