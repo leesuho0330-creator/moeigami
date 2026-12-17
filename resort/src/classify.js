@@ -12,6 +12,7 @@
 
   const MODEL_URL = "https://storage.googleapis.com/tfjs-models/tfjs/mobilenet_v2_1.0_224/model.json";
 
+  let model = null;
   let modelPromise = null;
   let state = "idle"; // idle | loading | ready | failed
   let failedReason = "";
@@ -29,9 +30,12 @@
         await global.tf.ready();
         // Prefer the bundled weight source; fall back to the model URL.
         try {
-          await global.mobilenet.load({ version: 2, alpha: 1.0 });
+          model = await global.mobilenet.load({ version: 2, alpha: 1.0 });
         } catch (err) {
-          await global.mobilenet.load({ version: 2, alpha: 1.0, modelUrl: MODEL_URL });
+          model = await global.mobilenet.load({ version: 2, alpha: 1.0, modelUrl: MODEL_URL });
+        }
+        if (!model || typeof model.classify !== "function") {
+          throw new Error("분류기 인스턴스를 만들지 못했습니다.");
         }
         state = "ready";
         return true;
@@ -54,7 +58,7 @@
     if (!ready) return { ok: false, reason: failedReason || "모델을 불러오지 못했습니다." };
 
     try {
-      const raw = await global.mobilenet.classify(img, 5);
+      const raw = await model.classify(img, 5);
       const predictions = raw.map((p) => ({
         className: String(p.className || "").split(",")[0].trim(),
         probability: Number(p.probability) || 0
