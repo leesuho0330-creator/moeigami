@@ -21,6 +21,7 @@
     stage: $("stage"),
     preview: $("preview"),
     result: $("result"),
+    verdict: $("verdict"),
     status: $("status"),
     manual: $("manual"),
     manualChips: $("manualChips"),
@@ -102,7 +103,7 @@
       ? `<span class="verdict-material">신뢰도 ${(confidence * 100).toFixed(0)}% · ${escapeHtml(label)}</span>`
       : `<span class="verdict-material">직접 선택</span>`;
 
-    el.result.innerHTML = `
+    el.verdict.innerHTML = `
       <div class="verdict" data-bin="${bin}">
         <span class="verdict-emoji" aria-hidden="true">${binInfo.emoji}</span>
         <div>
@@ -128,7 +129,7 @@
         </tr>`;
       })
       .join("");
-    el.result.insertAdjacentHTML(
+    el.verdict.insertAdjacentHTML(
       "beforeend",
       `<div class="preds"><table><thead><tr><th>상위 예측</th><th></th><th>확률</th></tr></thead><tbody>${rows}</tbody></table></div>`
     );
@@ -182,7 +183,7 @@
   async function handleImage(source, label) {
     el.stage.hidden = false;
     hideManualChooser();
-    el.result.innerHTML = "";
+    el.verdict.innerHTML = "";
     renderStatus("분석 중…", true);
 
     // Wait for decode so MobileNet sees real pixels.
