@@ -1,0 +1,144 @@
+# AirHour — find your cleanest hour outside
+
+**AirHour** is a multi-agent air-aware activity planner. Give it a place, an activity, a duration and
+who is going; it reads hourly air-quality and weather forecasts, scores every hour for that person,
+and answers with the **best time window to go outside** — plus the reasoning, the evidence, and a
+verifier that checks the story against the numbers.
+
+- **Live app:** https://leesuho0330-creator.github.io/moeigami/airhour/
+- **Source:** this folder of the repository (`moeigami/airhour`) · MIT License
+- **Runs entirely in the browser** — no account, no server, no API key required (optional LLM via Settings)
+
+![AirHour result screen](docs/screenshots/result.png)
+
+## What it does
+
+1. You enter a **place** (city name or `lat,lon`), **activity** (walk · run · cycle · kids play · commute),
+   **duration**, **profile** (general adult · senior · child · asthma/respiratory), a 24 h or 48 h
+   horizon, optional **daylight-only**, and the narrative language (English / 한국어).
+2. A DAG of nine small agents runs (and shows itself running):
+
+   | # | Agent | Job |
+   | --- | --- | --- |
+   | 1 | Intake | validate + normalise the request |
+   | 2 | Geocoder | place → coordinates (Open-Meteo Geocoding) |
+   | 3 | Forecast | 72 h hourly weather + sunrise/sunset (Open-Meteo) |
+   | 4 | Air quality | 72 h hourly PM2.5, PM10, O₃, NO₂, SO₂, CO, AQI (Open-Meteo) |
+   | 5 | Analyst | score every hour with the transparent exposure model, rank non-overlapping windows |
+   | 6 | Critic | coverage, gaps, grid mismatch, freshness → confidence level |
+   | 7 | Narrative | write the plan from the Analyst's fact sheet (LLM if configured, else template) |
+   | 8 | Verifier | ground every unit-bearing number, block guarantee/medical wording, replace failing drafts |
+   | 9 | Memory | save profile + plan locally (`localStorage`) |
+
+3. You get: the **best window**, the **top 3 windows**, a **48 h exposure timeline**, conditions for
+   the start hour, tips and a caution, a **verifier badge** (e.g. “6 numeric claims grounded”), the
+   **critic's confidence**, and a full **trace** you can export as JSON.
+
+Also included: a **Trace** tab (span waterfall + JSON export), a **Memory** tab (local history),
+an **offline demo mode** driven by a captured Open-Meteo snapshot, and an **MCP server** exposing
+AirHour's tools to any MCP client.
+
+## The score (0–100)
+
+```
+score = clamp( max_pollutant_subindex × sensitivity × ventilation + comfort , 0 , 100 )
+```
+
+- Pollutant sub-index: piecewise-linear anchors for PM2.5, PM10, O₃, NO₂, SO₂, CO (WHO 2021 guideline
+  values + Korean MOE PM grade bands: PM2.5 15/35/75, PM10 30/80/150 µg/m³).
+- Sensitivity: general 1.00 · senior 1.25 · child 1.35 · respiratory 1.45.
+- Ventilation: commute 0.85 · walk 1.00 · kids 1.15 · cycle 1.25 · run 1.55.
+- Comfort (max 30): precipitation chance, apparent temperature, wind gusts, UV, visibility, humidity.
+- Grades: Low < 25 · Moderate 25–49 · High 50–74 · Very high ≥ 75.
+
+Constants are transparent design choices shown in the app — not clinical values.
+
+## Why it is resilient
+
+- **Networking:** 9 s timeout, retries (429/5xx/network) with exponential backoff + jitter, per-host
+  token-bucket rate limiter, circuit breaker (3 failures → 30 s cooldown), TTL cache persisted locally.
+- **Degradation, not failure:** if the air-quality API is down, AirHour answers in weather-only mode
+  and lowers confidence; if the LLM is rate-limited, times out, returns junk or a hallucinated
+  number, the Verifier swaps in the deterministic template and records why in the trace.
+- **Guardrails:** schema checks, unit-aware numeric grounding against the Analyst's facts, banned
+  guarantee/medical phrasing, local-only data, untrusted input capped and sanitised.
+- **Transparency:** every agent is a span with timing, attempts, cache hit and notes; the whole run
+  is exportable as JSON from the Trace tab.
+
+## Quickstart
+
+No build step, no dependencies.
+
+```bash
+# serve the folder with any static server
+python3 -m http.server 8080
+# open http://localhost:8080
+```
+
+Turn on **Offline demo fixtures** in the form to run the whole pipeline with no network (bundled
+snapshot of Open-Meteo data for Seoul, Busan and Tokyo, captured 2026-12-18T19:16Z).
+
+### Optional LLM narrative
+
+⚙ Settings → provider:
+
+- `template` (default): deterministic, offline
+- `pollinations`: keyless demo LLM (free tier ≈ 1 request / 45 s per network → falls back cleanly)
+- `openai`: any OpenAI-compatible base URL + model + key (key stays in this browser's localStorage)
+
+### Tests and evaluation (Node ≥ 18)
+
+```bash
+node --test tests/            # 39 unit tests (scoring, http, verifier, orchestrator, mcp)
+node scripts/evaluate.mjs     # golden scenarios · fault injection · adversarial verifier · latency
+node scripts/smoke.mjs Seoul run 60 general 24 en   # one pipeline run in the terminal
+node mcp/airhour-mcp.mjs      # MCP server over stdio (set AIRHOUR_OFFLINE=1 for fixtures)
+```
+
+Latest evaluation (see [docs/EVALUATION.md](docs/EVALUATION.md)): **5/5** golden scenarios
+reproducible, **8/8** injected faults handled as designed, **4/4** grounded narratives accepted,
+**10/10** adversarial narratives rejected.
+
+## Project layout
+
+```
+index.html            single-page UI: Plan · Trace · Memory · How it works
+styles.css            dark glass design system, responsive
+src/
+  app.js              UI controller
+  core/scoring.js     exposure model, grades, window search (pure)
+  core/http.js        timeout · retry/backoff · rate limiter · circuit breaker · TTL cache
+  core/llm.js         provider abstraction (template · pollinations · openai-compatible)
+  core/fixtures.js    offline transport over the captured snapshot
+  agents/data.js      Geocoder · Forecast · AirQuality
+  agents/reasoning.js Analyst · Critic
+  agents/language.js  Narrative · Verifier · template + grounding
+  agents/memory.js    localStorage memory
+  agents/orchestrator.js  DAG runtime, spans, events, state machine
+  data/fixtures.json  Open-Meteo snapshot (CC BY 4.0)
+mcp/airhour-mcp.mjs   MCP stdio server (4 tools)
+scripts/              smoke.mjs · evaluate.mjs
+tests/                node:test suites
+docs/                 ARCHITECTURE.md · EVALUATION.md · DISCLOSURES.md · screenshots/
+```
+
+## Limitations
+
+- Air-quality fields are **model output** (global CAMS-based grid), not street-level sensors.
+- Multipliers are transparent heuristics, not calibrated clinical coefficients.
+- No pollen, indoor air, or route-level exposure; 1-hour resolution (windows start on the hour).
+- The keyless demo LLM is rate-limited per network; the template provider is the reliable default.
+
+## Data & credits
+
+Weather, air quality and geocoding: [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
+Thresholds: WHO 2021 Global Air Quality Guidelines; Korean Ministry of Environment PM grade bands.
+See [docs/DISCLOSURES.md](docs/DISCLOSURES.md) for the full list, including AI tools used to build
+this project.
+
+> AirHour is an educational planning aid. It is not medical advice. If you have a heart or lung
+> condition, follow local advisories and your clinician's guidance.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

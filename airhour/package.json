@@ -1,0 +1,15 @@
+{
+  "name": "airhour",
+  "version": "1.0.0",
+  "description": "AirHour — a multi-agent air-aware activity planner. Finds your cleanest hour outside and shows its work.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "mcp": "node mcp/airhour-mcp.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
