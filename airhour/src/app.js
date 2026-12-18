@@ -417,7 +417,8 @@ function renderResult(run) {
           <ul>${v.narrative.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <h3>Caution</h3>
           <div class="caution">${esc(v.narrative.caution)}</div>
-          <p class="source">${esc(llmLine)}${verifierNote ? " " + verifierNote : ""}</p>
+          <p class="source">${esc(llmLine)}</p>
+          ${providerNote}
         </section>
 
         <section class="panel">
