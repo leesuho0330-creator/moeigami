@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AirHour — find your cleanest hour outside</title>
+<meta name="description" content="AirHour is a multi-agent air-aware activity planner. It reads hourly air-quality and weather forecasts, scores every hour for your profile, and shows its work." />
+<meta name="theme-color" content="#0b1220" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2334d399' stroke-width='6' stroke-dasharray='78 113' stroke-linecap='round' transform='rotate(-90 32 32)'/%3E%3C/svg%3E" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle cx="20" cy="20" r="16" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-dasharray="34 67" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="4" fill="#e6edf7"/></svg>
+    </span>
+    <div>
+      <h1>AirHour</h1>
+      <p class="tagline">Multi-agent air-aware activity planner · find your cleanest hour outside</p>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Views">
+    <button type="button" class="navbtn active" data-tab="plan">Plan</button>
+    <button type="button" class="navbtn" data-tab="trace">Trace</button>
+    <button type="button" class="navbtn" data-tab="memory">Memory</button>
+    <button type="button" class="navbtn" data-tab="about">How it works</button>
+    <button type="button" class="navbtn ghost" id="settingsBtn">⚙ Settings</button>
+  </nav>
+</header>
+
+<main>
+<!-- ══════════════ PLAN ══════════════ -->
+<section id="view-plan" class="view active">
+  <form id="planForm" class="panel form" autocomplete="off">
+    <div class="field field-wide">
+      <label for="location">Where are you going outside?</label>
+      <div class="locwrap">
+        <input id="location" name="location" type="text" list="places" placeholder="City (e.g. Seoul) or lat,lon" required value="Seoul" />
+        <datalist id="places">
+          <option value="Seoul"></option>
+          <option value="Busan"></option>
+          <option value="Tokyo"></option>
+        </datalist>
+      </div>
+    </div>
+
+    <fieldset class="chips" id="activityChips">
+      <legend>Activity</legend>
+      <label><input type="radio" name="activity" value="walk" checked /><span>Walk</span></label>
+      <label><input type="radio" name="activity" value="run" /><span>Run</span></label>
+      <label><input type="radio" name="activity" value="cycle" /><span>Cycle</span></label>
+      <label><input type="radio" name="activity" value="kids" /><span>Kids play</span></label>
+      <label><input type="radio" name="activity" value="commute" /><span>Commute</span></label>
+    </fieldset>
+
+    <fieldset class="chips" id="durationChips">
+      <legend>Duration</legend>
+      <label><input type="radio" name="durationMin" value="30" /><span>30 min</span></label>
+      <label><input type="radio" name="durationMin" value="60" checked /><span>60 min</span></label>
+      <label><input type="radio" name="durationMin" value="90" /><span>90 min</span></label>
+      <label><input type="radio" name="durationMin" value="120" /><span>120 min</span></label>
+    </fieldset>
+
+    <fieldset class="chips" id="sensitivityChips">
+      <legend>Who is going?</legend>
+      <label><input type="radio" name="sensitivity" value="general" checked /><span>General adult</span></label>
+      <label><input type="radio" name="sensitivity" value="child" /><span>Child (under 12)</span></label>
+      <label><input type="radio" name="sensitivity" value="respiratory" /><span>Asthma / respiratory</span></label>
+      <label><input type="radio" name="sensitivity" value="senior" /><span>Older adult (65+)</span></label>
+    </fieldset>
+
+    <div class="row">
+      <fieldset class="chips" id="horizonChips">
+        <legend>Look ahead</legend>
+        <label><input type="radio" name="horizonHours" value="24" checked /><span>24 h</span></label>
+        <label><input type="radio" name="horizonHours" value="48" /><span>48 h</span></label>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="daylightOnly" /> Daylight only (sunrise–sunset)</label>
+      <label class="check"><input type="checkbox" id="offlineMode" /> Offline demo fixtures (no network)</label>
+
+      <label class="select">Narrative language
+        <select id="language">
+          <option value="en" selected>English</option>
+          <option value="ko">한국어</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="formfoot">
+      <button type="submit" class="btn primary" id="runBtn">Run the agent team ▸</button>
+      <span class="hint" id="llmHint">Narrative provider: Template (deterministic) — change in ⚙ Settings</span>
+    </div>
+  </form>
+
+  <!-- live pipeline -->
+  <section class="panel pipeline" id="pipeline" hidden>
+    <header class="panelhead">
+      <h2>Agent pipeline</h2>
+      <span class="pill" id="pipelineState">running…</span>
+    </header>
+    <ol class="spans" id="spanList"></ol>
+  </section>
+
+  <section class="panel error" id="errorBox" hidden></section>
+
+  <!-- results -->
+  <section id="result" hidden></section>
+</section>
+
+<!-- ══════════════ TRACE ══════════════ -->
+<section id="view-trace" class="view">
+  <section class="panel">
+    <header class="panelhead">
+      <h2>Run trace</h2>
+      <button type="button" class="btn small" id="exportTrace" disabled>⬇ Export JSON</button>
+    </header>
+    <p class="muted" id="traceEmpty">Run a plan first. Every agent span, timing, retry, cache hit and verification claim will appear here.</p>
+    <div id="traceBody" hidden>
+      <div class="trace-stats" id="traceStats"></div>
+      <div class="waterfall" id="waterfall"></div>
+      <pre class="json" id="traceJson"></pre>
+    </div>
+  </section>
+</section>
+
+<!-- ══════════════ MEMORY ══════════════ -->
+<section id="view-memory" class="view">
+  <section class="panel">
+    <header class="panelhead">
+      <h2>Local memory</h2>
+      <button type="button" class="btn small danger" id="clearMemory">Clear local memory</button>
+    </header>
+    <p class="muted">Stored only in this browser (localStorage key <code>airhour.v1</code>). Never uploaded.</p>
+    <div id="memoryBody"></div>
+  </section>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="view-about" class="view">
+  <section class="panel about">
+    <h2>How AirHour works</h2>
+    <p class="lead">AirHour takes one question — <em>“when should I go outside?”</em> — and answers it with a team of small agents that each do one job, show their work, and check each other.</p>
+
+    <div class="grid3">
+      <article>
+        <h3>1 · Data agents</h3>
+        <p><b>Geocoder</b> resolves the place. <b>Forecast</b> pulls 72 h of hourly weather and sunrise/sunset. <b>Air quality</b> pulls hourly PM2.5, PM10, O₃, NO₂, SO₂, CO and AQI — all from Open-Meteo, in parallel when possible.</p>
+      </article>
+      <article>
+        <h3>2 · Reasoning agents</h3>
+        <p><b>Analyst</b> scores every hour with a transparent deterministic model (WHO 2021 + Korean MOE PM bands, sensitivity and ventilation multipliers, weather comfort). <b>Critic</b> checks coverage, gaps, grid match and freshness and sets a confidence level.</p>
+      </article>
+      <article>
+        <h3>3 · Language agents</h3>
+        <p><b>Narrative</b> writes the plan (LLM if configured, otherwise a deterministic template). <b>Verifier</b> grounds every number with a unit against the analyst's facts, blocks guarantee / medical language, and replaces failing drafts with the verified template.</p>
+      </article>
+    </div>
+
+    <h3>Resilience</h3>
+    <ul class="bullets">
+      <li>Per-host token-bucket rate limiter, 9 s timeout, exponential backoff with jitter, and a circuit breaker (3 failures → 30 s cooldown).</li>
+      <li>10-minute TTL cache (persisted), so repeats cost nothing.</li>
+      <li>Air-quality failure degrades to a weather-only estimate, labelled and reflected in confidence — the run does not fail.</li>
+      <li>LLM failure, rate limit, bad JSON, or a failed verification falls back to the deterministic template and records why in the trace.</li>
+    </ul>
+
+    <h3>The score (0–100)</h3>
+    <pre class="formula">score = clamp( max_pollutant_subindex × sensitivity × ventilation + comfort , 0 , 100 )
+sensitivity: general 1.00 · senior 1.25 · child 1.35 · respiratory 1.45
+ventilation: commute 0.85 · walk 1.00 · kids 1.15 · cycle 1.25 · run 1.55
+comfort (max 30): precipitation, apparent temp, gusts, UV, visibility, humidity
+PM2.5 anchors: 0→0 · 15→20 · 35→45 · 75→75 · 150→100 µg/m³   (Korean MOE grade bands)
+PM10  anchors: 0→0 · 30→15 · 80→45 · 150→75 · 300→100 µg/m³</pre>
+    <p class="muted">Multipliers are transparent design choices, not clinical constants. Scores are a planning aid, not a medical prognosis.</p>
+
+    <h3>Guardrails</h3>
+    <ul class="bullets">
+      <li><b>Grounding:</b> any number with a unit (°C, %, µg/m³, km/h, UV, /100) in the narrative must match a fact computed by the Analyst within tolerance.</li>
+      <li><b>Banned language:</b> “guaranteed safe”, “100% safe”, “no risk”, prescriptions and dosing instructions.</li>
+      <li><b>External text is data:</b> place names and API strings are length-capped and treated as untrusted input.</li>
+      <li><b>Local-only:</b> no accounts, no analytics; API keys (if any) stay in this browser's localStorage.</li>
+    </ul>
+
+    <h3>Test &amp; evaluation</h3>
+    <p id="aboutEval" class="muted">39 unit tests cover scoring boundaries, retry/backoff/circuit-breaker behaviour, verifier violations, the orchestrator's degraded paths and the MCP server. See <code>docs/EVALUATION.md</code> in the repository.</p>
+
+    <h3>Data &amp; credits</h3>
+    <ul class="bullets">
+      <li>Weather + air quality + geocoding: <b>Open-Meteo</b> (CC BY 4.0) — forecast, air-quality and geocoding APIs.</li>
+      <li>Thresholds: WHO 2021 Global Air Quality Guidelines; Korean Ministry of Environment PM2.5/PM10 grade bands.</li>
+      <li>Narrative: optional LLM via an OpenAI-compatible endpoint or the keyless demo provider; template fallback is built in.</li>
+    </ul>
+    <p class="disclaimer">AirHour is an educational planning aid. It is not medical advice. If you have a heart or lung condition, follow local advisories and your clinician's guidance.</p>
+  </section>
+</section>
+</main>
+
+<footer class="foot">
+  <span>AirHour · multi-agent air-aware planner</span>
+  <span>Data: Open-Meteo (CC BY 4.0) · Model-based estimate, not medical advice</span>
+</footer>
+
+<!-- ══════════════ SETTINGS ══════════════ -->
+<dialog id="settingsDialog" class="dialog">
+  <form method="dialog" id="settingsForm">
+    <h2>Narrative provider</h2>
+    <p class="muted">Optional. The template provider works offline; an LLM only rewrites the summary from the Analyst's facts and is still verified.</p>
+    <label>Provider
+      <select id="setProvider">
+        <option value="template">Template (offline, deterministic)</option>
+        <option value="pollinations">Keyless demo LLM (rate-limited ~1/45 s)</option>
+        <option value="openai">OpenAI-compatible endpoint (bring your own key)</option>
+      </select>
+    </label>
+    <div id="openaiFields" hidden>
+      <label>Base URL <input id="setBaseUrl" type="url" placeholder="https://api.openai.com/v1" /></label>
+      <label>Model <input id="setModel" type="text" placeholder="gpt-4o-mini" /></label>
+      <label>API key <input id="setApiKey" type="password" placeholder="sk-… (stored in this browser only)" /></label>
+    </div>
+    <div class="dialogfoot">
+      <button type="button" class="btn" id="setCancel">Cancel</button>
+      <button type="button" class="btn primary" id="setSave">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
