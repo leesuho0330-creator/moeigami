@@ -8,7 +8,7 @@
 
 import { createHttpClient, TTLCache, RateLimiter, CircuitBreaker } from "./core/http.js";
 import { createFixtureTransport } from "./core/fixtures.js";
-import { createLLM, PROVIDERS } from "./core/llm.js";
+import { createLLM, PROVIDERS } from "./core/llm.js?v=3";
 import { createOrchestrator } from "./agents/orchestrator.js";
 import { createMemory } from "./agents/memory.js";
 import { ACTIVITY, SENSITIVITY, POLLUTANTS, gradeFor, koreanGrade, hhmm } from "./core/scoring.js";

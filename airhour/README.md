@@ -89,7 +89,7 @@ snapshot of Open-Meteo data for Seoul, Busan and Tokyo, captured 2026-12-18T19:1
 ### Tests and evaluation (Node ≥ 18)
 
 ```bash
-node --test tests/            # 39 unit tests (scoring, http, verifier, orchestrator, mcp)
+node --test tests/            # 45 unit tests (scoring, http, verifier, orchestrator, mcp)
 node scripts/evaluate.mjs     # golden scenarios · fault injection · adversarial verifier · latency
 node scripts/smoke.mjs Seoul run 60 general 24 en   # one pipeline run in the terminal
 node mcp/airhour-mcp.mjs      # MCP server over stdio (set AIRHOUR_OFFLINE=1 for fixtures)
