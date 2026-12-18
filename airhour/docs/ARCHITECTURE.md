@@ -176,7 +176,7 @@ src/
 mcp/airhour-mcp.mjs       MCP stdio server (4 tools)
 scripts/smoke.mjs         CLI pipeline run against fixtures
 scripts/evaluate.mjs      golden scenarios + fault injection + verifier suite + latency
-tests/*.test.mjs          node:test suites (scoring, http, verifier, orchestrator, mcp)
+tests/*.test.mjs          node:test suites (scoring, http, llm, verifier, orchestrator, mcp)
 docs/                     ARCHITECTURE.md · EVALUATION.md · DISCLOSURES.md
 ```
 

@@ -97,13 +97,44 @@ export function createLLM(config = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? timeoutMs);
     try {
+      if (provider === "pollinations") {
+        // The OpenAI-style POST route is occasionally pinned to an invalid alias,
+        // so the demo provider uses Pollinations' plain GET endpoint instead.
+        const sys = messages.find((m) => m.role === "system")?.content || "";
+        const usr = messages.filter((m) => m.role === "user").map((m) => m.content).join("\n");
+        const korean = /Korean|한국어/i.test(sys);
+        const compactSys =
+          "AirHour Narrative Agent. Reply ONLY with a JSON object " +
+          '{"summary": string, "tips": [string], "caution": string}. ' +
+          "Use only numbers that appear in FACTS. No medical advice; no promises of safety. " +
+          (korean ? "Write in Korean (polite)." : "Write in English.");
+        const prompt = `${compactSys}\n${usr}`;
+        const m = model || "openai-fast";
+        const url = `https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=${encodeURIComponent(m)}`;
+        const res = await fetchImpl(url, { signal: controller.signal, headers: { Accept: "text/plain, application/json" } });
+        if (!res.ok) {
+          throw new LLMError(`LLM HTTP ${res.status}`, res.status === 429 || res.status === 402 ? "RATE_LIMITED" : "HTTP_ERROR", { status: res.status });
+        }
+        const raw = await res.text();
+        let text = raw;
+        let usedModel = m;
+        let usage = null;
+        try {
+          const j = JSON.parse(raw);
+          if (j?.choices?.[0]?.message?.content) {
+            text = j.choices[0].message.content;
+            usedModel = j.model || usedModel;
+            usage = j.usage || null;
+          }
+        } catch (_) { /* plain-text reply */ }
+        if (!text || !text.trim()) throw new LLMError("Model returned no content", "EMPTY_REPLY");
+        return { text, model: usedModel, usage, latencyMs: now() - started };
+      }
+
       let url;
       let body;
       const headers = { "Content-Type": "application/json" };
-      if (provider === "pollinations") {
-        url = "https://text.pollinations.ai/openai";
-        body = { model: model || "openai-fast", messages, temperature: 0.2 };
-      } else if (provider === "openai") {
+      if (provider === "openai") {
         if (!baseUrl) throw new LLMError("No base URL configured for the OpenAI-compatible provider", "NO_BASE_URL");
         url = `${baseUrl.replace(/\/+$/, "")}/chat/completions`;
         body = { model: model || "gpt-4o-mini", messages, temperature: 0.2 };
@@ -113,9 +144,7 @@ export function createLLM(config = {}) {
       }
       const res = await fetchImpl(url, { method: "POST", headers, body: JSON.stringify(body), signal: controller.signal });
       if (!res.ok) {
-        const retryAfter = res.headers?.get?.("retry-after");
-        const err = new LLMError(`LLM HTTP ${res.status}`, res.status === 429 || res.status === 402 ? "RATE_LIMITED" : "HTTP_ERROR", { status: res.status, retryAfter });
-        throw err;
+        throw new LLMError(`LLM HTTP ${res.status}`, res.status === 429 ? "RATE_LIMITED" : "HTTP_ERROR", { status: res.status });
       }
       const json = await res.json();
       const text = json?.choices?.[0]?.message?.content;
