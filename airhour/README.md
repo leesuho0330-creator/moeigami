@@ -1,5 +1,10 @@
 # AirHour — find your cleanest hour outside
 
+[![첫선 제1회 출품작](https://cheotseon.com/assets/expo/badge-1st.svg?v=2)](https://cheotseon.com/?booth=entry-mxtehftw-v4kd6&ref=creator-484&utm_source=creator&utm_medium=badge)
+[![AirHour — 첫선 실시간 투표 배지](https://cheotseon.com/api/expo/badge?slug=entry-mxtehftw-v4kd6)](https://cheotseon.com/?booth=entry-mxtehftw-v4kd6&ref=creator-484&utm_source=creator&utm_medium=badge)
+
+**첫선 등단:** 제1회 첫선 AI 등단전 등단관 게시 (2026-12-19) · 출품 등록 확인서 [CS-R1-E0436](https://cheotseon.com/expo/cert/CS-R1-E0436) · [작품 보러 가기](https://cheotseon.com/?booth=entry-mxtehftw-v4kd6&ref=creator-484&utm_source=creator&utm_medium=badge)
+
 **AirHour** is a multi-agent air-aware activity planner. Give it a place, an activity, a duration and
 who is going; it reads hourly air-quality and weather forecasts, scores every hour for that person,
 and answers with the **best time window to go outside** — plus the reasoning, the evidence, and a
