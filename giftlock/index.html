@@ -117,7 +117,10 @@
       <h2>On-chain proof (this demo)</h2>
       <p class="help">Transactions from the demo run on Stellar testnet — open them on stellar.expert to verify.</p>
       <ul class="proof mono" id="proof">
-        <li class="dim">Run the demo from the README to fill these in.</li>
+        <li>Lock · <a href="https://stellar.expert/explorer/testnet/tx/11df437eaa9b05aae6cdd99779d40dc86d9505b67be37c37ec8abc8ed562508b" target="_blank" rel="noopener">11df437e…2508b</a> — create_claimable_balance 25 XLM (ledger 6337383)</li>
+        <li>Early claim (T−59s) → rejected by the network: <code>op_cannot_claim</code></li>
+        <li>Claim · <a href="https://stellar.expert/explorer/testnet/tx/9547647b1f3483cc9e0b49d7c9ed99182e8516e5c4fbb476658c59a4139121c9" target="_blank" rel="noopener">9547647b…121c9</a> — claim_claimable_balance (ledger 6337401)</li>
+        <li>Balance id 00000000d199…fbce — consumed by the claim, now 404 on Horizon</li>
       </ul>
     </section>
   </div>
