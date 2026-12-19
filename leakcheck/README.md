@@ -4,6 +4,8 @@
 
 Discipline: **Sprint** — 300 counted lines, Python standard library only.
 
+Demo page: <https://leesuho0330-creator.github.io/moeigami/leakcheck-demo/> · Source: <https://github.com/leesuho0330-creator/moeigami/tree/main/leakcheck>
+
 `leakcheck` is a single-file command line scanner that reads the files you are about to
 publish and stops on API keys, tokens, private keys, passwords, e-mail addresses,
 Korean resident registration numbers and phone numbers. Every hit is shown **masked**,
@@ -62,8 +64,15 @@ Two details that keep the noise down:
 
 ## How to run
 
-No install, no dependencies — Python 3.9+ (uses the walrus operator and `importlib`-free
-standard modules only: `argparse fnmatch hashlib json math os re subprocess sys`).
+No install, no dependencies — Python 3.9+ (standard library only: `argparse fnmatch
+hashlib json math os re subprocess sys`).
+
+This project lives in the `leakcheck/` folder of the repository, so start from there:
+
+```console
+cd leakcheck
+python3 leakcheck.py sample/        # five planted fake secrets, all printed masked
+```
 
 ```console
 # scan a folder (default: current folder)
@@ -176,12 +185,14 @@ budget.
 ```console
 $ python3 sprint_count.py
    239  leakcheck.py   (+9 for lines over 120 characters)
-   239  TOTAL of 300: inside the limit
+     5  sample/config.py
+   244  TOTAL of 300: inside the limit
         1 test file(s) not counted
 ```
 
-`leakcheck.py` is 239 counted lines (blank lines, comments and docstrings are free by
-the official counter; nine long regex lines each count as two).
+`leakcheck.py` is 239 counted lines plus the 5-line `sample/config.py` demo file: 244 in
+total (blank lines, comments and docstrings are free by the official counter; nine long
+regex lines each count as two).
 
 ## How AI tools were used
 
