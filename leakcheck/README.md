@@ -4,7 +4,7 @@
 
 Discipline: **Sprint** — 300 counted lines, Python standard library only.
 
-Demo page: <https://leesuho0330-creator.github.io/moeigami/leakcheck-demo/> · Source: <https://github.com/leesuho0330-creator/moeigami/tree/main/leakcheck>
+Demo page: <https://leesuho0330-creator.github.io/moeigami/leakcheck/> · Source: <https://github.com/leesuho0330-creator/moeigami/tree/main/leakcheck>
 
 `leakcheck` is a single-file command line scanner that reads the files you are about to
 publish and stops on API keys, tokens, private keys, passwords, e-mail addresses,
