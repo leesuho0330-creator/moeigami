@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GiftLock — time-locked XLM gifts on Stellar testnet</title>
+<meta name="description" content="Send XLM that can only be claimed after a chosen date, using Stellar's native claimable balances. Stellar Hacks: Full Orbit submission.">
+<style>
+  :root { color-scheme: dark; --bg:#0d1117; --card:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --accent:#7c5cff; --accent2:#22d3ee; --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 500px at 20% -10%, #1b1440 0%, var(--bg) 60%); color:var(--fg); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:36px 18px 70px; }
+  h1 { margin:0; font-size:2rem; letter-spacing:-.02em; }
+  h1 span { background:linear-gradient(90deg,var(--accent2),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--dim); margin:6px 0 22px; max-width:720px; }
+  .tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .tag { font-size:.78rem; border:1px solid var(--line); border-radius:999px; padding:2px 10px; color:var(--dim); }
+  .tag b { color:var(--accent2); font-weight:600; }
+  .grid { display:grid; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .card h2 { margin:0 0 4px; font-size:1.05rem; display:flex; align-items:center; gap:8px; }
+  .card h2 .n { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:.78rem; }
+  .card p.help { color:var(--dim); margin:0 0 12px; font-size:.88rem; }
+  label { display:block; font-size:.8rem; color:var(--dim); margin:10px 0 4px; }
+  input, select { width:100%; background:#0d1117; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:9px 10px; font:inherit; }
+  input:focus { outline:2px solid var(--accent); border-color:transparent; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--fg); font-weight:500; }
+  button.small { padding:5px 10px; font-size:.82rem; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .btnrow { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.84rem; }
+  .addr { background:#0d1117; border:1px solid var(--line); border-radius:8px; padding:8px 10px; word-break:break-all; }
+  .msg { margin-top:12px; border-radius:8px; padding:10px 12px; font-size:.88rem; display:none; word-break:break-word; }
+  .msg.ok { display:block; background:#12261a; border:1px solid #1f6f38; }
+  .msg.err { display:block; background:#2a1416; border:1px solid #7d2b2b; }
+  .msg.info { display:block; background:#161f33; border:1px solid #2b4a7d; }
+  .wallet-chip { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:4px 10px; margin:4px 6px 0 0; cursor:pointer; font-size:.8rem; }
+  .wallet-chip.active { border-color:var(--accent2); color:var(--accent2); }
+  .gift { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+  .gift .amt { font-size:1.15rem; font-weight:700; }
+  .pill { font-size:.75rem; border-radius:999px; padding:2px 9px; }
+  .pill.locked { background:#2b2110; color:var(--warn); border:1px solid #5c4a1a; }
+  .pill.ready { background:#12261a; color:var(--ok); border:1px solid #1f6f38; }
+  .pill.dim { background:#1c2129; color:var(--dim); border:1px solid var(--line); }
+  a { color:var(--accent2); }
+  .proof li { margin:4px 0; }
+  footer { margin-top:26px; color:var(--dim); font-size:.82rem; }
+  .busy { opacity:.6; pointer-events:none; }
+  @media (max-width:640px) { .row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="tags">
+    <span class="tag"><b>Stellar Hacks: Full Orbit</b></span>
+    <span class="tag">Stellar testnet</span>
+    <span class="tag">native claimable balances · time predicate</span>
+  </div>
+  <h1>Gift<span>Lock</span></h1>
+  <p class="sub">Send XLM that cannot be opened early. A GiftLock is a native Stellar <em>claimable balance</em> whose claimant predicate is <code>NOT(before unlock time)</code> — the network itself enforces the date, no smart contract and no custodian needed. Perfect for New Year money, a birthday gift, or an allowance that is meant to wait for exam day.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2><span class="n">1</span> Your testnet wallet</h2>
+      <p class="help">Keys are generated in your browser and kept only in this browser's localStorage. Testnet XLM has no value.</p>
+      <div id="walletBox">
+        <div id="noWallet" class="msg info" style="display:block">No wallet yet — create one below (it is funded by Stellar's Friendbot).</div>
+        <div id="walletInfo" style="display:none">
+          <label>Address (public key)</label>
+          <div class="addr mono" id="walletAddr"></div>
+          <label>Balance</label>
+          <div><b id="walletBal">…</b> <span class="dim">XLM</span> <button class="ghost small" id="refreshBal">Refresh</button></div>
+          <div id="chips"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button id="newWallet">Create &amp; fund a testnet wallet</button>
+        <button class="ghost" id="toggleImport">Import a secret key</button>
+      </div>
+      <div id="importRow" style="display:none">
+        <label>Secret key (S… — testnet only)</label>
+        <div class="row"><input id="importSecret" type="password" placeholder="S…" autocomplete="off"><button class="ghost" id="doImport">Load wallet</button></div>
+      </div>
+      <div class="msg" id="walletMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span> Lock a gift for someone</h2>
+      <p class="help">Pick the recipient's Stellar address, the amount and the moment the gift unlocks. Before that moment the network rejects any claim.</p>
+      <label>Recipient address (G…)</label>
+      <input id="recipient" placeholder="G…" autocomplete="off">
+      <div class="row">
+        <div><label>Amount (XLM)</label><input id="amount" type="number" min="1" step="1" value="25"></div>
+        <div><label>Unlock date &amp; time (your local time)</label><input id="unlock" type="datetime-local"></div>
+      </div>
+      <div class="btnrow"><button id="sendGift">Lock the gift</button></div>
+      <div class="msg" id="sendMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span> Gifts waiting for this wallet</h2>
+      <p class="help">Looks up every claimable balance where the current wallet is a claimant. Locked gifts show when they can be opened; ready gifts can be claimed right away.</p>
+      <div class="btnrow" style="margin-top:0"><button id="findGifts">Look up my gifts</button></div>
+      <div id="giftList"></div>
+      <div class="msg" id="claimMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2>On-chain proof (this demo)</h2>
+      <p class="help">Transactions from the demo run on Stellar testnet — open them on stellar.expert to verify.</p>
+      <ul class="proof mono" id="proof">
+        <li class="dim">Run the demo from the README to fill these in.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Open source: <a href="https://github.com/leesuho0330-creator/moeigami/tree/main/giftlock">source &amp; README</a> ·
+    Built on Stellar's native claimable balances (Protocol 30 testnet) · not financial advice, testnet only.
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const SDK = window.StellarSdk;
+  const server = new SDK.Horizon.Server("https://horizon-testnet.stellar.org");
+  const NET = SDK.Networks.TESTNET;
+  const KEY = "giftlock.wallets.v1", CUR = "giftlock.current.v1";
+  const $ = (id) => document.getElementById(id);
+  const short = (s) => s.slice(0, 6) + "…" + s.slice(-6);
+  const link = (h) => "https://stellar.expert/explorer/testnet/tx/" + h;
+
+  function wallets() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function currentIdx() { const i = Number(localStorage.getItem(CUR)); const w = wallets(); return i >= 0 && i < w.length ? i : w.length - 1; }
+  function current() { const w = wallets(); return w.length ? w[currentIdx()] : null; }
+  function say(el, kind, html) { const box = $(el); box.className = "msg " + kind; box.innerHTML = html; }
+  function clear(el) { const box = $(el); box.className = "msg"; box.innerHTML = ""; }
+
+  function renderWallets() {
+    const w = wallets(), cur = currentIdx();
+    $("noWallet").style.display = w.length ? "none" : "block";
+    $("walletInfo").style.display = w.length ? "block" : "none";
+    if (!w.length) { $("chips").innerHTML = ""; return; }
+    const kp = SDK.Keypair.fromSecret(w[cur].secret);
+    $("walletAddr").textContent = kp.publicKey();
+    const chips = $("chips");
+    chips.innerHTML = "";
+    w.forEach((x, i) => {
+      const k = SDK.Keypair.fromSecret(x.secret);
+      const el = document.createElement("span");
+      el.className = "wallet-chip" + (i === cur ? " active" : "");
+      el.textContent = (x.label || "wallet") + " · " + short(k.publicKey());
+      el.onclick = () => { localStorage.setItem(CUR, String(i)); clear("walletMsg"); clear("claimMsg"); $("giftList").innerHTML = ""; renderWallets(); refreshBalance(); };
+      chips.appendChild(el);
+    });
+  }
+
+  async function refreshBalance() {
+    const c = current(); if (!c) return;
+    try {
+      const acct = await server.loadAccount(SDK.Keypair.fromSecret(c.secret).publicKey());
+      const native = acct.balances.find((b) => b.asset_type === "native");
+      $("walletBal").textContent = Number(native.balance).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    } catch (e) { $("walletBal").textContent = "error"; }
+  }
+
+  async function addWallet(secret, label) {
+    const list = wallets(); list.push({ secret: secret, label: label || "wallet " + (list.length + 1) });
+    localStorage.setItem(KEY, JSON.stringify(list)); localStorage.setItem(CUR, String(list.length - 1));
+    renderWallets(); await refreshBalance();
+  }
+
+  async function friendbot(pub) {
+    const r = await fetch("https://friendbot.stellar.org/?addr=" + encodeURIComponent(pub));
+    if (!r.ok && r.status !== 400) throw new Error("Friendbot returned " + r.status);
+  }
+
+  async function submit(op, secret) {
+    const kp = SDK.Keypair.fromSecret(secret);
+    const acct = await server.loadAccount(kp.publicKey());
+    const tx = new SDK.TransactionBuilder(acct, { fee: SDK.BASE_FEE, networkPassphrase: NET })
+      .addOperation(op).setTimeout(90).build();
+    tx.sign(kp);
+    return server.submitTransaction(tx);
+  }
+
+  function errorText(e) {
+    const codes = e && e.response && e.response.data && e.response.data.extras && e.response.data.extras.result_codes;
+    if (codes) {
+      const ops = (codes.operations || []).join(", ");
+      if (ops.includes("op_cannot_claim")) return "The network refused the claim: this gift is still locked (its time predicate is not satisfied yet).";
+      if (ops.includes("op_underfunded")) return "Not enough XLM in this wallet for the amount plus the 0.5 XLM reserve the network keeps for a claimable balance.";
+      return "Transaction failed: " + JSON.stringify(codes);
+    }
+    return (e && e.message) || String(e);
+  }
+
+  function predicateEpoch(p) {
+    if (!p) return null;
+    if (p.abs_before_epoch) return Number(p.abs_before_epoch);
+    if (p.not) return predicateEpoch(p.not);
+    if (p.and) for (const x of p.and) { const v = predicateEpoch(x); if (v) return v; }
+    if (p.or) for (const x of p.or) { const v = predicateEpoch(x); if (v) return v; }
+    return null;
+  }
+  const fmt = (u) => new Date(u * 1000).toLocaleString();
+
+  $("newWallet").onclick = async () => {
+    const box = $("walletMsg");
+    try {
+      $("newWallet").disabled = true;
+      const kp = SDK.Keypair.random();
+      await friendbot(kp.publicKey());
+      await addWallet(kp.secret(), "wallet " + (wallets().length + 1));
+      say("walletMsg", "ok", "New testnet wallet funded with 10,000 XLM by Friendbot.");
+    } catch (e) { say("walletMsg", "err", "Could not create wallet: " + errorText(e)); }
+    finally { $("newWallet").disabled = false; }
+  };
+  $("toggleImport").onclick = () => { const r = $("importRow"); r.style.display = r.style.display === "none" ? "block" : "none"; };
+  $("doImport").onclick = async () => {
+    const v = $("importSecret").value.trim();
+    try {
+      SDK.Keypair.fromSecret(v);
+      await addWallet(v, "wallet " + (wallets().length + 1));
+      $("importSecret").value = ""; clear("walletMsg");
+    } catch (e) { say("walletMsg", "err", "That is not a valid Stellar secret key."); }
+  };
+  $("refreshBal").onclick = refreshBalance;
+
+  (function initUnlock() {
+    const d = new Date(); d.setDate(d.getDate() + 7); d.setHours(0, 0, 0, 0);
+    const pad = (n) => String(n).padStart(2, "0");
+    $("unlock").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  })();
+
+  $("sendGift").onclick = async () => {
+    const c = current(); if (!c) return say("sendMsg", "err", "Create or import a wallet first.");
+    const to = $("recipient").value.trim();
+    const amt = Number($("amount").value);
+    const when = new Date($("unlock").value);
+    if (!SDK.StrKey.isValidEd25519PublicKey(to)) return say("sendMsg", "err", "Recipient is not a valid Stellar address (G…).");
+    if (!(amt > 0)) return say("sendMsg", "err", "Enter an amount larger than zero.");
+    if (isNaN(when.getTime())) return say("sendMsg", "err", "Pick an unlock date and time.");
+    const unix = Math.floor(when.getTime() / 1000);
+    try {
+      $("sendGift").disabled = true;
+      say("sendMsg", "info", "Submitting…");
+      const predicate = SDK.Claimant.predicateNot(SDK.Claimant.predicateBeforeAbsoluteTime(String(unix)));
+      const claimant = new SDK.Claimant(to, predicate);
+      const op = SDK.Operation.createClaimableBalance({ asset: SDK.Asset.native(), amount: amt.toFixed(7), claimants: [claimant] });
+      const res = await submit(op, c.secret);
+      const list = await server.claimableBalances().claimant(to).order("desc").limit(20).call();
+      const mine = list.records.find((r) => r.sponsor === SDK.Keypair.fromSecret(c.secret).publicKey() && Number(r.amount) === amt && predicateEpoch(r.claimants[0].predicate) === unix);
+      say("sendMsg", "ok",
+        "Gift locked 🔒 for " + short(to) + " · <b>" + amt + " XLM</b> · opens " + fmt(unix) +
+        "<br>tx: <a class='mono' target='_blank' rel='noopener' href='" + link(res.hash) + "'>" + res.hash.slice(0, 16) + "…</a>" +
+        (mine ? "<br>claimable balance id: <span class='mono'>" + mine.id + "</span>" : ""));
+      refreshBalance();
+    } catch (e) { say("sendMsg", "err", errorText(e)); }
+    finally { $("sendGift").disabled = false; }
+  };
+
+  $("findGifts").onclick = async () => {
+    const c = current(); if (!c) return say("claimMsg", "err", "Create or import a wallet first.");
+    const pub = SDK.Keypair.fromSecret(c.secret).publicKey();
+    try {
+      $("findGifts").disabled = true;
+      const res = await server.claimableBalances().claimant(pub).order("desc").limit(30).call();
+      const box = $("giftList"); box.innerHTML = "";
+      if (!res.records.length) { if ($("claimMsg").className.indexOf("ok") < 0) say("claimMsg", "info", "No claimable balances name this wallet as a claimant yet."); return; }
+      clear("claimMsg");
+      for (const r of res.records) {
+        const unlock = predicateEpoch(r.claimants[0].predicate);
+        const ready = !unlock || Date.now() / 1000 >= unlock;
+        const div = document.createElement("div"); div.className = "gift";
+        div.innerHTML = "<div><div class='amt'>" + Number(r.amount).toLocaleString() + " XLM</div>" +
+          "<div class='mono dim'>" + r.id.slice(0, 14) + "… · from " + short(r.sponsor) + "</div></div>" +
+          "<div>" + (unlock ? "<span class='pill " + (ready ? "ready" : "locked") + "'>" + (ready ? "ready to claim" : "locked until " + fmt(unlock)) + "</span>" : "<span class='pill ready'>unconditional</span>") + "</div>";
+        const btn = document.createElement("button"); btn.className = "small"; btn.textContent = "Claim";
+        btn.onclick = async () => {
+          try {
+            btn.disabled = true;
+            const res2 = await submit(SDK.Operation.claimClaimableBalance({ balanceId: r.id }), c.secret);
+            say("claimMsg", "ok", "Claimed " + Number(r.amount).toLocaleString() + " XLM · tx: <a class='mono' target='_blank' rel='noopener' href='" + link(res2.hash) + "'>" + res2.hash.slice(0, 16) + "…</a>");
+            refreshBalance();
+            $("findGifts").click();
+          } catch (e) { say("claimMsg", "err", errorText(e)); btn.disabled = false; }
+        };
+        div.appendChild(btn); box.appendChild(div);
+      }
+    } catch (e) { say("claimMsg", "err", errorText(e)); }
+    finally { $("findGifts").disabled = false; }
+  };
+
+  renderWallets();
+  if (current()) refreshBalance();
+})();
+</script>
+</body>
+</html>
