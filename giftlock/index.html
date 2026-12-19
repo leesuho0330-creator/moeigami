@@ -96,6 +96,11 @@
         <div><label>Amount (XLM)</label><input id="amount" type="number" min="1" step="1" value="25"></div>
         <div><label>Unlock date &amp; time (your local time)</label><input id="unlock" type="datetime-local"></div>
       </div>
+      <div class="btnrow">
+        <button class="ghost small" data-quick="2m" type="button">unlock in 2 min (demo)</button>
+        <button class="ghost small" data-quick="1d" type="button">tomorrow 9:00</button>
+        <button class="ghost small" data-quick="1w" type="button">next week</button>
+      </div>
       <div class="btnrow"><button id="sendGift">Lock the gift</button></div>
       <div class="msg" id="sendMsg"></div>
     </section>
@@ -231,10 +236,19 @@
   };
   $("refreshBal").onclick = refreshBalance;
 
+  const localISO = (d) => { const pad = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
   (function initUnlock() {
     const d = new Date(); d.setDate(d.getDate() + 7); d.setHours(0, 0, 0, 0);
-    const pad = (n) => String(n).padStart(2, "0");
-    $("unlock").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    $("unlock").value = localISO(d);
+    document.querySelectorAll("[data-quick]").forEach((b) => {
+      b.onclick = () => {
+        const t = new Date();
+        if (b.dataset.quick === "2m") t.setMinutes(t.getMinutes() + 2);
+        if (b.dataset.quick === "1d") { t.setDate(t.getDate() + 1); t.setHours(9, 0, 0, 0); }
+        if (b.dataset.quick === "1w") { t.setDate(t.getDate() + 7); t.setHours(0, 0, 0, 0); }
+        $("unlock").value = localISO(t);
+      };
+    });
   })();
 
   $("sendGift").onclick = async () => {
