@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leakcheck — find secrets before you commit</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #12141a; color: #dce1eb; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .tag { color: #8f9bb3; margin: 0 0 28px; }
+  .pill { display: inline-block; background: #1f2633; color: #8ee6a8; border-radius: 999px; padding: 2px 12px; font-size: .82rem; margin-right: 6px; }
+  img.demo { width: 100%; border-radius: 12px; border: 1px solid #2a3140; display: block; margin: 18px 0 30px; }
+  h2 { font-size: 1.15rem; margin: 34px 0 10px; color: #fff; }
+  pre { background: #1a1e27; border: 1px solid #2a3140; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: .9rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { border-bottom: 1px solid #262d3a; padding: 7px 8px; text-align: left; }
+  th { color: #8f9bb3; font-weight: 600; }
+  a { color: #7cc4ff; }
+  .high { color: #ff6b6b; } .medium { color: #ffc454; } .low { color: #6ec8ff; }
+  footer { margin-top: 40px; color: #8f9bb3; font-size: .88rem; }
+</style>
+</head>
+<body>
+<main>
+  <span class="pill">Code Olympics Winter Championship 2026</span><span class="pill">Sprint · 244 / 300 lines</span><span class="pill">Python stdlib only</span>
+  <h1>leakcheck</h1>
+  <p class="tag">Find secrets and personal data before a commit makes them public — with masked output, Korean ID checksum validation, and a pre-commit <code>--staged</code> mode.</p>
+
+  <img class="demo" src="docs/demo.gif" alt="Terminal recording: python3 leakcheck.py sample/ prints five masked findings and exits 1">
+
+  <h2>Try it</h2>
+<pre><code>git clone https://github.com/leesuho0330-creator/moeigami.git
+cd moeigami/leakcheck
+python3 leakcheck.py sample/            # sees the five planted secrets
+python3 leakcheck.py --staged           # what a git commit would publish
+python3 -m unittest discover -s tests   # 24 tests
+python3 sprint_count.py                 # 244 of 300 lines</code></pre>
+
+  <h2>What it catches</h2>
+  <table>
+    <tr><th>Rule</th><th>Severity</th><th>Example</th></tr>
+    <tr><td><code>private_key</code>, <code>aws_access_key</code>, <code>github_token</code>, <code>anthropic_key</code>, <code>openai_key</code></td><td class="high">high</td><td><code>ghp_…</code>, <code>sk-proj-…</code></td></tr>
+    <tr><td><code>google_api_key</code>, <code>stripe_key</code>, <code>slack_token</code>, <code>telegram_bot_token</code>, <code>discord_webhook</code>, <code>npm_token</code></td><td class="high">high</td><td><code>AIza…</code>, <code>xoxb-…</code></td></tr>
+    <tr><td><code>url_credentials</code>, <code>kr_rrn</code></td><td class="high">high</td><td><code>https://user:pass@host</code>, checksum-verified 주민등록번호</td></tr>
+    <tr><td><code>jwt</code>, <code>hf_token</code>, <code>secret_assignment</code>, <code>kr_phone</code>, <code>high_entropy</code> (<code>--entropy</code>)</td><td class="medium">medium</td><td><code>password = "…"</code>, <code>010-1234-5678</code></td></tr>
+    <tr><td><code>email</code></td><td class="low">low</td><td><code>s***@gmail.com</code> (safe domains skipped)</td></tr>
+  </table>
+
+  <h2>Links</h2>
+  <p>
+    <a href="https://github.com/leesuho0330-creator/moeigami/tree/main/leakcheck">Source &amp; README (GitHub)</a> ·
+    <a href="https://github.com/leesuho0330-creator/moeigami/blob/main/leakcheck/leakcheck.py">leakcheck.py</a> ·
+    <a href="https://github.com/leesuho0330-creator/moeigami/tree/main/leakcheck/tests">Tests</a>
+  </p>
+
+  <footer>
+    Built during the Code Olympics Winter Championship 2026 build window (18–21 December 2026). Every value in the demo is fake; the scanner only ever prints masked hits.
+  </footer>
+</main>
+</body>
+</html>
