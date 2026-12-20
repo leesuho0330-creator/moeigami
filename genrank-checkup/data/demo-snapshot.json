@@ -1,0 +1,2348 @@
+{
+ "meta": {
+  "source": "GenRank.com API v2",
+  "generated_at": "2026-12-20T17:10:52Z",
+  "language": "ko",
+  "week_start": "2026-12-13",
+  "methodology_version": "2.6.0",
+  "request_count": 24,
+  "endpoint_base": "(mock)",
+  "generator": "genrank-checkup/fetch/genrank.py",
+  "demo": true,
+  "note": "화면 미리보기용 가상(예시) 데이터 — 실제 GenRank.com API 응답이 아닙니다."
+ },
+ "models": [
+  {
+   "model_id": "openai/gpt-test",
+   "name": "ChatGPT",
+   "provider": "OpenAI",
+   "weight": 0.3,
+   "web_search": true
+  },
+  {
+   "model_id": "anthropic/claude-test",
+   "name": "Claude",
+   "provider": "Anthropic",
+   "weight": 0.25,
+   "web_search": true
+  },
+  {
+   "model_id": "google/gemini-test",
+   "name": "Gemini",
+   "provider": "Google",
+   "weight": 0.2,
+   "web_search": true
+  },
+  {
+   "model_id": "naver/ai-briefing",
+   "name": "네이버 AI 브리핑",
+   "provider": "NAVER",
+   "weight": 0.15,
+   "web_search": true
+  },
+  {
+   "model_id": "perplexity/sonar-test",
+   "name": "Perplexity",
+   "provider": "Perplexity",
+   "weight": 0.1,
+   "web_search": true
+  }
+ ],
+ "runs": [
+  {
+   "id": "run-0",
+   "week_start": "2026-11-22",
+   "scope": "national",
+   "status": "completed",
+   "questions_total": 100,
+   "questions_completed": 100
+  },
+  {
+   "id": "run-1",
+   "week_start": "2026-11-29",
+   "scope": "national",
+   "status": "completed",
+   "questions_total": 100,
+   "questions_completed": 100
+  },
+  {
+   "id": "run-2",
+   "week_start": "2026-12-06",
+   "scope": "national",
+   "status": "completed",
+   "questions_total": 100,
+   "questions_completed": 100
+  },
+  {
+   "id": "run-3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "status": "completed",
+   "questions_total": 100,
+   "questions_completed": 100
+  }
+ ],
+ "category_keys": [
+  "services-restaurant-chicken",
+  "services-health-dental"
+ ],
+ "categories": {
+  "services-restaurant-chicken": {
+   "key": "services-restaurant-chicken",
+   "name_ko": "치킨 프랜차이즈",
+   "name_en": "Chicken franchises",
+   "level": 3,
+   "geo_mode": "country",
+   "week_start": "2026-12-13",
+   "previous_week": "2026-12-06",
+   "methodology_version": "2.6.0",
+   "total": 7,
+   "rankings": [
+    {
+     "id": "bbq",
+     "slug": "bbq",
+     "name": "BBQ",
+     "rank": 1,
+     "score": 100,
+     "previous_rank": 1
+    },
+    {
+     "id": "kyochon",
+     "slug": "kyochon",
+     "name": "교촌치킨",
+     "rank": 2,
+     "score": 91,
+     "previous_rank": 3
+    },
+    {
+     "id": "bhc",
+     "slug": "bhc",
+     "name": "BHC",
+     "rank": 3,
+     "score": 82,
+     "previous_rank": 2
+    },
+    {
+     "id": "momstouch",
+     "slug": "momstouch",
+     "name": "맘스터치",
+     "rank": 4,
+     "score": 73,
+     "previous_rank": 5
+    },
+    {
+     "id": "pelicana",
+     "slug": "pelicana",
+     "name": "페리카나",
+     "rank": 5,
+     "score": 64,
+     "previous_rank": 4
+    },
+    {
+     "id": "nene",
+     "slug": "nene",
+     "name": "네네치킨",
+     "rank": 6,
+     "score": 55,
+     "previous_rank": 6
+    },
+    {
+     "id": "goobne",
+     "slug": "goobne",
+     "name": "굽네치킨",
+     "rank": 7,
+     "score": 46,
+     "previous_rank": null
+    }
+   ],
+   "history": {
+    "weeks": [
+     {
+      "week_start": "2026-11-22",
+      "methodology_version": "2.6.0"
+     },
+     {
+      "week_start": "2026-11-29",
+      "methodology_version": "2.6.0"
+     },
+     {
+      "week_start": "2026-12-06",
+      "methodology_version": "2.6.0"
+     },
+     {
+      "week_start": "2026-12-13",
+      "methodology_version": "2.6.0"
+     }
+    ],
+    "entities": [
+     {
+      "id": "bbq",
+      "slug": "bbq",
+      "name": "BBQ",
+      "current_rank": 1,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 2,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 3,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 1,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "kyochon",
+      "slug": "kyochon",
+      "name": "교촌치킨",
+      "current_rank": 2,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 2,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 3,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 2,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "bhc",
+      "slug": "bhc",
+      "name": "BHC",
+      "current_rank": 3,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 4,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 2,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 5,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 3,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "momstouch",
+      "slug": "momstouch",
+      "name": "맘스터치",
+      "current_rank": 4,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 6,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 4,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 2,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 4,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "pelicana",
+      "slug": "pelicana",
+      "name": "페리카나",
+      "current_rank": 5,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 6,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 4,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 7,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 5,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "nene",
+      "slug": "nene",
+      "name": "네네치킨",
+      "current_rank": 6,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 8,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 6,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 4,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 6,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "goobne",
+      "slug": "goobne",
+      "name": "굽네치킨",
+      "current_rank": 7,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 6,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 9,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 7,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 7,
+        "score": 70
+       }
+      ]
+     }
+    ]
+   },
+   "questions": [
+    {
+     "id": "q0",
+     "slug": "services-restaurant-chicken-q1",
+     "text": "서울 치킨 맛집 추천해 줘",
+     "intent": "best",
+     "topic": "치킨 프랜차이즈",
+     "status": "active"
+    },
+    {
+     "id": "q1",
+     "slug": "services-restaurant-chicken-q2",
+     "text": "배달 치킨 브랜드 뭐가 맛있어?",
+     "intent": "best",
+     "topic": "치킨 프랜차이즈",
+     "status": "active"
+    },
+    {
+     "id": "q2",
+     "slug": "services-restaurant-chicken-q3",
+     "text": "아이랑 먹기 좋은 치킨 프랜차이즈 추천",
+     "intent": "best",
+     "topic": "치킨 프랜차이즈",
+     "status": "active"
+    },
+    {
+     "id": "q3",
+     "slug": "services-restaurant-chicken-q4",
+     "text": "가성비 좋은 치킨 브랜드 알려줘",
+     "intent": "best",
+     "topic": "치킨 프랜차이즈",
+     "status": "active"
+    }
+   ],
+   "citations": {
+    "week_start": "2026-12-13",
+    "answers": [
+     {
+      "model_id": "openai/gpt-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "anthropic/claude-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "google/gemini-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "perplexity/sonar-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     }
+    ],
+    "types": [
+     {
+      "type": "community",
+      "by_model": [
+       {
+        "model_id": "openai/gpt-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "google/gemini-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       }
+      ]
+     }
+    ],
+    "domains": [
+     {
+      "domain": "blog.naver.com",
+      "type": "community",
+      "responses": 22,
+      "questions": 9,
+      "models": 4,
+      "by_model": [],
+      "urls": [
+       {
+        "url": "https://blog.naver.com/example/123",
+        "title": "후기",
+        "responses": 6
+       }
+      ]
+     },
+     {
+      "domain": "namu.wiki",
+      "type": "reference",
+      "responses": 11,
+      "questions": 5,
+      "models": 3,
+      "by_model": [],
+      "urls": []
+     }
+    ]
+   },
+   "matrix": {
+    "window": {
+     "from_week": "2026-11-22",
+     "to_week": "2026-12-13",
+     "weeks": 4
+    },
+    "surfaces": [
+     {
+      "model_id": "openai/gpt-test",
+      "name": "ChatGPT",
+      "role": "scored",
+      "weight": 0.3
+     },
+     {
+      "model_id": "anthropic/claude-test",
+      "name": "Claude",
+      "role": "scored",
+      "weight": 0.25
+     },
+     {
+      "model_id": "google/gemini-test",
+      "name": "Gemini",
+      "role": "scored",
+      "weight": 0.2
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "name": "네이버 AI 브리핑",
+      "role": "scored",
+      "weight": 0.15
+     },
+     {
+      "model_id": "perplexity/sonar-test",
+      "name": "Perplexity",
+      "role": "scored",
+      "weight": 0.1
+     }
+    ],
+    "rows": [
+     {
+      "id": "bbq",
+      "slug": "bbq",
+      "name": "BBQ",
+      "rank": 1,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 9
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 3
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 1
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 37
+      }
+     },
+     {
+      "id": "kyochon",
+      "slug": "kyochon",
+      "name": "교촌치킨",
+      "rank": 2,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 8
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 2
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 34
+      }
+     },
+     {
+      "id": "bhc",
+      "slug": "bhc",
+      "name": "BHC",
+      "rank": 3,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 7
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 3
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 1
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 31
+      }
+     },
+     {
+      "id": "momstouch",
+      "slug": "momstouch",
+      "name": "맘스터치",
+      "rank": 4,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 2
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 0
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 28
+      }
+     },
+     {
+      "id": "pelicana",
+      "slug": "pelicana",
+      "name": "페리카나",
+      "rank": 5,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 5
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 3
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 1
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 0
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 25
+      }
+     },
+     {
+      "id": "nene",
+      "slug": "nene",
+      "name": "네네치킨",
+      "rank": 6,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 4
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 2
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 0
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 0
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 22
+      }
+     },
+     {
+      "id": "goobne",
+      "slug": "goobne",
+      "name": "굽네치킨",
+      "rank": 7,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 3
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 1
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 0
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 0
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 19
+      }
+     }
+    ]
+   }
+  },
+  "services-health-dental": {
+   "key": "services-health-dental",
+   "name_ko": "치과",
+   "name_en": "Dental clinics",
+   "level": 3,
+   "geo_mode": "city",
+   "week_start": "2026-12-13",
+   "previous_week": "2026-12-06",
+   "methodology_version": "2.6.0",
+   "total": 3,
+   "rankings": [
+    {
+     "id": "dental-a",
+     "slug": "dental-a",
+     "name": "미소치과",
+     "rank": 1,
+     "score": 100,
+     "previous_rank": 1
+    },
+    {
+     "id": "dental-b",
+     "slug": "dental-b",
+     "name": "서울밝은치과",
+     "rank": 2,
+     "score": 91,
+     "previous_rank": 2
+    },
+    {
+     "id": "dental-c",
+     "slug": "dental-c",
+     "name": "연세하얀치과",
+     "rank": 3,
+     "score": 82,
+     "previous_rank": 3
+    }
+   ],
+   "history": {
+    "weeks": [
+     {
+      "week_start": "2026-11-22",
+      "methodology_version": "2.6.0"
+     },
+     {
+      "week_start": "2026-11-29",
+      "methodology_version": "2.6.0"
+     },
+     {
+      "week_start": "2026-12-06",
+      "methodology_version": "2.6.0"
+     },
+     {
+      "week_start": "2026-12-13",
+      "methodology_version": "2.6.0"
+     }
+    ],
+    "entities": [
+     {
+      "id": "dental-a",
+      "slug": "dental-a",
+      "name": "미소치과",
+      "current_rank": 1,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 2,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 3,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 1,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "dental-b",
+      "slug": "dental-b",
+      "name": "서울밝은치과",
+      "current_rank": 2,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 3,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 4,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 2,
+        "score": 70
+       }
+      ]
+     },
+     {
+      "id": "dental-c",
+      "slug": "dental-c",
+      "name": "연세하얀치과",
+      "current_rank": 3,
+      "points": [
+       {
+        "week_start": "2026-11-22",
+        "rank": 4,
+        "score": 70
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 2,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 5,
+        "score": 70
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 3,
+        "score": 70
+       }
+      ]
+     }
+    ]
+   },
+   "questions": [
+    {
+     "id": "q0",
+     "slug": "services-health-dental-q1",
+     "text": "강남 임플란트 잘하는 치과 추천",
+     "intent": "best",
+     "topic": "치과",
+     "status": "active"
+    },
+    {
+     "id": "q1",
+     "slug": "services-health-dental-q2",
+     "text": "치과 공포증 있는 사람에게 좋은 치과",
+     "intent": "best",
+     "topic": "치과",
+     "status": "active"
+    },
+    {
+     "id": "q2",
+     "slug": "services-health-dental-q3",
+     "text": "교정 잘하는 치과 어디야?",
+     "intent": "best",
+     "topic": "치과",
+     "status": "active"
+    }
+   ],
+   "citations": {
+    "week_start": "2026-12-13",
+    "answers": [
+     {
+      "model_id": "openai/gpt-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "anthropic/claude-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "google/gemini-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     },
+     {
+      "model_id": "perplexity/sonar-test",
+      "asked": 42,
+      "answers": 40,
+      "cited_answers": 25
+     }
+    ],
+    "types": [
+     {
+      "type": "community",
+      "by_model": [
+       {
+        "model_id": "openai/gpt-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "google/gemini-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "responses": 10,
+        "questions": 5,
+        "answers": 40
+       }
+      ]
+     }
+    ],
+    "domains": [
+     {
+      "domain": "blog.naver.com",
+      "type": "community",
+      "responses": 22,
+      "questions": 9,
+      "models": 4,
+      "by_model": [],
+      "urls": [
+       {
+        "url": "https://blog.naver.com/example/123",
+        "title": "후기",
+        "responses": 6
+       }
+      ]
+     },
+     {
+      "domain": "namu.wiki",
+      "type": "reference",
+      "responses": 11,
+      "questions": 5,
+      "models": 3,
+      "by_model": [],
+      "urls": []
+     }
+    ]
+   },
+   "matrix": {
+    "window": {
+     "from_week": "2026-11-22",
+     "to_week": "2026-12-13",
+     "weeks": 4
+    },
+    "surfaces": [
+     {
+      "model_id": "openai/gpt-test",
+      "name": "ChatGPT",
+      "role": "scored",
+      "weight": 0.3
+     },
+     {
+      "model_id": "anthropic/claude-test",
+      "name": "Claude",
+      "role": "scored",
+      "weight": 0.25
+     },
+     {
+      "model_id": "google/gemini-test",
+      "name": "Gemini",
+      "role": "scored",
+      "weight": 0.2
+     },
+     {
+      "model_id": "naver/ai-briefing",
+      "name": "네이버 AI 브리핑",
+      "role": "scored",
+      "weight": 0.15
+     },
+     {
+      "model_id": "perplexity/sonar-test",
+      "name": "Perplexity",
+      "role": "scored",
+      "weight": 0.1
+     }
+    ],
+    "rows": [
+     {
+      "id": "dental-a",
+      "slug": "dental-a",
+      "name": "미소치과",
+      "rank": 1,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 9
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 7
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 5
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 3
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 1
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 37
+      }
+     },
+     {
+      "id": "dental-b",
+      "slug": "dental-b",
+      "name": "서울밝은치과",
+      "rank": 2,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 8
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 4
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 2
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 34
+      }
+     },
+     {
+      "id": "dental-c",
+      "slug": "dental-c",
+      "name": "연세하얀치과",
+      "rank": 3,
+      "pinned": false,
+      "cells": [
+       {
+        "model_id": "openai/gpt-test",
+        "trials": 8,
+        "mentions": 7
+       },
+       {
+        "model_id": "anthropic/claude-test",
+        "trials": 8,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini-test",
+        "trials": 8,
+        "mentions": 3
+       },
+       {
+        "model_id": "naver/ai-briefing",
+        "trials": 8,
+        "mentions": 1
+       },
+       {
+        "model_id": "perplexity/sonar-test",
+        "trials": 8,
+        "mentions": 0
+       }
+      ],
+      "total": {
+       "trials": 40,
+       "mentions": 31
+      }
+     }
+    ]
+   }
+  }
+ },
+ "entities": {
+  "bbq": {
+   "entity": {
+    "id": "bbq",
+    "slug": "bbq",
+    "name": "BBQ",
+    "type": "brand",
+    "aliases": [
+     "BBQ"
+    ],
+    "website": "https://bbq.example.kr",
+    "categories": [
+     {
+      "key": "services-restaurant-chicken",
+      "name_ko": "치킨 프랜차이즈"
+     }
+    ],
+    "description": "BBQ 테스트 브랜드",
+    "score_summary": {
+     "inclusion_rate_4w": 0.9,
+     "trials_4w": 40,
+     "mentions_4w": 36,
+     "questions": 9
+    }
+   },
+   "categories": [
+    {
+     "key": "services-restaurant-chicken",
+     "name_ko": "치킨 프랜차이즈",
+     "rank": 1,
+     "total": 7,
+     "score": 100,
+     "mentions_4w": 36,
+     "questions": 9
+    }
+   ],
+   "questions": [
+    {
+     "slug": "services-restaurant-chicken-q1",
+     "text": "서울 치킨 맛집 추천해 줘",
+     "status": "active",
+     "inclusion_rate_4w": 0.9,
+     "mean_rank": 1
+    },
+    {
+     "slug": "services-restaurant-chicken-q2",
+     "text": "배달 치킨 브랜드 뭐가 맛있어?",
+     "status": "active",
+     "inclusion_rate_4w": 0.78,
+     "mean_rank": 2
+    },
+    {
+     "slug": "services-restaurant-chicken-q3",
+     "text": "아이랑 먹기 좋은 치킨 프랜차이즈 추천",
+     "status": "active",
+     "inclusion_rate_4w": 0.66,
+     "mean_rank": 3
+    },
+    {
+     "slug": "services-restaurant-chicken-q4",
+     "text": "가성비 좋은 치킨 브랜드 알려줘",
+     "status": "active",
+     "inclusion_rate_4w": 0.54,
+     "mean_rank": 4
+    }
+   ],
+   "models": [
+    {
+     "model_id": "openai/gpt-test",
+     "trials": 8,
+     "mentions": 9,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "anthropic/claude-test",
+     "trials": 8,
+     "mentions": 6,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-test",
+     "trials": 8,
+     "mentions": 5,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "naver/ai-briefing",
+     "trials": 8,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "perplexity/sonar-test",
+     "trials": 8,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ],
+   "co_mentions": [
+    {
+     "id": "kyochon",
+     "slug": "kyochon",
+     "name": "교촌치킨",
+     "answers": 12,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "id": "bhc",
+     "slug": "bhc",
+     "name": "BHC",
+     "answers": 11,
+     "questions": 5,
+     "surfaces": 3
+    },
+    {
+     "id": "momstouch",
+     "slug": "momstouch",
+     "name": "맘스터치",
+     "answers": 10,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "id": "pelicana",
+     "slug": "pelicana",
+     "name": "페리카나",
+     "answers": 9,
+     "questions": 3,
+     "surfaces": 3
+    }
+   ],
+   "sources": [
+    {
+     "domain": "blog.naver.com",
+     "type": "community",
+     "answers": 18,
+     "questions": 7,
+     "surfaces": 4
+    }
+   ],
+   "regions": [],
+   "trend": [
+    {
+     "category": {
+      "key": "services-restaurant-chicken",
+      "name_ko": "치킨 프랜차이즈"
+     },
+     "points": [
+      {
+       "week_start": "2026-11-22",
+       "methodology_version": "2.6.0",
+       "rank": 2,
+       "total": 7
+      },
+      {
+       "week_start": "2026-11-29",
+       "methodology_version": "2.6.0",
+       "rank": 1,
+       "total": 7
+      },
+      {
+       "week_start": "2026-12-06",
+       "methodology_version": "2.6.0",
+       "rank": 3,
+       "total": 7
+      },
+      {
+       "week_start": "2026-12-13",
+       "methodology_version": "2.6.0",
+       "rank": 1,
+       "total": 7
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "id": "run-1",
+     "week_start": "2026-12-13",
+     "scope": "national",
+     "language": "ko",
+     "status": "completed"
+    }
+   ],
+   "partial": []
+  },
+  "kyochon": {
+   "entity": {
+    "id": "kyochon",
+    "slug": "kyochon",
+    "name": "교촌치킨",
+    "type": "brand",
+    "aliases": [
+     "교촌치킨"
+    ],
+    "website": "https://kyochon.example.kr",
+    "categories": [
+     {
+      "key": "services-restaurant-chicken",
+      "name_ko": "치킨 프랜차이즈"
+     }
+    ],
+    "description": "교촌치킨 테스트 브랜드",
+    "score_summary": {
+     "inclusion_rate_4w": 0.8,
+     "trials_4w": 40,
+     "mentions_4w": 32,
+     "questions": 9
+    }
+   },
+   "categories": [
+    {
+     "key": "services-restaurant-chicken",
+     "name_ko": "치킨 프랜차이즈",
+     "rank": 2,
+     "total": 7,
+     "score": 91,
+     "mentions_4w": 32,
+     "questions": 9
+    }
+   ],
+   "questions": [
+    {
+     "slug": "services-restaurant-chicken-q1",
+     "text": "서울 치킨 맛집 추천해 줘",
+     "status": "active",
+     "inclusion_rate_4w": 0.8,
+     "mean_rank": 2
+    },
+    {
+     "slug": "services-restaurant-chicken-q2",
+     "text": "배달 치킨 브랜드 뭐가 맛있어?",
+     "status": "active",
+     "inclusion_rate_4w": 0.68,
+     "mean_rank": 3
+    },
+    {
+     "slug": "services-restaurant-chicken-q3",
+     "text": "아이랑 먹기 좋은 치킨 프랜차이즈 추천",
+     "status": "active",
+     "inclusion_rate_4w": 0.56,
+     "mean_rank": 4
+    },
+    {
+     "slug": "services-restaurant-chicken-q4",
+     "text": "가성비 좋은 치킨 브랜드 알려줘",
+     "status": "active",
+     "inclusion_rate_4w": 0.44000000000000006,
+     "mean_rank": 5
+    }
+   ],
+   "models": [
+    {
+     "model_id": "openai/gpt-test",
+     "trials": 8,
+     "mentions": 8,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "anthropic/claude-test",
+     "trials": 8,
+     "mentions": 5,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-test",
+     "trials": 8,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "naver/ai-briefing",
+     "trials": 8,
+     "mentions": 3,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "perplexity/sonar-test",
+     "trials": 8,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ],
+   "co_mentions": [
+    {
+     "id": "bbq",
+     "slug": "bbq",
+     "name": "BBQ",
+     "answers": 12,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "id": "bhc",
+     "slug": "bhc",
+     "name": "BHC",
+     "answers": 11,
+     "questions": 5,
+     "surfaces": 3
+    },
+    {
+     "id": "momstouch",
+     "slug": "momstouch",
+     "name": "맘스터치",
+     "answers": 10,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "id": "pelicana",
+     "slug": "pelicana",
+     "name": "페리카나",
+     "answers": 9,
+     "questions": 3,
+     "surfaces": 3
+    }
+   ],
+   "sources": [
+    {
+     "domain": "blog.naver.com",
+     "type": "community",
+     "answers": 18,
+     "questions": 7,
+     "surfaces": 4
+    }
+   ],
+   "regions": [],
+   "trend": [
+    {
+     "category": {
+      "key": "services-restaurant-chicken",
+      "name_ko": "치킨 프랜차이즈"
+     },
+     "points": [
+      {
+       "week_start": "2026-11-22",
+       "methodology_version": "2.6.0",
+       "rank": 2,
+       "total": 7
+      },
+      {
+       "week_start": "2026-11-29",
+       "methodology_version": "2.6.0",
+       "rank": 1,
+       "total": 7
+      },
+      {
+       "week_start": "2026-12-06",
+       "methodology_version": "2.6.0",
+       "rank": 3,
+       "total": 7
+      },
+      {
+       "week_start": "2026-12-13",
+       "methodology_version": "2.6.0",
+       "rank": 2,
+       "total": 7
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "id": "run-1",
+     "week_start": "2026-12-13",
+     "scope": "national",
+     "language": "ko",
+     "status": "completed"
+    }
+   ],
+   "partial": []
+  },
+  "bhc": {
+   "entity": {
+    "id": "bhc",
+    "slug": "bhc",
+    "name": "BHC",
+    "type": "brand",
+    "aliases": [
+     "BHC"
+    ],
+    "website": "https://bhc.example.kr",
+    "categories": [
+     {
+      "key": "services-restaurant-chicken",
+      "name_ko": "치킨 프랜차이즈"
+     }
+    ],
+    "description": "BHC 테스트 브랜드",
+    "score_summary": {
+     "inclusion_rate_4w": 0.7,
+     "trials_4w": 40,
+     "mentions_4w": 28,
+     "questions": 9
+    }
+   },
+   "categories": [
+    {
+     "key": "services-restaurant-chicken",
+     "name_ko": "치킨 프랜차이즈",
+     "rank": 3,
+     "total": 7,
+     "score": 82,
+     "mentions_4w": 28,
+     "questions": 9
+    }
+   ],
+   "questions": [
+    {
+     "slug": "services-restaurant-chicken-q1",
+     "text": "서울 치킨 맛집 추천해 줘",
+     "status": "active",
+     "inclusion_rate_4w": 0.7,
+     "mean_rank": 3
+    },
+    {
+     "slug": "services-restaurant-chicken-q2",
+     "text": "배달 치킨 브랜드 뭐가 맛있어?",
+     "status": "active",
+     "inclusion_rate_4w": 0.58,
+     "mean_rank": 4
+    },
+    {
+     "slug": "services-restaurant-chicken-q3",
+     "text": "아이랑 먹기 좋은 치킨 프랜차이즈 추천",
+     "status": "active",
+     "inclusion_rate_4w": 0.45999999999999996,
+     "mean_rank": 5
+    },
+    {
+     "slug": "services-restaurant-chicken-q4",
+     "text": "가성비 좋은 치킨 브랜드 알려줘",
+     "status": "active",
+     "inclusion_rate_4w": 0.33999999999999997,
+     "mean_rank": 6
+    }
+   ],
+   "models": [
+    {
+     "model_id": "openai/gpt-test",
+     "trials": 8,
+     "mentions": 7,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "anthropic/claude-test",
+     "trials": 8,
+     "mentions": 5,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-test",
+     "trials": 8,
+     "mentions": 4,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "naver/ai-briefing",
+     "trials": 8,
+     "mentions": 3,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "perplexity/sonar-test",
+     "trials": 8,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ],
+   "co_mentions": [
+    {
+     "id": "bbq",
+     "slug": "bbq",
+     "name": "BBQ",
+     "answers": 12,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "id": "kyochon",
+     "slug": "kyochon",
+     "name": "교촌치킨",
+     "answers": 11,
+     "questions": 5,
+     "surfaces": 3
+    },
+    {
+     "id": "momstouch",
+     "slug": "momstouch",
+     "name": "맘스터치",
+     "answers": 10,
+     "questions": 4,
+     "surfaces": 4
+    },
+    {
+     "id": "pelicana",
+     "slug": "pelicana",
+     "name": "페리카나",
+     "answers": 9,
+     "questions": 3,
+     "surfaces": 3
+    }
+   ],
+   "sources": [
+    {
+     "domain": "blog.naver.com",
+     "type": "community",
+     "answers": 18,
+     "questions": 7,
+     "surfaces": 4
+    }
+   ],
+   "regions": [],
+   "trend": [
+    {
+     "category": {
+      "key": "services-restaurant-chicken",
+      "name_ko": "치킨 프랜차이즈"
+     },
+     "points": [
+      {
+       "week_start": "2026-11-22",
+       "methodology_version": "2.6.0",
+       "rank": 4,
+       "total": 7
+      },
+      {
+       "week_start": "2026-11-29",
+       "methodology_version": "2.6.0",
+       "rank": 2,
+       "total": 7
+      },
+      {
+       "week_start": "2026-12-06",
+       "methodology_version": "2.6.0",
+       "rank": 5,
+       "total": 7
+      },
+      {
+       "week_start": "2026-12-13",
+       "methodology_version": "2.6.0",
+       "rank": 3,
+       "total": 7
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "id": "run-1",
+     "week_start": "2026-12-13",
+     "scope": "national",
+     "language": "ko",
+     "status": "completed"
+    }
+   ],
+   "partial": []
+  },
+  "dental-a": {
+   "entity": {
+    "id": "dental-a",
+    "slug": "dental-a",
+    "name": "미소치과",
+    "type": "brand",
+    "aliases": [
+     "미소치과"
+    ],
+    "website": "https://dental-a.example.kr",
+    "categories": [
+     {
+      "key": "services-health-dental",
+      "name_ko": "치과"
+     }
+    ],
+    "description": "미소치과 테스트 브랜드",
+    "score_summary": {
+     "inclusion_rate_4w": 0.9,
+     "trials_4w": 40,
+     "mentions_4w": 36,
+     "questions": 9
+    }
+   },
+   "categories": [
+    {
+     "key": "services-health-dental",
+     "name_ko": "치과",
+     "rank": 1,
+     "total": 3,
+     "score": 100,
+     "mentions_4w": 36,
+     "questions": 9
+    }
+   ],
+   "questions": [
+    {
+     "slug": "services-health-dental-q1",
+     "text": "강남 임플란트 잘하는 치과 추천",
+     "status": "active",
+     "inclusion_rate_4w": 0.9,
+     "mean_rank": 1
+    },
+    {
+     "slug": "services-health-dental-q2",
+     "text": "치과 공포증 있는 사람에게 좋은 치과",
+     "status": "active",
+     "inclusion_rate_4w": 0.78,
+     "mean_rank": 2
+    },
+    {
+     "slug": "services-health-dental-q3",
+     "text": "교정 잘하는 치과 어디야?",
+     "status": "active",
+     "inclusion_rate_4w": 0.66,
+     "mean_rank": 3
+    }
+   ],
+   "models": [
+    {
+     "model_id": "openai/gpt-test",
+     "trials": 8,
+     "mentions": 9,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "anthropic/claude-test",
+     "trials": 8,
+     "mentions": 6,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-test",
+     "trials": 8,
+     "mentions": 5,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "naver/ai-briefing",
+     "trials": 8,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "perplexity/sonar-test",
+     "trials": 8,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ],
+   "co_mentions": [
+    {
+     "id": "dental-b",
+     "slug": "dental-b",
+     "name": "서울밝은치과",
+     "answers": 12,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "id": "dental-c",
+     "slug": "dental-c",
+     "name": "연세하얀치과",
+     "answers": 11,
+     "questions": 5,
+     "surfaces": 3
+    }
+   ],
+   "sources": [
+    {
+     "domain": "blog.naver.com",
+     "type": "community",
+     "answers": 18,
+     "questions": 7,
+     "surfaces": 4
+    }
+   ],
+   "regions": [
+    {
+     "region_id": "r1",
+     "region_slug": "seoul-gangnam",
+     "category_key": "services-health-dental",
+     "question_id": "q1",
+     "rank": 1,
+     "score": 100,
+     "week_start": "2026-12-13"
+    }
+   ],
+   "trend": [
+    {
+     "category": {
+      "key": "services-health-dental",
+      "name_ko": "치과"
+     },
+     "points": [
+      {
+       "week_start": "2026-11-22",
+       "methodology_version": "2.6.0",
+       "rank": 2,
+       "total": 3
+      },
+      {
+       "week_start": "2026-11-29",
+       "methodology_version": "2.6.0",
+       "rank": 1,
+       "total": 3
+      },
+      {
+       "week_start": "2026-12-06",
+       "methodology_version": "2.6.0",
+       "rank": 3,
+       "total": 3
+      },
+      {
+       "week_start": "2026-12-13",
+       "methodology_version": "2.6.0",
+       "rank": 1,
+       "total": 3
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "id": "run-1",
+     "week_start": "2026-12-13",
+     "scope": "national",
+     "language": "ko",
+     "status": "completed"
+    }
+   ],
+   "partial": []
+  },
+  "dental-b": {
+   "entity": {
+    "id": "dental-b",
+    "slug": "dental-b",
+    "name": "서울밝은치과",
+    "type": "brand",
+    "aliases": [
+     "서울밝은치과"
+    ],
+    "website": "https://dental-b.example.kr",
+    "categories": [
+     {
+      "key": "services-health-dental",
+      "name_ko": "치과"
+     }
+    ],
+    "description": "서울밝은치과 테스트 브랜드",
+    "score_summary": {
+     "inclusion_rate_4w": 0.8,
+     "trials_4w": 40,
+     "mentions_4w": 32,
+     "questions": 9
+    }
+   },
+   "categories": [
+    {
+     "key": "services-health-dental",
+     "name_ko": "치과",
+     "rank": 2,
+     "total": 3,
+     "score": 91,
+     "mentions_4w": 32,
+     "questions": 9
+    }
+   ],
+   "questions": [
+    {
+     "slug": "services-health-dental-q1",
+     "text": "강남 임플란트 잘하는 치과 추천",
+     "status": "active",
+     "inclusion_rate_4w": 0.8,
+     "mean_rank": 2
+    },
+    {
+     "slug": "services-health-dental-q2",
+     "text": "치과 공포증 있는 사람에게 좋은 치과",
+     "status": "active",
+     "inclusion_rate_4w": 0.68,
+     "mean_rank": 3
+    },
+    {
+     "slug": "services-health-dental-q3",
+     "text": "교정 잘하는 치과 어디야?",
+     "status": "active",
+     "inclusion_rate_4w": 0.56,
+     "mean_rank": 4
+    }
+   ],
+   "models": [
+    {
+     "model_id": "openai/gpt-test",
+     "trials": 8,
+     "mentions": 8,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "anthropic/claude-test",
+     "trials": 8,
+     "mentions": 5,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-test",
+     "trials": 8,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "naver/ai-briefing",
+     "trials": 8,
+     "mentions": 3,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "perplexity/sonar-test",
+     "trials": 8,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ],
+   "co_mentions": [
+    {
+     "id": "dental-a",
+     "slug": "dental-a",
+     "name": "미소치과",
+     "answers": 12,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "id": "dental-c",
+     "slug": "dental-c",
+     "name": "연세하얀치과",
+     "answers": 11,
+     "questions": 5,
+     "surfaces": 3
+    }
+   ],
+   "sources": [
+    {
+     "domain": "blog.naver.com",
+     "type": "community",
+     "answers": 18,
+     "questions": 7,
+     "surfaces": 4
+    }
+   ],
+   "regions": [
+    {
+     "region_id": "r1",
+     "region_slug": "seoul-gangnam",
+     "category_key": "services-health-dental",
+     "question_id": "q1",
+     "rank": 2,
+     "score": 91,
+     "week_start": "2026-12-13"
+    }
+   ],
+   "trend": [
+    {
+     "category": {
+      "key": "services-health-dental",
+      "name_ko": "치과"
+     },
+     "points": [
+      {
+       "week_start": "2026-11-22",
+       "methodology_version": "2.6.0",
+       "rank": 3,
+       "total": 3
+      },
+      {
+       "week_start": "2026-11-29",
+       "methodology_version": "2.6.0",
+       "rank": 1,
+       "total": 3
+      },
+      {
+       "week_start": "2026-12-06",
+       "methodology_version": "2.6.0",
+       "rank": 4,
+       "total": 3
+      },
+      {
+       "week_start": "2026-12-13",
+       "methodology_version": "2.6.0",
+       "rank": 2,
+       "total": 3
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "id": "run-1",
+     "week_start": "2026-12-13",
+     "scope": "national",
+     "language": "ko",
+     "status": "completed"
+    }
+   ],
+   "partial": []
+  },
+  "dental-c": {
+   "entity": {
+    "id": "dental-c",
+    "slug": "dental-c",
+    "name": "연세하얀치과",
+    "type": "brand",
+    "aliases": [
+     "연세하얀치과"
+    ],
+    "website": "https://dental-c.example.kr",
+    "categories": [
+     {
+      "key": "services-health-dental",
+      "name_ko": "치과"
+     }
+    ],
+    "description": "연세하얀치과 테스트 브랜드",
+    "score_summary": {
+     "inclusion_rate_4w": 0.7,
+     "trials_4w": 40,
+     "mentions_4w": 28,
+     "questions": 9
+    }
+   },
+   "categories": [
+    {
+     "key": "services-health-dental",
+     "name_ko": "치과",
+     "rank": 3,
+     "total": 3,
+     "score": 82,
+     "mentions_4w": 28,
+     "questions": 9
+    }
+   ],
+   "questions": [
+    {
+     "slug": "services-health-dental-q1",
+     "text": "강남 임플란트 잘하는 치과 추천",
+     "status": "active",
+     "inclusion_rate_4w": 0.7,
+     "mean_rank": 3
+    },
+    {
+     "slug": "services-health-dental-q2",
+     "text": "치과 공포증 있는 사람에게 좋은 치과",
+     "status": "active",
+     "inclusion_rate_4w": 0.58,
+     "mean_rank": 4
+    },
+    {
+     "slug": "services-health-dental-q3",
+     "text": "교정 잘하는 치과 어디야?",
+     "status": "active",
+     "inclusion_rate_4w": 0.45999999999999996,
+     "mean_rank": 5
+    }
+   ],
+   "models": [
+    {
+     "model_id": "openai/gpt-test",
+     "trials": 8,
+     "mentions": 7,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "anthropic/claude-test",
+     "trials": 8,
+     "mentions": 5,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-test",
+     "trials": 8,
+     "mentions": 4,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "naver/ai-briefing",
+     "trials": 8,
+     "mentions": 3,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "perplexity/sonar-test",
+     "trials": 8,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ],
+   "co_mentions": [
+    {
+     "id": "dental-a",
+     "slug": "dental-a",
+     "name": "미소치과",
+     "answers": 12,
+     "questions": 6,
+     "surfaces": 4
+    },
+    {
+     "id": "dental-b",
+     "slug": "dental-b",
+     "name": "서울밝은치과",
+     "answers": 11,
+     "questions": 5,
+     "surfaces": 3
+    }
+   ],
+   "sources": [
+    {
+     "domain": "blog.naver.com",
+     "type": "community",
+     "answers": 18,
+     "questions": 7,
+     "surfaces": 4
+    }
+   ],
+   "regions": [
+    {
+     "region_id": "r1",
+     "region_slug": "seoul-gangnam",
+     "category_key": "services-health-dental",
+     "question_id": "q1",
+     "rank": 3,
+     "score": 82,
+     "week_start": "2026-12-13"
+    }
+   ],
+   "trend": [
+    {
+     "category": {
+      "key": "services-health-dental",
+      "name_ko": "치과"
+     },
+     "points": [
+      {
+       "week_start": "2026-11-22",
+       "methodology_version": "2.6.0",
+       "rank": 4,
+       "total": 3
+      },
+      {
+       "week_start": "2026-11-29",
+       "methodology_version": "2.6.0",
+       "rank": 2,
+       "total": 3
+      },
+      {
+       "week_start": "2026-12-06",
+       "methodology_version": "2.6.0",
+       "rank": 5,
+       "total": 3
+      },
+      {
+       "week_start": "2026-12-13",
+       "methodology_version": "2.6.0",
+       "rank": 3,
+       "total": 3
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "id": "run-1",
+     "week_start": "2026-12-13",
+     "scope": "national",
+     "language": "ko",
+     "status": "completed"
+    }
+   ],
+   "partial": []
+  }
+ }
+}

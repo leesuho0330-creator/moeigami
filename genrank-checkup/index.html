@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불림(BULLIM) — AI 추천 노출 진단서</title>
+<meta name="description" content="AI는 내 가게를 추천하고 있을까? GenRank.com API로 AI 서비스별 추천 노출·순위 변화·인용 출처를 한 장의 진단서로 확인하세요.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310131f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffd166' font-family='sans-serif' font-weight='800'%3EB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#app">본문으로</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" aria-label="불림 홈">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-txt"><b>불림</b><small>BULLIM · AI 추천 노출 진단서</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#/" data-nav="home">진단하기</a>
+      <a href="#/about" data-nav="about">산식·출처</a>
+    </nav>
+    <div id="modeBadge" class="mode-badge" title="데이터 모드">불러오는 중…</div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1" aria-live="polite">
+  <noscript><p style="padding:24px">이 진단서는 JavaScript가 필요합니다.</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>출처: GenRank.com</b> — 이 페이지의 모든 순위·언급·인용 수치는 GenRank.com API v2 응답을 그대로 표시합니다.</p>
+    <p class="muted">비공식 진단 도구(GenRank.com 개발·영상 공모전 2027 출품작) · 측정 주는 일요일 00:00 KST에 시작되는 GenRank.com 주간 단위입니다. · <a href="#/about">산식·데이터 출처</a></p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
