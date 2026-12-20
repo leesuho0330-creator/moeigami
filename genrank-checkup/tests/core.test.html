@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>core.mjs 테스트 — 불림(BULLIM)</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b0e16;color:#eef1f8;padding:24px;line-height:1.6}h1{font-size:20px}.pass{color:#4ade80}.fail{color:#f87171}li{margin:2px 0}code{background:#1b2238;padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<h1>core.mjs 테스트 <small id="summary">실행 중…</small></h1>
+<ol id="out"></ol>
+<script type="module">
+import { runTests } from './core.test.mjs';
+const r = runTests();
+document.getElementById('summary').innerHTML = r.failed === 0 ? `<span class="pass">${r.passed} passed</span>` : `<span class="fail">${r.failed} failed</span> / ${r.passed} passed`;
+document.getElementById('out').innerHTML = r.results.map((x) => `<li class="${x.pass ? 'pass' : 'fail'}">${x.pass ? '✓' : '✗'} ${x.name}${x.error ? ` — <code>${x.error}</code>` : ''}</li>`).join('');
+window.__CORE_TEST_RESULT__ = r;
+</script>
+</body>
+</html>
