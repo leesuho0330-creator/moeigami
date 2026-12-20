@@ -95,13 +95,13 @@ main#app { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 22p
 .tag-pill.src { color: #0b0e16; background: var(--accent); border: 0; font-weight: 800; }
 .tag-pill.week { color: var(--accent-2); border-color: rgba(94,234,212,.4); }
 
-.scorebox { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 20px; }
+.scorebox { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 20px; align-items: center; }
 .score-dial { display: grid; place-items: center; text-align: center; }
 .score-dial .num { font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
 .score-dial .num small { font-size: 20px; color: var(--muted); font-weight: 700; }
 .score-dial .grade { margin-top: 6px; font-weight: 700; font-size: 14px; }
 .grade.hi { color: var(--good); } .grade.mid { color: var(--accent); } .grade.low { color: var(--hot); } .grade.zero { color: var(--bad); }
-.parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .part { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .part .p-top { display: flex; justify-content: space-between; font-size: 13px; }
 .part .p-top b { font-size: 13.5px; }
@@ -193,6 +193,7 @@ select.sel { background: var(--panel-2); color: var(--txt); border: 1px solid va
 
 @media (max-width: 820px) {
   .scorebox { grid-template-columns: 1fr; }
+  .parts { grid-template-columns: repeat(2, 1fr); }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .grid2, .src-domains, .how { grid-template-columns: 1fr; }
   .surf { grid-template-columns: 110px 1fr 80px; }

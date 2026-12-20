@@ -370,30 +370,28 @@ function renderReportHTML(report) {
       </div>
     </div>
 
-    <div class="grid2" style="margin-top:12px">
-      <div class="card scorebox">
-        <div class="score-dial">
-          <div class="num">${report.score.total}<small>/100</small></div>
-          <div class="grade ${g.cls}">${esc(g.label)}</div>
-          <div class="tiny dim">AI 추천 노출 지수</div>
-        </div>
-        <div>
-          <div class="parts">
-            ${report.score.parts.map((pt) => `<div class="part">
-              <div class="p-top"><b>${esc(pt.label)}</b><span class="w">${pt.weight}점 × ${Math.round(pt.ratio * 100)}%</span></div>
-              <div class="bar"><i style="width:${Math.round(pt.ratio * 100)}%"></i></div>
-              <div class="raw">${esc(pt.raw)}</div>
-            </div>`).join('')}
-          </div>
-          <div class="formula">산식: 등장률×40 + 순위×30 + 서비스 커버리지×20 + 추세×10 · <a href="#/about">전체 산식 보기</a></div>
-        </div>
+    <div class="card scorebox" style="margin-top:12px">
+      <div class="score-dial">
+        <div class="num">${report.score.total}<small>/100</small></div>
+        <div class="grade ${g.cls}">${esc(g.label)}</div>
+        <div class="tiny dim">AI 추천 노출 지수</div>
       </div>
-      <div class="kpi-grid" style="margin-top:0">
-        <div class="card kpi"><div class="k">4주 등장률</div><div class="v">${pctText(kpi.inclusionRate4w)}</div><div class="sub">${nText(kpi.mentions4w)}회 / ${nText(kpi.trials4w)}회 답변</div></div>
-        <div class="card kpi"><div class="k">최고 순위</div><div class="v">${p?.rank ? `${p.rank}<small>위</small>` : '—'}</div><div class="sub">${p ? `${esc(p.categoryName)} · 전체 ${nText(p.total)}개 중 · ${deltaSpan(p.delta)}` : ''}</div></div>
-        <div class="card kpi"><div class="k">AI 서비스 커버리지</div><div class="v">${covered}<small>/${report.surfaces?.length ?? 0}곳</small></div><div class="sub">${bestSurf ? `가장 많이 부른 곳 ${esc(bestSurf.name)}` : ''}</div></div>
-        <div class="card kpi"><div class="k">4주 언급</div><div class="v">${nText(kpi.mentions4w)}<small>회</small></div><div class="sub">${zeroSurf.length ? `${zeroSurf.length}곳은 아직 0회` : '모든 서비스에서 언급'}</div></div>
+      <div>
+        <div class="parts">
+          ${report.score.parts.map((pt) => `<div class="part">
+            <div class="p-top"><b>${esc(pt.label)}</b><span class="w">${pt.weight}점 × ${Math.round(pt.ratio * 100)}%</span></div>
+            <div class="bar"><i style="width:${Math.round(pt.ratio * 100)}%"></i></div>
+            <div class="raw">${esc(pt.raw)}</div>
+          </div>`).join('')}
+        </div>
+        <div class="formula">산식: 등장률×40 + 순위×30 + 서비스 커버리지×20 + 추세×10 · <a href="#/about">전체 산식 보기</a></div>
       </div>
+    </div>
+    <div class="kpi-grid" style="margin-top:12px">
+      <div class="card kpi"><div class="k">4주 등장률</div><div class="v">${pctText(kpi.inclusionRate4w)}</div><div class="sub">${nText(kpi.mentions4w)}회 / ${nText(kpi.trials4w)}회 답변</div></div>
+      <div class="card kpi"><div class="k">최고 순위</div><div class="v">${p?.rank ? `${p.rank}<small>위</small>` : '—'}</div><div class="sub">${p ? `${esc(p.categoryName)} · 전체 ${nText(p.total)}개 중 · ${deltaSpan(p.delta)}` : ''}</div></div>
+      <div class="card kpi"><div class="k">AI 서비스 커버리지</div><div class="v">${covered}<small>/${report.surfaces?.length ?? 0}곳</small></div><div class="sub">${bestSurf ? `가장 많이 부른 곳 ${esc(bestSurf.name)}` : ''}</div></div>
+      <div class="card kpi"><div class="k">4주 언급</div><div class="v">${nText(kpi.mentions4w)}<small>회</small></div><div class="sub">${zeroSurf.length ? `${zeroSurf.length}곳은 아직 0회` : '모든 서비스에서 언급'}</div></div>
     </div>
 
     <div class="section-title"><h2>① AI 서비스별 온도차</h2><span class="hint">같은 질문에도 AI마다 부르는 브랜드가 다릅니다 · ${esc(SOURCE_LABEL)}</span></div>
