@@ -342,7 +342,7 @@ const I18N = {
   tl_title:["Draft timeline","초안 타임라인"], src_title:["Sources I actually used","실제로 사용한 출처"], ph_src_title:["Source title or author (year)","출처 제목·저자(연도)"], btn_src_add:["Add","추가"],
   rep_h2:["Process report","과정 보고서"], rep_p:["The sheet a student can attach to a submission. Each line is part of the hash chain.","제출물에 첨부할 수 있는 보고서. 모든 줄이 해시 체인으로 묶입니다."],
   rep_empty:["Write something, save two or three snapshots, and your report will appear here. Or load the sample report above.","글을 쓰고 스냅샷을 두세 번 저장하면 여기에 보고서가 나타납니다. 위의 ‘예시 보고서 불러오기’를 눌러도 됩니다."],
-  btn_print:["Print / save as PDF","인쇄 / PDF 저장"], btn_recheck:["Re-verify chain","체인 재검증"],
+  btn_print:["Print / save as PDF","인쇄 / PDF 저장"], btn_recheck:["Re-verify chain","체인 재검증"], stat_final:["final draft","최종 초안"], stat_rev:["revisions","회 수정"], stat_el:["elapsed","작성 구간"], stat_typing:["typing","타이핑"], stat_pastes:["paste events","붙여넣기 이벤트"],
   ver_h2:["Teacher check","교사 검증"], ver_p:["Paste a student's process file (.json). TraceDraft re-hashes every draft and tells you whether the timeline was edited after the fact.","학생이 내보낸 과정 파일(.json)을 붙여넣으세요. 모든 초안을 다시 해시해, 타임라인이 나중에 수정됐는지 알려 줍니다."],
   ph_verify:["Paste the exported process file here…","내보낸 과정 파일을 여기에 붙여넣으세요…"], btn_verify:["Verify","검증"], btn_verify_file:["Choose file","파일 선택"], ver_out:["Result","결과"], ver_none:["Nothing checked yet.","아직 검증한 파일이 없습니다."],
   learn_h2:["Why process evidence beats a detector score","왜 탐지기 점수보다 과정 증거인가"], learn_p:["Short lesson for students and teachers — and the design logic behind TraceDraft.","학생과 교사를 위한 짧은 수업 자료이자 TraceDraft의 설계 원리."],
@@ -401,7 +401,7 @@ function diffTokens(a, b){
     else { add.push(B[j++]); }
   }
   while(i<n) del.push(A[i++]); while(j<m) add.push(B[j++]);
-  const join = arr => arr.join(" ").replace(/ ([.,;:!?·…)\]])/g, "$1");
+  const join = arr => arr.join(" ").replace(/ ([.,;:!?·…%)\]]|n't)/g, "$1");
   return { added: join(add), removed: join(del), addN: add.length, delN: del.length };
 }
 
@@ -551,10 +551,10 @@ async function renderReport(){
   const srcs = w.sources.length ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">${w.sources.map(s=>`<li>${esc(s.title)}${s.url?` — <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>`:""}</li>`).join("")}</ul>` : `<div class="empty">${LANG==="ko"?"등록된 출처가 없습니다.":"No sources listed."}</div>`;
   body.innerHTML = `
     <div class="rgrid">
-      <div class="stat"><b>${last.chars}</b><span>${esc(t("m_chars"))} · ${esc(t("rep_h2"))}</span></div>
-      <div class="stat"><b>${revisions}</b><span>${LANG==="ko"?"회 수정":"revisions"}</span></div>
-      <div class="stat"><b>${totalMin}m</b><span>${LANG==="ko"?`작성 구간 (타이핑 ${typingMin}m)`:`elapsed (typing ${typingMin}m)`}</span></div>
-      <div class="stat"><b>${pastes}</b><span>${LANG==="ko"?"붙여넣기 이벤트":"paste events"}</span></div>
+      <div class="stat"><b>${last.chars}</b><span>${esc(t("m_chars"))} · ${esc(t("stat_final"))}</span></div>
+      <div class="stat"><b>${revisions}</b><span>${esc(t("stat_rev"))}</span></div>
+      <div class="stat"><b>${totalMin}m</b><span>${esc(t("stat_el"))} (${esc(t("stat_typing"))} ${typingMin}m)</span></div>
+      <div class="stat"><b>${pastes}</b><span>${esc(t("stat_pastes"))}</span></div>
     </div>
     ${chart}
     <div style="display:flex;gap:10px;align-items:center;margin:12px 0 2px;flex-wrap:wrap">
