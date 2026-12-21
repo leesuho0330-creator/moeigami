@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceDraft — Proof of Process, Not a Guess from a Detector</title>
+<meta name="description" content="TraceDraft is a free classroom writing journal that records how a piece of writing was made — drafts, revisions, sources and reflections — and turns them into a verifiable process report a teacher can check, instead of guessing authorship with an AI detector.">
+<style>
+  :root{
+    --bg:#f6f1e7; --bg2:#efe7d8; --ink:#1c1a17; --ink2:#4a443b; --muted:#7b7364;
+    --card:#fffdf8; --line:#e3d9c6; --accent:#1f4b3f; --accent2:#2f6f5c; --gold:#b47a1e;
+    --good:#1e6b3a; --bad:#a23a2a; --shadow:0 10px 30px rgba(60,45,20,.10);
+    --radius:16px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    --serif:Georgia,"Times New Roman","Nanum Myeongjo",serif;
+  }
+  [data-theme="dark"]{--bg:#12161b;--bg2:#181e25;--ink:#eae5da;--ink2:#c0b9ab;--muted:#8d8679;--card:#1b222a;--line:#2c3640;--accent:#7bc4aa;--accent2:#5da58d;--gold:#e2b25c;--good:#6fd18f;--bad:#ef8a78;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(180,122,30,.13), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(31,75,63,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);background:color-mix(in srgb, var(--bg) 82%, transparent);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:19px}
+  .logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--gold));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:16px}
+  nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav.links a{text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:99px}
+  nav.links a:hover{background:var(--bg2);color:var(--ink)}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:700}
+  .lang:hover{border-color:var(--accent2)}
+
+  .hero{padding:54px 0 30px}
+  .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);padding:5px 11px;border-radius:99px}
+  .hero h1{font-family:var(--serif);font-size:clamp(32px,5.4vw,58px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 14px;max-width:17ch}
+  .hero p.lead{font-size:clamp(16px,1.9vw,19px);color:var(--ink2);max-width:60ch;margin:0 0 24px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14.5px;box-shadow:0 1px 0 rgba(0,0,0,.02);transition:transform .06s ease, box-shadow .15s}
+  .btn:hover{box-shadow:var(--shadow)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent2)}
+  .btn.small{padding:7px 11px;font-size:13px;border-radius:10px}
+  .btn.ghost{background:transparent}
+  .btn.danger{color:var(--bad)}
+  .hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+  .hero-stats div b{display:block;font-family:var(--serif);font-size:25px;line-height:1.1}
+  .hero-stats div span{font-size:12.5px;color:var(--muted)}
+
+  section{padding:26px 0}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-.01em}
+  .sec-head .num{font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:700}
+  .sec-head p{color:var(--muted);font-size:14px;margin:0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .grid{display:grid;gap:16px}
+  .two{grid-template-columns:1.55fr 1fr}
+  @media(max-width:880px){.two{grid-template-columns:1fr}}
+
+  /* workspace */
+  .workbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .workbar input[type=text], .workbar select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
+  .workbar input[type=text]{flex:1 1 220px;min-width:160px;font-weight:700}
+  .editor-wrap{padding:14px}
+  textarea#editor{width:100%;min-height:300px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:16px 18px;font-family:var(--serif);font-size:17px;line-height:1.75}
+  textarea#editor:focus, textarea.reflect:focus, input:focus, select:focus{outline:2px solid color-mix(in srgb,var(--accent2) 55%, transparent);outline-offset:1px}
+  .editor-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-weight:600;color:var(--ink2);font-size:12px}
+  .pill.hot{background:color-mix(in srgb,var(--gold) 16%,transparent);border-color:color-mix(in srgb,var(--gold) 40%,transparent);color:var(--gold)}
+  .reflect{width:100%;min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 11px;font:inherit;font-size:13.5px;resize:vertical}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+  .side{display:flex;flex-direction:column;gap:16px}
+  .panel{padding:14px}
+  .panel h3{margin:0 0 8px;font-size:14px;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+  .panel h3 .count{font-family:var(--mono);font-size:11px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--muted)}
+  .snap{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:var(--bg);cursor:pointer;transition:border-color .12s}
+  .snap:hover{border-color:var(--accent2)}
+  .snap .row1{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+  .snap .row1 b{color:var(--ink);font-size:13px}
+  .snap .delta{font-family:var(--mono);font-size:11.5px}
+  .delta .add{color:var(--good)} .delta .del{color:var(--bad)}
+  .snap .why{margin-top:5px;font-size:12.5px;color:var(--ink2)}
+  .snap .hash{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:4px}
+  .empty{color:var(--muted);font-size:13px;padding:6px 0}
+  .src{display:flex;gap:8px;align-items:flex-start;border-top:1px dashed var(--line);padding:8px 0;font-size:13px}
+  .src:first-child{border-top:0}
+  .src a{word-break:break-all}
+  .src button{margin-left:auto}
+  .srcline{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .srcline input{flex:1 1 120px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px}
+
+  /* report */
+  .report{padding:22px}
+  .report h3{font-family:var(--serif);margin:0 0 2px;font-size:24px}
+  .report .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  @media(max-width:720px){.rgrid{grid-template-columns:repeat(2,1fr)}}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+  .stat b{display:block;font-family:var(--serif);font-size:22px;line-height:1.15}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .timeline{margin:14px 0 0;padding:0;list-style:none}
+  .timeline li{position:relative;padding:0 0 14px 26px;border-left:2px solid var(--line);margin-left:7px}
+  .timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+  .timeline li:before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--card)}
+  .timeline .t{font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .timeline .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .timeline .head b{font-size:14px}
+  .timeline .snippet{margin-top:4px;font-size:13px;color:var(--ink2);background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:7px 9px;white-space:pre-wrap;max-height:84px;overflow:hidden}
+  .chainbox{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-family:var(--mono);font-size:11.5px;color:var(--ink2);word-break:break-all}
+  .verdict{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px}
+  .verdict.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,transparent)}
+  .verdict.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+  .spark{width:100%;height:70px;display:block;margin-top:8px}
+  .print-only{display:none}
+
+  /* learn */
+  .learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:880px){.learn-grid{grid-template-columns:1fr}}
+  .learn-grid .card{padding:18px}
+  .learn-grid h3{font-family:var(--serif);margin:0 0 6px;font-size:19px}
+  .learn-grid p{margin:0;color:var(--ink2);font-size:14px}
+  .cite{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+  .quiz{padding:18px}
+  .q{margin-bottom:16px}
+  .q p.qt{font-weight:700;margin:0 0 8px;font-size:14.5px}
+  .q label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:13.5px;background:var(--bg)}
+  .q label:hover{border-color:var(--accent2)}
+  .q .fb{font-size:12.5px;margin-top:7px;display:none}
+  .q.answered .fb{display:block}
+  .q .fb.ok{color:var(--good)} .q .fb.no{color:var(--bad)}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:12.5px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;transition:.25s;z-index:80;pointer-events:none;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media print{
+    header.top, .hero, #workspace, #learn, #verify, footer, .no-print, #report .no-print{display:none!important}
+    body{background:#fff;color:#000}
+    #report{padding:0}
+    .card{box-shadow:none;border:0}
+    .report{padding:0}
+    .chainbox{border-color:#999}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo"><span class="mark">T</span> TraceDraft</div>
+    <nav class="links">
+      <a href="#workspace" data-i18n="nav_write">Write</a>
+      <a href="#report" data-i18n="nav_report">Report</a>
+      <a href="#verify" data-i18n="nav_verify">Verify</a>
+      <a href="#learn" data-i18n="nav_learn">Why it works</a>
+    </nav>
+    <button class="lang" id="langBtn" aria-label="Language">한국어</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="kicker" data-i18n="kicker">Student writing · Proof of process</span>
+    <h1 data-i18n="h1">Proof of process, not a guess from a detector.</h1>
+    <p class="lead" data-i18n="lead">TraceDraft is a free writing journal that quietly records how a piece of writing was made — every draft, revision, source and reflection — then turns it into a process report with a tamper-evident hash chain. Students show their work; teachers check evidence instead of trusting an AI detector.</p>
+    <div class="cta">
+      <button class="btn primary" id="heroNew" data-i18n="cta_new">Start a new piece</button>
+      <button class="btn" id="heroDemo" data-i18n="cta_demo">Load a sample report</button>
+      <a class="btn ghost" href="#learn" data-i18n="cta_why">Why detectors fail</a>
+    </div>
+    <div class="hero-stats">
+      <div><b id="hsPieces">0</b><span data-i18n="hs_pieces">pieces on this device</span></div>
+      <div><b id="hsSnaps">0</b><span data-i18n="hs_snaps">drafts recorded</span></div>
+      <div><b id="hsVerified">—</b><span data-i18n="hs_verified">hash chain check</span></div>
+      <div><b>100%</b><span data-i18n="hs_local">local, no account, no upload</span></div>
+    </div>
+  </section>
+
+  <section id="workspace" class="wrap">
+    <div class="sec-head">
+      <span class="num">01</span><h2 data-i18n="ws_h2">Write &amp; record</h2>
+      <p data-i18n="ws_p">A snapshot is a frozen copy of the draft with a timestamp. Takes one click (Ctrl+Enter).</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="workbar">
+          <label class="sr" for="title">Title</label>
+          <input type="text" id="title" data-i18n-ph="ph_title" placeholder="Title of this piece">
+          <label class="sr" for="kind">Type</label>
+          <select id="kind">
+            <option value="essay" data-i18n="opt_essay">Essay / reflection</option>
+            <option value="report" data-i18n="opt_report">Lab / research report</option>
+            <option value="short" data-i18n="opt_short">Short answer</option>
+            <option value="other" data-i18n="opt_other">Other</option>
+          </select>
+          <button class="btn small" id="newBtn" data-i18n="btn_new">New piece</button>
+        </div>
+        <div class="editor-wrap">
+          <label class="sr" for="editor">Draft</label>
+          <textarea id="editor" data-i18n-ph="ph_editor" placeholder="Write here. Save a snapshot when you finish a paragraph, or when you make a big change."></textarea>
+          <div class="editor-meta">
+            <span><span id="mChars">0</span> <span data-i18n="m_chars">chars</span></span>
+            <span><span id="mWords">0</span> <span data-i18n="m_words">words</span></span>
+            <span id="mSaved" data-i18n="m_not_saved">No draft saved yet</span>
+            <span class="pill" id="mPaste" data-i18n="m_paste_none">Pastes: 0</span>
+            <span class="pill" id="mTyping" data-i18n="m_typing_none">Typing time: 0m</span>
+          </div>
+          <div style="margin-top:10px">
+            <label for="reflect" style="font-size:12.5px;font-weight:700;color:var(--ink2)" data-i18n="reflect_label">What changed since the last draft — and why? (optional, but it is the most persuasive evidence)</label>
+            <textarea class="reflect" id="reflect" data-i18n-ph="ph_reflect" placeholder="e.g. Rewrote the opening to state the claim first; added the 2023 detector study as a source."></textarea>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="snapBtn" data-i18n="btn_snap">Save snapshot (Ctrl+Enter)</button>
+            <button class="btn small" id="exportBtn" data-i18n="btn_export">Export process file (.json)</button>
+            <label class="btn small" for="importFile" style="display:inline-block" data-i18n="btn_import">Import file</label>
+            <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card panel">
+          <h3><span data-i18n="tl_title">Draft timeline</span> <span class="count" id="snapCount">0</span></h3>
+          <div id="timelinePreview"></div>
+        </div>
+        <div class="card panel">
+          <h3><span data-i18n="src_title">Sources I actually used</span> <span class="count" id="srcCount">0</span></h3>
+          <div id="sourcesList"></div>
+          <div class="srcline">
+            <input type="text" id="srcTitle" data-i18n-ph="ph_src_title" placeholder="Source title or author (year)">
+            <input type="url" id="srcUrl" placeholder="https://… (optional)">
+            <button class="btn small" id="srcAdd" data-i18n="btn_src_add">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="wrap">
+    <div class="sec-head">
+      <span class="num">02</span><h2 data-i18n="rep_h2">Process report</h2>
+      <p data-i18n="rep_p">The sheet a student can attach to a submission. Each line is part of the hash chain.</p>
+    </div>
+    <div class="card report" id="reportCard">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <h3 id="repTitle">—</h3>
+          <div class="sub" id="repSub">—</div>
+        </div>
+        <div class="cta no-print">
+          <button class="btn small" id="printBtn" data-i18n="btn_print">Print / save as PDF</button>
+          <button class="btn small" id="checkBtn" data-i18n="btn_recheck">Re-verify chain</button>
+        </div>
+      </div>
+      <div id="repBody">
+        <div class="empty" data-i18n="rep_empty">Write something, save two or three snapshots, and your report will appear here. Or load the sample report above.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify" class="wrap">
+    <div class="sec-head">
+      <span class="num">03</span><h2 data-i18n="ver_h2">Teacher check</h2>
+      <p data-i18n="ver_p">Paste a student's process file (.json). TraceDraft re-hashes every draft and tells you whether the timeline was edited after the fact.</p>
+    </div>
+    <div class="grid two">
+      <div class="card panel">
+        <textarea id="verifyInput" style="width:100%;min-height:160px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;font-family:var(--mono);font-size:12px" data-i18n-ph="ph_verify" placeholder="Paste the exported process file here…"></textarea>
+        <div class="actions">
+          <button class="btn primary" id="verifyBtn" data-i18n="btn_verify">Verify</button>
+          <label class="btn small" for="verifyFile" style="display:inline-block" data-i18n="btn_verify_file">Choose file</label>
+          <input type="file" id="verifyFile" accept="application/json,.json" style="display:none">
+        </div>
+      </div>
+      <div class="card panel">
+        <h3 data-i18n="ver_out">Result</h3>
+        <div id="verifyOut"><div class="empty" data-i18n="ver_none">Nothing checked yet.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn" class="wrap">
+    <div class="sec-head">
+      <span class="num">04</span><h2 data-i18n="learn_h2">Why process evidence beats a detector score</h2>
+      <p data-i18n="learn_p">Short lesson for students and teachers — and the design logic behind TraceDraft.</p>
+    </div>
+    <div class="learn-grid">
+      <div class="card">
+        <h3 data-i18n="l1_h">1. A detector gives a guess</h3>
+        <p data-i18n="l1_p">AI-text detectors are statistical classifiers: they output a probability, not authorship. Studies have found they mis-flag many human-written essays — particularly by non-native English writers — and that teachers cannot reliably out-guess them either. A score is not evidence.</p>
+        <div class="cite">Liang et al. (2023), Patterns · Weber-Wulff et al. (2023), Int. J. Educational Integrity</div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="l2_h">2. Writing is a process we can see</h3>
+        <p data-i18n="l2_p">Writing research has long treated drafting and revising as the core of authorship (Flower &amp; Hayes, 1981). A reader can judge a process: what was added, removed, reordered, questioned, and backed by a source. That is what a teacher actually wants to see.</p>
+        <div class="cite">Flower &amp; Hayes (1981), College Composition and Communication</div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="l3_h">3. What TraceDraft logs — and what it does not</h3>
+        <p data-i18n="l3_p">It logs draft text, timestamps, word-level changes, sources, your own notes on why you revised, paste events and typing time. It does not secretly watch your screen, upload your text, or grade you. Honest logging includes pastes — a quoted block is fine once you say where it came from.</p>
+        <div class="cite" data-i18n="l3_cite">Open prototype · everything stays in this browser (localStorage)</div>
+      </div>
+    </div>
+    <div class="card quiz" style="margin-top:16px">
+      <h3 style="font-family:var(--serif);margin:0 0 10px;font-size:19px" data-i18n="quiz_h">Quick check (3 questions)</h3>
+      <div id="quiz"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p data-i18n="foot1">TraceDraft — a free classroom prototype for documenting writing process. Built as a single HTML file; works offline; no account, no tracker, no upload.</p>
+  <p>EN · <span id="footLang">한국어는 오른쪽 위 버튼으로.</span></p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- i18n ---------- */
+const I18N = {
+  nav_write:["Write","쓰기"], nav_report:["Report","보고서"], nav_verify:["Verify","검증"], nav_learn:["Why it works","왜 이 도구인가"],
+  kicker:["Student writing · Proof of process","학생 글쓰기 · 과정의 증거"],
+  h1:["Proof of process, not a guess from a detector.","AI 탐지기의 추측 대신, 글의 과정을 증명한다."],
+  lead:["TraceDraft is a free writing journal that quietly records how a piece of writing was made — every draft, revision, source and reflection — then turns it into a process report with a tamper-evident hash chain. Students show their work; teachers check evidence instead of trusting an AI detector.","TraceDraft는 글이 만들어지는 과정을 조용히 기록하는 무료 글쓰기 일지입니다. 초안·수정·출처·성찰을 남겨, 위·변조를 확인할 수 있는 해시 체인이 붙은 ‘과정 보고서’로 만들어 줍니다. 학생은 자기 과정을 보여주고, 교사는 AI 탐지기 점수 대신 증거를 확인합니다."],
+  cta_new:["Start a new piece","새 글 시작"], cta_demo:["Load a sample report","예시 보고서 불러오기"], cta_why:["Why detectors fail","탐지기가 틀리는 이유"],
+  hs_pieces:["pieces on this device","이 기기에 저장된 글"], hs_snaps:["drafts recorded","기록된 초안"], hs_verified:["hash chain check","해시 체인 상태"], hs_local:["local, no account, no upload","로컬 저장·계정 없음·업로드 없음"],
+  ws_h2:["Write & record","쓰고 기록하기"], ws_p:["A snapshot is a frozen copy of the draft with a timestamp. Takes one click (Ctrl+Enter).","스냅샷은 그 시점의 초안을 시각과 함께 얼려 둔 사본입니다. 한 번 누르면 저장됩니다(Ctrl+Enter)."],
+  ph_title:["Title of this piece","글 제목"], ph_editor:["Write here. Save a snapshot when you finish a paragraph, or when you make a big change.","여기에 쓰세요. 문단을 마쳤을 때, 또는 큰 수정을 했을 때 스냅샷을 저장하세요."],
+  opt_essay:["Essay / reflection","에세이 / 감상문"], opt_report:["Lab / research report","보고서 / 논문"], opt_short:["Short answer","단답형"], opt_other:["Other","기타"],
+  btn_new:["New piece","새 글"], m_chars:["chars","글자"], m_words:["words","낱말"], m_not_saved:["No draft saved yet","아직 저장된 초안 없음"], m_paste_none:["Pastes: 0","붙여넣기 0회"], m_typing_none:["Typing time: 0m","작성 시간: 0분"],
+  reflect_label:["What changed since the last draft — and why? (optional, but it is the most persuasive evidence)","직전 초안에서 무엇이 달라졌고, 왜 그렇게 고쳤나요? (선택이지만 가장 설득력 있는 증거입니다)"],
+  ph_reflect:["e.g. Rewrote the opening to state the claim first; added the 2023 detector study as a source.","예: 첫 문단을 결론이 먼저 오게 다시 씀. 2023 탐지기 연구를 출처로 추가."],
+  btn_snap:["Save snapshot (Ctrl+Enter)","스냅샷 저장 (Ctrl+Enter)"], btn_export:["Export process file (.json)","과정 파일 내보내기 (.json)"], btn_import:["Import file","파일 불러오기"],
+  tl_title:["Draft timeline","초안 타임라인"], src_title:["Sources I actually used","실제로 사용한 출처"], ph_src_title:["Source title or author (year)","출처 제목·저자(연도)"], btn_src_add:["Add","추가"],
+  rep_h2:["Process report","과정 보고서"], rep_p:["The sheet a student can attach to a submission. Each line is part of the hash chain.","제출물에 첨부할 수 있는 보고서. 모든 줄이 해시 체인으로 묶입니다."],
+  rep_empty:["Write something, save two or three snapshots, and your report will appear here. Or load the sample report above.","글을 쓰고 스냅샷을 두세 번 저장하면 여기에 보고서가 나타납니다. 위의 ‘예시 보고서 불러오기’를 눌러도 됩니다."],
+  btn_print:["Print / save as PDF","인쇄 / PDF 저장"], btn_recheck:["Re-verify chain","체인 재검증"],
+  ver_h2:["Teacher check","교사 검증"], ver_p:["Paste a student's process file (.json). TraceDraft re-hashes every draft and tells you whether the timeline was edited after the fact.","학생이 내보낸 과정 파일(.json)을 붙여넣으세요. 모든 초안을 다시 해시해, 타임라인이 나중에 수정됐는지 알려 줍니다."],
+  ph_verify:["Paste the exported process file here…","내보낸 과정 파일을 여기에 붙여넣으세요…"], btn_verify:["Verify","검증"], btn_verify_file:["Choose file","파일 선택"], ver_out:["Result","결과"], ver_none:["Nothing checked yet.","아직 검증한 파일이 없습니다."],
+  learn_h2:["Why process evidence beats a detector score","왜 탐지기 점수보다 과정 증거인가"], learn_p:["Short lesson for students and teachers — and the design logic behind TraceDraft.","학생과 교사를 위한 짧은 수업 자료이자 TraceDraft의 설계 원리."],
+  l1_h:["1. A detector gives a guess","1. 탐지기는 ‘추측’을 준다"],
+  l1_p:["AI-text detectors are statistical classifiers: they output a probability, not authorship. Studies have found they mis-flag many human-written essays — particularly by non-native English writers — and that teachers cannot reliably out-guess them either. A score is not evidence.","AI 탐지기는 확률을 내놓는 통계 분류기일 뿐, ‘누가 썼는지’를 알려주지 않습니다. 연구들은 탐지기가 사람이 쓴 글을 AI로 잘못 판정하며 — 특히 비원어민 영어 글에서 — 교사도 눈으로는 안정적으로 구분하기 어렵다는 점을 보였습니다. 점수는 증거가 아닙니다."],
+  l2_h:["2. Writing is a process we can see","2. 글쓰기는 눈으로 볼 수 있는 과정이다"],
+  l2_p:["Writing research has long treated drafting and revising as the core of authorship (Flower & Hayes, 1981). A reader can judge a process: what was added, removed, reordered, questioned, and backed by a source. That is what a teacher actually wants to see.","글쓰기 연구는 오랫동안 초안 쓰기와 고쳐 쓰기를 저자성의 핵심으로 보아 왔습니다(Flower & Hayes, 1981). 다시 읽는 사람은 과정을 판단할 수 있습니다. 무엇을 더하고, 빼고, 순서를 바꾸고, 의문을 제기하고, 출처로 뒷받침했는지. 교사가 정말 보고 싶은 것이 그것입니다."],
+  l3_h:["3. What TraceDraft logs — and what it does not","3. TraceDraft가 기록하는 것 — 그리고 하지 않는 것"],
+  l3_p:["It logs draft text, timestamps, word-level changes, sources, your own notes on why you revised, paste events and typing time. It does not secretly watch your screen, upload your text, or grade you. Honest logging includes pastes — a quoted block is fine once you say where it came from.","초안 본문, 시각, 낱말 단위 변경, 출처, 수정 이유 메모, 붙여넣기 횟수, 작성 시간을 기록합니다. 화면을 몰래 보거나 글을 업로드하거나 점수를 매기지 않습니다. 붙여넣기도 정직하게 기록합니다. 인용은 출처를 밝히면 됩니다."],
+  l3_cite:["Open prototype · everything stays in this browser (localStorage)","공개 프로토타입 · 모든 데이터는 이 브라우저(localStorage)에만 저장"],
+  quiz_h:["Quick check (3 questions)","짧은 확인 문제 (3문항)"],
+  foot1:["TraceDraft — a free classroom prototype for documenting writing process. Built as a single HTML file; works offline; no account, no tracker, no upload.","TraceDraft — 글쓰기 과정을 기록하는 무료 교실 프로토타입. 단일 HTML 파일로 동작하고, 오프라인에서도 되며, 계정·추적·업로드가 없습니다."],
+};
+let LANG = (localStorage.getItem("tracedraft.lang") || "en");
+function t(k){ const v = I18N[k]; return v ? (LANG==="ko" ? v[1] : v[0]) : k; }
+function applyI18n(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById("langBtn").textContent = LANG==="en" ? "한국어" : "English";
+  document.getElementById("footLang").textContent = LANG==="en" ? "한국어는 오른쪽 위 버튼으로." : "English is on the top-right button.";
+  renderQuiz(); renderAll();
+}
+document.getElementById("langBtn").addEventListener("click", ()=>{ LANG = LANG==="en"?"ko":"en"; localStorage.setItem("tracedraft.lang", LANG); applyI18n(); });
+
+/* ---------- utils ---------- */
+const $ = id => document.getElementById(id);
+function toast(msg){ const el=$("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2200); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtTime(iso){ const d=new Date(iso); if(isNaN(d)) return iso; return d.toLocaleString(LANG==="ko"?"ko-KR":"en-US",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}); }
+function wt(text){ return (text.trim().match(/[\p{L}\p{N}']+/gu)||[]).length; }
+function pad(n){ return String(n).padStart(2,"0"); }
+async function sha256hex(str){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+const GENESIS = "0".repeat(64);
+
+/* ---------- word diff (LCS on tokens) ---------- */
+function tokenize(s){ return s.match(/[\p{L}\p{N}']+|[^\s]/gu) || []; }
+function diffTokens(a, b){
+  const A=tokenize(a), B=tokenize(b);
+  const n=A.length, m=B.length;
+  if(n*m > 4000000){ // fallback: prefix/suffix
+    let i=0; while(i<n && i<m && A[i]===B[i]) i++;
+    let j=0; while(j<n-i && j<m-i && A[n-1-j]===B[m-1-j]) j++;
+    return { added: B.slice(i, m-j).join(" "), removed: A.slice(i, n-j).join(" "), addN: Math.max(0,m-j-i), delN: Math.max(0,n-j-i) };
+  }
+  const dp = Array.from({length:n+1}, ()=>new Uint32Array(m+1));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
+    dp[i][j] = A[i]===B[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j], dp[i][j+1]);
+  let i=0,j=0; const add=[], del=[];
+  while(i<n && j<m){
+    if(A[i]===B[j]){ i++; j++; }
+    else if(dp[i+1][j] >= dp[i][j+1]){ del.push(A[i++]); }
+    else { add.push(B[j++]); }
+  }
+  while(i<n) del.push(A[i++]); while(j<m) add.push(B[j++]);
+  const join = arr => arr.join(" ").replace(/ ([.,;:!?·…)\]])/g, "$1");
+  return { added: join(add), removed: join(del), addN: add.length, delN: del.length };
+}
+
+/* ---------- state ---------- */
+const KEY = "tracedraft.v1";
+let store = { v:1, currentId:null, works:[] };
+let typingMs = 0, lastKeyAt = 0, pendingPastes = 0;
+
+function load(){ try{ const raw=localStorage.getItem(KEY); if(raw){ const s=JSON.parse(raw); if(s && Array.isArray(s.works)) store=s; } }catch(e){} 
+  if(!store.works.length){ store.works.push(blankWork()); store.currentId = store.works[0].id; save(); } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
+function uid(){ return "w-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7); }
+function blankWork(title="", kind="essay"){ return { id:uid(), title, kind, createdAt:new Date().toISOString(), snapshots:[], sources:[], demo:false }; }
+function cur(){ return store.works.find(w=>w.id===store.currentId) || store.works[0]; }
+
+function loadWorkIntoUI(){
+  const w = cur();
+  $("title").value = w.title || "";
+  $("kind").value = w.kind || "essay";
+  const last = w.snapshots[w.snapshots.length-1];
+  $("editor").value = last ? last.text : "";
+  $("reflect").value = "";
+  pendingPastes = 0; typingMs = 0;
+  renderAll();
+}
+
+/* ---------- snapshots ---------- */
+async function takeSnapshot(){
+  const w = cur();
+  const text = $("editor").value;
+  const prev = w.snapshots[w.snapshots.length-1];
+  if(prev && prev.text === text && !$("reflect").value.trim()){ toast(LANG==="ko"?"바뀐 내용이 없습니다. 수정 후 저장하세요.":"No change since the last snapshot."); return; }
+  const prevHash = prev ? prev.hash : GENESIS;
+  const at = new Date().toISOString();
+  const d = prev ? diffTokens(prev.text, text) : { added:text.slice(0,240), removed:"", addN:text?tokenize(text).length:0, delN:0 };
+  const pw = w.sources.reduce((a,s)=>a+(s.title||"")+(s.url||""), "");
+  const rec = {
+    n: w.snapshots.length+1, at, text,
+    chars: text.length, words: wt(text),
+    addN: d.addN, delN: d.delN, added: d.added.slice(0,400), removed: d.removed.slice(0,400),
+    reflection: $("reflect").value.trim(),
+    pasteCount: pendingPastes, typingMs: typingMs,
+    prevHash
+  };
+  rec.hash = await sha256hex(prevHash + "|" + at + "|" + text);
+  w.snapshots.push(rec);
+  if(!w.title) { w.title = ($("title").value||"").trim() || ("Untitled " + new Date().toISOString().slice(0,10)); $("title").value = w.title; }
+  pendingPastes = 0; typingMs = 0;
+  $("reflect").value = "";
+  save(); renderAll();
+  toast(LANG==="ko"?`스냅샷 ${rec.n} 저장됨 · 해시 ${rec.hash.slice(0,10)}…`:`Snapshot ${rec.n} saved · hash ${rec.hash.slice(0,10)}…`);
+}
+
+async function verifyWork(w){
+  let prev = GENESIS;
+  for(let i=0;i<w.snapshots.length;i++){
+    const s = w.snapshots[i];
+    if(s.prevHash !== prev) return { ok:false, index:i+1, reason:"prevHash mismatch" };
+    const h = await sha256hex(prev + "|" + s.at + "|" + s.text);
+    if(h !== s.hash) return { ok:false, index:i+1, reason:"hash mismatch" };
+    prev = s.hash;
+  }
+  return { ok:true, count:w.snapshots.length, last:prev };
+}
+function workFromJSON(obj){ if(obj && obj.schema==="tracedraft/v1" && obj.work) return obj.work; if(obj && Array.isArray(obj.snapshots)) return obj; return null; }
+
+/* ---------- rendering ---------- */
+function renderAll(){ renderTimeline(); renderSources(); renderEditorMeta(); renderReport(); renderHeroStats(); }
+
+function renderHeroStats(){
+  $("hsPieces").textContent = store.works.filter(w=>w.snapshots.length).length;
+  $("hsSnaps").textContent = store.works.reduce((a,w)=>a+w.snapshots.length,0);
+  const w = cur();
+  if(!w.snapshots.length){ $("hsVerified").textContent = "—"; return; }
+  verifyWork(w).then(v=>{ $("hsVerified").textContent = v.ok ? "✓ valid" : "✗ tampered"; });
+}
+
+function renderEditorMeta(){
+  const w = cur();
+  const text = $("editor").value;
+  $("mChars").textContent = text.length;
+  $("mWords").textContent = wt(text);
+  const last = w.snapshots[w.snapshots.length-1];
+  $("mSaved").textContent = last ? (LANG==="ko"?"마지막 저장 ":"Last saved ") + fmtTime(last.at) : t("m_not_saved");
+  const pc = pendingPastes;
+  $("mPaste").textContent = (LANG==="ko"?"붙여넣기 ":"Pastes: ") + pc + (LANG==="ko"?"회":"");
+  $("mPaste").className = "pill" + (pc ? " hot" : "");
+  const mins = Math.floor(typingMs/60000);
+  $("mTyping").textContent = LANG==="ko" ? `작성 시간: ${mins}분` : `Typing time: ${mins}m`;
+}
+
+function renderTimeline(){
+  const w = cur(); const box = $("timelinePreview");
+  $("snapCount").textContent = w.snapshots.length;
+  if(!w.snapshots.length){ box.innerHTML = `<div class="empty">${LANG==="ko"?"아직 스냅샷이 없습니다. 글을 쓰고 ‘스냅샷 저장’을 누르세요.":"No snapshots yet. Write and press “Save snapshot”."}</div>`; return; }
+  box.innerHTML = w.snapshots.slice().reverse().map(s=>`
+    <div class="snap" data-n="${s.n}" title="${esc(t("ph_title"))}">
+      <div class="row1"><b>#${s.n} · ${esc(fmtTime(s.at))}</b><span>${s.chars} ${esc(t("m_chars"))}</span></div>
+      ${s.n>1 ? `<div class="delta"><span class="add">+${s.addN}</span> <span class="del">−${s.delN}</span> ${LANG==="ko"?"낱말":"words"}</div>` : `<div class="delta">${LANG==="ko"?"첫 초안":"first draft"}</div>`}
+      ${s.reflection ? `<div class="why">“${esc(s.reflection)}”</div>` : ""}
+      ${s.pasteCount ? `<div class="why">${LANG==="ko"?`붙여넣기 ${s.pasteCount}회 기록`:`${s.pasteCount} paste event(s) logged`}</div>` : ""}
+      <div class="hash">#${esc(s.hash.slice(0,16))}…</div>
+    </div>`).join("");
+  box.querySelectorAll(".snap").forEach(el=>el.addEventListener("click", ()=>{
+    const n = +el.dataset.n; const s = w.snapshots.find(x=>x.n===n);
+    if(s){ $("editor").value = s.text; renderEditorMeta(); toast(LANG==="ko"?`스냅샷 #${n} 본문을 편집기에 불러왔습니다`:`Loaded snapshot #${n} into the editor`); }
+  }));
+}
+
+function renderSources(){
+  const w = cur(); const box = $("sourcesList");
+  $("srcCount").textContent = w.sources.length;
+  if(!w.sources.length){ box.innerHTML = `<div class="empty">${LANG==="ko"?"출처를 적으면 보고서에 인용 목록으로 들어갑니다.":"Sources you add appear in the report’s reference list."}</div>`; return; }
+  box.innerHTML = w.sources.map((s,i)=>`<div class="src"><div><b>${esc(s.title)}</b>${s.url?`<br><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>`:""}<div style="color:var(--muted);font-size:11.5px">${esc(fmtTime(s.at))}</div></div><button class="btn small danger no-print" data-i="${i}" aria-label="remove">✕</button></div>`).join("");
+  box.querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click", ()=>{ w.sources.splice(+b.dataset.i,1); save(); renderSources(); renderReport(); }));
+}
+
+function sparkSVG(vals){
+  if(vals.length<2) return "";
+  const W=560,H=64,pad=6; const mx=Math.max(...vals,1), mn=Math.min(...vals,0);
+  const x=i=>pad+i*(W-2*pad)/(vals.length-1), y=v=>H-pad-(v-mn)/((mx-mn)||1)*(H-2*pad);
+  const pts=vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const dots=vals.map((v,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="var(--accent)"/>`).join("");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="draft length over time"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}</svg>`;
+}
+
+async function renderReport(){
+  const w = cur(); const body = $("repBody");
+  $("repTitle").textContent = w.title || (LANG==="ko"?"(제목 없음)":"(untitled)");
+  const kinds = {essay:["Essay / reflection","에세이 / 감상문"],report:["Lab / research report","보고서 / 논문"],short:["Short answer","단답형"],other:["Other","기타"]}[w.kind||"other"];
+  $("repSub").textContent = `${LANG==="ko"?kinds[1]:kinds[0]} · ${LANG==="ko"?"시작":"started"} ${fmtTime(w.createdAt)} · ${w.snapshots.length} ${LANG==="ko"?"개 초안":"drafts"}${w.demo?" · "+ (LANG==="ko"?"예시 데이터":"sample data"):""}`;
+  if(!w.snapshots.length){ body.innerHTML = `<div class="empty">${esc(t("rep_empty"))}</div>`; return; }
+  const v = await verifyWork(w);
+  const first = w.snapshots[0], last = w.snapshots[w.snapshots.length-1];
+  const totalMin = Math.max(0, Math.round((new Date(last.at)-new Date(first.at))/60000));
+  const typingMin = Math.round(w.snapshots.reduce((a,s)=>a+(s.typingMs||0),0)/60000);
+  const pastes = w.snapshots.reduce((a,s)=>a+(s.pasteCount||0),0);
+  const revisions = w.snapshots.length-1;
+  const chart = sparkSVG(w.snapshots.map(s=>s.chars));
+  const tl = w.snapshots.map(s=>`
+    <li>
+      <div class="t">${esc(fmtTime(s.at))} · #${s.n}</div>
+      <div class="head"><b>${s.chars} ${esc(t("m_chars"))}</b>${s.n>1?`<span class="delta"><span class="add">+${s.addN}</span> <span class="del">−${s.delN}</span></span>`:`<span class="pill">${LANG==="ko"?"첫 초안":"first draft"}</span>`}${s.pasteCount?`<span class="pill hot">${LANG==="ko"?`붙여넣기 ${s.pasteCount}회`:`${s.pasteCount} paste(s)`}</span>`:""}</div>
+      ${s.reflection?`<div class="why" style="font-size:13px;color:var(--ink2);margin-top:3px">“${esc(s.reflection)}”</div>`:""}
+      ${s.n>1 && (s.added||s.removed) ? `<div class="snippet">${s.added?`+ ${esc(s.added)}`:""}${s.added&&s.removed?"\n":""}${s.removed?`− ${esc(s.removed)}`:""}</div>`:""}
+    </li>`).join("");
+  const srcs = w.sources.length ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">${w.sources.map(s=>`<li>${esc(s.title)}${s.url?` — <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>`:""}</li>`).join("")}</ul>` : `<div class="empty">${LANG==="ko"?"등록된 출처가 없습니다.":"No sources listed."}</div>`;
+  body.innerHTML = `
+    <div class="rgrid">
+      <div class="stat"><b>${last.chars}</b><span>${esc(t("m_chars"))} · ${esc(t("rep_h2"))}</span></div>
+      <div class="stat"><b>${revisions}</b><span>${LANG==="ko"?"회 수정":"revisions"}</span></div>
+      <div class="stat"><b>${totalMin}m</b><span>${LANG==="ko"?`작성 구간 (타이핑 ${typingMin}m)`:`elapsed (typing ${typingMin}m)`}</span></div>
+      <div class="stat"><b>${pastes}</b><span>${LANG==="ko"?"붙여넣기 이벤트":"paste events"}</span></div>
+    </div>
+    ${chart}
+    <div style="display:flex;gap:10px;align-items:center;margin:12px 0 2px;flex-wrap:wrap">
+      <span class="verdict ${v.ok?"ok":"bad"}">${v.ok? (LANG==="ko"?`✓ 해시 체인 유효 · ${v.count}개 초안`:`✓ Hash chain valid · ${v.count} drafts`) : (LANG==="ko"?`✗ ${v.index}번 초안에서 불일치`:`✗ mismatch at draft #${v.index}`)}</span>
+      <span style="font-size:12px;color:var(--muted)">${LANG==="ko"?"보고서의 각 초안은 직전 해시와 시각·본문을 합쳐 SHA-256으로 묶여 있습니다.":"Each draft is chained to the previous hash with its timestamp and text via SHA-256."}</span>
+    </div>
+    <h4 style="margin:16px 0 4px;font-size:14px">${LANG==="ko"?"초안 타임라인":"Draft timeline"}</h4>
+    <ul class="timeline">${tl}</ul>
+    <h4 style="margin:16px 0 2px;font-size:14px">${LANG==="ko"?"출처":"Sources"}</h4>
+    ${srcs}
+    <div class="chainbox">
+      <b style="font-family:var(--sans)">${LANG==="ko"?"해시 체인":"Hash chain"}</b><br>
+      ${w.snapshots.map(s=>`#${s.n} ${s.hash}`).join("<br>")}<br>
+      <span style="color:var(--muted)">${LANG==="ko"?"검증 방법: 파일을 내보내 ‘교사 검증’에 붙여넣으면 위 해시를 다시 계산합니다.":"To verify: export the file and paste it into “Teacher check” — every hash above is recomputed."}</span>
+    </div>`;
+}
+
+/* ---------- events: workspace ---------- */
+$("editor").addEventListener("input", ()=>{ renderEditorMeta(); });
+$("editor").addEventListener("keydown", e=>{
+  if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); takeSnapshot(); return; }
+  const now = Date.now();
+  if(lastKeyAt && now-lastKeyAt < 4000) typingMs += Math.min(now-lastKeyAt, 4000);
+  lastKeyAt = now; renderEditorMeta();
+});
+$("editor").addEventListener("paste", ()=>{ pendingPastes++; renderEditorMeta(); });
+$("snapBtn").addEventListener("click", takeSnapshot);
+$("newBtn").addEventListener("click", ()=>{ if($("editor").value.trim() && cur().snapshots.length===0){ save(); } store.works.push(blankWork()); store.currentId = store.works[store.works.length-1].id; save(); loadWorkIntoUI(); toast(LANG==="ko"?"새 글을 시작했습니다":"Started a new piece"); });
+$("title").addEventListener("input", ()=>{ cur().title = $("title").value; save(); renderReport(); });
+$("kind").addEventListener("change", ()=>{ cur().kind = $("kind").value; save(); renderReport(); });
+$("srcAdd").addEventListener("click", ()=>{
+  const title = $("srcTitle").value.trim(); const url = $("srcUrl").value.trim();
+  if(!title){ toast(LANG==="ko"?"출처 제목을 적어 주세요":"Add a source title first."); return; }
+  cur().sources.push({ title, url, at:new Date().toISOString() });
+  $("srcTitle").value=""; $("srcUrl").value=""; save(); renderSources(); renderReport();
+  toast(LANG==="ko"?"출처를 추가했습니다":"Source added");
+});
+$("exportBtn").addEventListener("click", ()=>{
+  const w = cur(); if(!w.snapshots.length){ toast(LANG==="ko"?"저장할 초안이 없습니다. 먼저 스냅샷을 저장하세요.":"Save a snapshot first."); return; }
+  const payload = { schema:"tracedraft/v1", exportedAt:new Date().toISOString(), app:"TraceDraft 1.0", work:w };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  const safe = (w.title||"tracedraft").replace(/[^\p{L}\p{N}_-]+/gu,"_").slice(0,40);
+  a.download = `tracedraft_${safe}.json`; a.click(); URL.revokeObjectURL(a.href);
+  toast(LANG==="ko"?"과정 파일을 내보냈습니다":"Process file exported");
+});
+$("importFile").addEventListener("change", async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  try{ const obj = JSON.parse(await f.text()); const w = workFromJSON(obj); if(!w) throw new Error("bad"); w.id = uid(); store.works.push(w); store.currentId = w.id; save(); loadWorkIntoUI(); toast(LANG==="ko"?"과정 파일을 불러왔습니다":"Process file imported"); }catch(err){ toast(LANG==="ko"?"TraceDraft 과정 파일이 아닙니다":"Not a TraceDraft process file"); }
+  e.target.value="";
+});
+$("printBtn").addEventListener("click", ()=>window.print());
+$("checkBtn").addEventListener("click", async ()=>{
+  const v = await verifyWork(cur()); toast(v.ok ? (LANG==="ko"?"✓ 해시 체인 유효":"✓ Chain valid") : (LANG==="ko"?`✗ ${v.index}번에서 불일치`:`✗ mismatch at #${v.index}`));
+  renderReport();
+});
+
+/* ---------- verify section ---------- */
+async function showVerify(raw){
+  const out = $("verifyOut");
+  try{
+    const obj = JSON.parse(raw); const w = workFromJSON(obj);
+    if(!w || !Array.isArray(w.snapshots)) throw new Error("bad");
+    const v = await verifyWork(w);
+    const meta = `${esc(w.title||"(untitled)")} · ${w.snapshots.length} ${LANG==="ko"?"초안":"drafts"} · ${w.snapshots.length?esc(fmtTime(w.snapshots[0].at)):""} → ${w.snapshots.length?esc(fmtTime(w.snapshots[w.snapshots.length-1].at)):""}`;
+    out.innerHTML = `<span class="verdict ${v.ok?"ok":"bad"}">${v.ok?(LANG==="ko"?"✓ 변조 흔적 없음 · 해시 체인 유효":"✓ No sign of tampering · chain valid"):(LANG==="ko"?`✗ ${v.index}번 초안에서 불일치 (${esc(v.reason)})`:`✗ Mismatch at draft #${v.index} (${esc(v.reason)})`)}</span>
+      <div style="margin-top:8px;font-size:13px;color:var(--ink2)">${meta}</div>
+      ${w.snapshots.length?`<div class="chainbox">${w.snapshots.map(s=>`#${s.n} ${esc(fmtTime(s.at))} · ${s.chars}c · ${esc(s.hash.slice(0,24))}…`).join("<br>")}</div>`:""}`;
+  }catch(err){ out.innerHTML = `<span class="verdict bad">${LANG==="ko"?"✗ 과정 파일을 읽을 수 없습니다":"✗ Could not read this process file"}</span>`; }
+}
+$("verifyBtn").addEventListener("click", ()=>showVerify($("verifyInput").value));
+$("verifyFile").addEventListener("change", async e=>{ const f=e.target.files[0]; if(!f) return; const txt=await f.text(); $("verifyInput").value = txt; showVerify(txt); e.target.value=""; });
+
+/* ---------- demo ---------- */
+const DEMO = {
+  title: "Physical AI — reflection essay (sample)",
+  kind: "essay",
+  drafts: [
+    { min:0, text:"Physical AI is a kind of artificial intelligence. In this class I learned about it. It is very important these days. Many companies use it. I think it will change the world in many ways.", why:"First free-writing draft after the lecture (10 minutes)." },
+    { min:18, text:"Physical AI is artificial intelligence that acts in the physical world: robots, drones and autonomous vehicles that sense, decide and move. In this lecture I saw how three parts have to work together — perception, reasoning and actuation — and how hard it is when the real world is noisy and unpredictable.", why:"Rewrote the opening so the claim comes first; replaced vague sentences with the three-part frame from the slides." },
+    { min:37, text:"Physical AI is artificial intelligence that acts in the physical world: robots, drones and autonomous vehicles that sense, decide and move. In this lecture I saw how three parts have to work together — perception, reasoning and actuation — and how hard it is when the real world is noisy and unpredictable.\n\nWhat stayed with me was the gap between a demo and a product. A policy that scores 95% in simulation still fails on a wet floor. My own drone club hit this last semester: the stabilisation loop worked in the lab and oscillated in the wind. That is the lesson — models are only one slice of the system, and testing is not the last step.", why:"Added a personal example from drone club; cut the generic 'future' sentence." },
+    { min:52, text:"Physical AI is artificial intelligence that acts in the physical world: robots, drones and autonomous vehicles that sense, decide and move. In this lecture I saw how three parts have to work together — perception, reasoning and actuation — and how hard it is when the real world is noisy and unpredictable.\n\nWhat stayed with me was the gap between a demo and a product. A policy that scores 95% in simulation still fails on a wet floor. My own drone club hit this last semester: the stabilisation loop worked in the lab and oscillated in the wind. That is the lesson — models are only one slice of the system, and testing is not the last step.\n\nBy the end I understood why the lecture spent so long on failure cases. Physical AI is not a model competition; it is an engineering discipline about what happens when the world does not cooperate.", why:"Tightened the ending and linked it back to the lecture's focus on failure cases." }
+  ],
+  sources: [
+    { title:"Course slides, 『Introduction to Physical AI』 (week 11)", url:"" },
+    { title:"Flower & Hayes (1981), A Cognitive Process Theory of Writing", url:"https://doi.org/10.1016/0010-0994(81)90014-6" }
+  ]
+};
+async function loadDemo(){
+  const w = blankWork(DEMO.title, DEMO.kind); w.demo = true;
+  const base = Date.now() - 3600*1000;
+  let prev = GENESIS, prevText = "";
+  for(let i=0;i<DEMO.drafts.length;i++){
+    const d = DEMO.drafts[i]; const at = new Date(base + d.min*60000).toISOString();
+    const diff = i ? diffTokens(prevText, d.text) : { added:d.text.slice(0,240), removed:"", addN:wt(d.text), delN:0 };
+    const rec = { n:i+1, at, text:d.text, chars:d.text.length, words:wt(d.text), addN:diff.addN, delN:diff.delN, added:diff.added.slice(0,400), removed:diff.removed.slice(0,400), reflection:d.why, pasteCount:0, typingMs: (i? 60000*4 : 600000), prevHash:prev };
+    rec.hash = await sha256hex(prev + "|" + at + "|" + d.text);
+    w.snapshots.push(rec); prev = rec.hash; prevText = d.text;
+  }
+  w.sources = DEMO.sources.map(s=>({ ...s, at:new Date(base).toISOString() }));
+  store.works.push(w); store.currentId = w.id; save(); loadWorkIntoUI();
+  document.getElementById("report").scrollIntoView({behavior:"smooth"});
+  toast(LANG==="ko"?"예시 보고서를 불러왔습니다":"Sample report loaded");
+}
+$("heroDemo").addEventListener("click", loadDemo);
+$("heroNew").addEventListener("click", ()=>{ store.works.push(blankWork()); store.currentId = store.works[store.works.length-1].id; save(); loadWorkIntoUI(); document.getElementById("workspace").scrollIntoView({behavior:"smooth"}); $("editor").focus(); });
+
+/* ---------- quiz ---------- */
+const QUIZ = [
+  { q:["An AI detector says a human-written essay is '97% AI'. What does that score actually mean?","AI 탐지기가 사람이 쓴 글에 ‘97% AI’라고 했습니다. 이 점수가 실제로 뜻하는 것은?"],
+    a:[["The essay was probably generated by AI.","이 글은 AI가 생성했을 가능성이 높다."],
+       ["A classifier's estimate — a guess based on statistical patterns, not proof of authorship.","분류기가 통계적 패턴으로 추정한 값일 뿐, 누가 썼는지에 대한 증거는 아니다."],
+       ["The student must have used a chatbot.","학생이 챗봇을 쓴 게 틀림없다."]],
+    ok:1, fb:["Correct — a detector outputs a probability, and studies show false positives, especially for non-native writers.","정답입니다. 탐지기는 확률을 내놓을 뿐이고, 연구들은 특히 비원어민 글에서 오탐이 잦다고 보고합니다."] },
+  { q:["Which is the strongest evidence that a student wrote a piece themselves?","학생이 직접 썼다는 것을 가장 잘 보여 주는 증거는?"],
+    a:[["A high 'human' score from a detector.","탐지기의 높은 ‘사람’ 점수."],
+       ["A clean, final version with no mistakes.","오류 없는 깔끔한 최종본."],
+       ["A timeline of drafts showing additions, removals and the reasons for each revision.","무엇을 더하고 빼고 왜 고쳤는지가 드러나는 초안 타임라인."]],
+    ok:2, fb:["Yes — a visible revision process with reasons and sources is checkable by a reader.","맞습니다. 이유와 출처가 붙은 수정 과정은 읽는 사람이 직접 확인할 수 있습니다."] },
+  { q:["You paste a quoted paragraph from a source into TraceDraft. What should you do?","출처에서 인용한 문단을 TraceDraft에 붙여넣었다면?"],
+    a:[["Paste it, add the source, and note why it is included — pastes are logged honestly.","붙여넣고 출처를 추가하며 왜 넣었는지 적는다. 붙여넣기는 정직하게 기록된다."],
+       ["Paste it and delete the log entry.","붙여넣고 기록을 지운다."],
+       ["Never quote other authors.","다른 저자의 글은 절대 인용하지 않는다."]],
+    ok:0, fb:["Right — quoting is normal academic writing; the point is transparency about where it came from.","맞습니다. 인용은 정상적인 학술 글쓰기이고, 중요한 것은 출처를 투명하게 밝히는 것입니다."] }
+];
+function renderQuiz(){
+  const box = $("quiz"); if(!box) return;
+  box.innerHTML = QUIZ.map((q,i)=>`
+    <div class="q" data-q="${i}">
+      <p class="qt">${i+1}. ${esc(LANG==="ko"?q.q[1]:q.q[0])}</p>
+      ${q.a.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(LANG==="ko"?a[1]:a[0])}</label>`).join("")}
+      <div class="fb"></div>
+    </div>`).join("");
+  box.querySelectorAll("input[type=radio]").forEach(inp=>inp.addEventListener("change", ()=>{
+    const qEl = inp.closest(".q"); const i=+qEl.dataset.q; const j=+inp.value;
+    const fb = qEl.querySelector(".fb"); const ok = j===QUIZ[i].ok;
+    qEl.classList.add("answered");
+    fb.className = "fb " + (ok?"ok":"no");
+    fb.textContent = ok ? (LANG==="ko"?QUIZ[i].fb[1]:QUIZ[i].fb[0]) : (LANG==="ko"?"다시 생각해 보세요.":"Not quite — try again.");
+    if(!ok) inp.checked=false;
+  }));
+}
+
+/* ---------- boot ---------- */
+load();
+applyI18n();
+loadWorkIntoUI();
+</script>
+</body>
+</html>
