@@ -4,7 +4,7 @@
 import {
   buildReport, listEntities, searchEntitiesLocal, compareReports, deltaText, weekLabel, weekLabelFull,
   fmtDate, toPct, computeScore, gradeOf, SOURCE_LABEL, GENRANK_WEB, genrankQuestionUrl,
-} from './core.mjs?v=20261222d';
+} from './core.mjs?v=20261222e';
 
 const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0 };
 

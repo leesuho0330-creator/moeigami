@@ -3,6 +3,7 @@
 > GenRank.com API v2 응답으로 한 브랜드의 AI 추천 노출(4주 등장률·카테고리 순위·AI 서비스별 차이·순위 변화·함께 불리는 브랜드·인용 출처·공략 질문·지역 지수)을 한 장의 진단서와 처방전으로 보여 주는 정적 웹앱입니다. 모든 수치는 GenRank.com API v2가 준 값 그대로이며 화면에 `출처: GenRank.com`과 측정 주(일요일 00:00 KST 시작)를 표시합니다.
 
 - 앱: https://leesuho0330-creator.github.io/moeigami/genrank-checkup/
+- 시연 영상(1분 18초): https://leesuho0330-creator.github.io/moeigami/genrank-checkup/demo.html
 - 소스: https://github.com/leesuho0330-creator/moeigami/tree/main/genrank-checkup
 - 데이터 출처: https://www.genrank.com
 - API 문서: https://www.genrank.com/api/v2/docs.md
