@@ -35,6 +35,7 @@ async function loadSnapshot() {
     } catch (e) { /* try next */ }
   }
   try { const fr = await fetch('data/findings.json', { cache: 'no-cache' }); if (fr.ok) state.findings = await fr.json(); } catch (e) { /* ignore */ }
+  if (!state.snap) { const b = document.querySelector('#modeBadge'); if (b) b.textContent = '데이터를 불러오지 못했습니다'; }
 }
 
 async function checkLive() {
@@ -560,7 +561,10 @@ GET /entities/search             브랜드 검색 (실시간 모드)</pre>
 // ---------- 부트 ----------
 async function boot() {
   updateBadge();
+  const slowTimer = setTimeout(() => { const b = $('#modeBadge'); if (b && !state.snap) b.textContent = '데이터 불러오는 중… 느린 응답'; }, 4000);
   await Promise.all([loadSnapshot(), checkLive()]);
+  clearTimeout(slowTimer);
+  if (!state.snap) throw new Error('데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
   updateBadge();
   window.addEventListener('hashchange', route);
   await route();
