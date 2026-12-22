@@ -135,8 +135,10 @@ class MockAPI(BaseHTTPRequestHandler):
             if action == "rankings":
                 return self._json(200, {"meta": {}, "category": {"key": key, "name_ko": cat["name_ko"]}, "week_start": w, "previous_week": WEEKS[-2], "methodology_version": "2.6.0", "total": len(rk), "offset": 0, "rankings": rk})
             if action == "history":
+                ents = rk[:10]
                 return self._json(200, {"meta": {}, "category": {"key": key, "name_ko": cat["name_ko"]}, "weeks": [{"week_start": x, "methodology_version": "2.6.0"} for x in WEEKS],
-                                         "entities": [{"id": r["id"], "slug": r["slug"], "name": r["name"], "current_rank": r["rank"], "points": history(cat, r["id"])} for r in rk[:10]]})
+                                         "entities": [{"id": r["id"], "slug": r["slug"], "name": r["name"], "current_rank": r["rank"]} for r in ents],
+                                         "points": [p for r in ents for p in history(cat, r["id"])]})
             if action == "questions":
                 return self._json(200, {"meta": {}, "category": {"key": key, "name_ko": cat["name_ko"]},
                                          "questions": [{"id": f"q{i}", "slug": f"{key}-q{i+1}", "text": t, "intent": "best", "topic": cat["name_ko"], "status": "active"} for i, t in enumerate(cat["question_texts"])]})

@@ -114,6 +114,14 @@ def build_snapshot(base: str = DEFAULT_BASE, key: str = "", lang: str = "ko", ma
         q_key = urllib.parse.quote(k, safe="")
         rk = get(f"/categories/{q_key}/rankings?{qs({'language': lang, 'limit': top})}")
         hi = get(f"/categories/{q_key}/history?{qs({'language': lang, 'weeks': 12, 'top': 10})}")
+        # /categories/{key}/history의 points는 최상위 배열({week_start, entity_id, rank, score})이다 — entity_id로 묶는다.
+        hist_points: dict[str, list] = {}
+        for pt in (hi.get("points") or []):
+            hist_points.setdefault(pt.get("entity_id"), []).append(
+                {"week_start": pt.get("week_start"), "rank": pt.get("rank"), "score": pt.get("score")}
+            )
+        for pts in hist_points.values():
+            pts.sort(key=lambda x: x.get("week_start") or "")
         qn = get(f"/categories/{q_key}/questions?{qs({'language': lang, 'limit': 30})}")
         try:
             ct = get(f"/categories/{q_key}/citations?{qs({'language': lang, 'limit': 12, 'urls': 2})}")
@@ -146,8 +154,7 @@ def build_snapshot(base: str = DEFAULT_BASE, key: str = "", lang: str = "ko", ma
                           for w in (hi.get("weeks") or [])],
                 "entities": [
                     {"id": e.get("id"), "slug": e.get("slug"), "name": e.get("name"), "current_rank": e.get("current_rank"),
-                     "points": [{"week_start": p.get("week_start"), "rank": p.get("rank"), "score": p.get("score")}
-                                for p in (e.get("points") or [])]}
+                     "points": hist_points.get(e.get("id"), [])}
                     for e in (hi.get("entities") or [])
                 ],
             },
