@@ -112,10 +112,16 @@ genrank-checkup/
 └─ docs/                 스크린샷
 ```
 
-## 검색 노출
+## 검색 노출 · 고유 주소 (정적 생성)
 
-- `index.html`에 canonical·OG/Twitter 메타·JSON-LD(WebApplication)를 넣었습니다.
-- `sitemap.xml`, `llms.txt`(AI 검색·에이전트용 요약)를 함께 배포합니다.
+- `index.html`의 `<main id="app">` 안에 홈 화면 내용을 **프리렌더**해 첫 HTML에 본문이 들어 있습니다(JS 부팅 후 같은 내용으로 하이드레이션).
+- `python3 fetch/build_static.py` 가 스냅샷으로 정적 페이지를 만듭니다:
+  - `brand/<브랜드>/index.html` — 브랜드 12곳 각각의 고유 주소(정적 진단서 · 페이지별 title·description·og:image)
+  - `category/<key>/index.html` — 카테고리 4개 각각의 고유 주소(순위 상위 20·질문·인용 출처)
+  - `docs/og-image.png`, `brand/<slug>/og.png`, `category/<key>/og.png` — 공유 그림(1200×630)
+  - `data/findings.json` — 홈의 "이번 주 데이터에서 찾은 것" 문장
+  - `sitemap.xml` — 홈·브랜드·카테고리·시연 영상 주소
+- `index.html`에 canonical·OG/Twitter 메타·JSON-LD(WebApplication), `llms.txt`(AI 검색·에이전트용 요약)를 함께 배포합니다.
 - 별도 빌드·프레임워크 없이 정적 HTML/JS라 첫 응답이 빠르고, 화면의 모든 수치에 `출처: GenRank.com`과 측정 주를 표시합니다.
 
 ## 정직한 한계 고지

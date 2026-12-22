@@ -6,7 +6,7 @@ import {
   fmtDate, toPct, computeScore, gradeOf, SOURCE_LABEL, GENRANK_WEB, genrankQuestionUrl,
 } from './core.mjs?v=20261222e';
 
-const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0 };
+const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0, findings: [] };
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const app = () => $('#app');
@@ -31,9 +31,10 @@ async function loadSnapshot() {
   for (const f of files) {
     try {
       const r = await fetch(f, { cache: 'no-cache' });
-      if (r.ok) { state.snap = await r.json(); state.entities = listEntities(state.snap); return; }
+      if (r.ok) { state.snap = await r.json(); state.entities = listEntities(state.snap); break; }
     } catch (e) { /* try next */ }
   }
+  try { const fr = await fetch('data/findings.json', { cache: 'no-cache' }); if (fr.ok) state.findings = await fr.json(); } catch (e) { /* ignore */ }
 }
 
 async function checkLive() {
@@ -190,13 +191,14 @@ function renderHome() {
       <h1>AI는 내 가게를<br><em>부르고 있을까?</em></h1>
       <p class="lead">ChatGPT·Claude·Gemini·네이버 AI에게 “추천해 줘”라고 물으면, 어떤 이름이 대답에 나올까요?
       GenRank.com의 AI 추천 순위 데이터로 <b>우리 브랜드가 불리는 비율·순위 변화·AI 서비스별 차이·인용 출처</b>를 한 장의 진단서로 보여 드립니다.</p>
+      <p class="muted" style="margin:8px 0 0">소상공인·브랜드 담당자가 다음 주 콘텐츠·캠페인을 정하기 전날 저녁, 우리 가게가 AI 답변에 이름을 올렸는지 확인할 때 여는 도구입니다.</p>
       <form class="searchbar" id="searchForm" role="search" autocomplete="off">
         <input id="q" name="q" type="search" placeholder="브랜드 이름 검색 (예: ${esc(chips[0]?.name || '맘스터치')})" aria-label="브랜드 검색">
         <button type="submit">진단서 보기</button>
       </form>
       <div id="searchResults"></div>
       ${chips.length ? `<div class="chips" aria-label="바로 진단해 보기">
-        ${chips.map((e) => `<a class="chip" href="#/report/${encodeURIComponent(e.id)}">${esc(e.name)}${e.category ? `<small>${esc(e.category.name)} ${e.category.rank ? `${e.category.rank}위` : ''}</small>` : ''}</a>`).join('')}
+        ${chips.map((e) => `<a class="chip" href="brand/${encodeURIComponent(e.slug || e.id)}/">${esc(e.name)}${e.category ? `<small>${esc(e.category.name)} ${e.category.rank ? `${e.category.rank}위` : ''}</small>` : ''}</a>`).join('')}
       </div>` : ''}
       <div class="notice tiny" style="margin-top:16px">
         이 페이지의 모든 순위·언급·인용 수치는 GenRank.com API v2에서 받은 값 그대로이며,
@@ -211,6 +213,9 @@ function renderHome() {
       <div class="card step"><span class="n">3</span><b>처방전을 받아 다음 주를 준비</b><span>순위 변화·등장률·인용 출처·지역 지수로 지금 할 일 1~5개를 만들어 드립니다. 인쇄도 가능합니다.</span></div>
     </div>
 
+    ${state.findings?.length ? `<div class="section-title"><h2>이번 주 데이터에서 찾은 것</h2><span class="hint">GenRank.com API v2 응답에서 계산 · ${esc(week ? weekLabel(week) : '')} · ${esc(SOURCE_LABEL)}</span></div>
+    <div class="card"><ul style="margin:0;padding-left:20px;line-height:1.9">${state.findings.map((f) => `<li>${f}</li>`).join('')}</ul></div>` : ''}
+
     <div class="section-title"><h2>이 진단서에 담긴 데이터</h2><span class="hint">${esc(SOURCE_LABEL)} · ${snap?.meta?.generated_at ? `받은 시각 ${esc(fmtDate(snap.meta.generated_at))} ${esc(String(snap.meta.generated_at).slice(11, 16))} UTC` : ''}</span></div>
     <div class="kpi-grid">
       <div class="card kpi"><div class="k">진단 가능한 브랜드</div><div class="v">${nEnt}<small> 개</small></div><div class="sub">카테고리 상위 브랜드</div></div>
@@ -220,6 +225,11 @@ function renderHome() {
     </div>
     <p class="tiny dim" style="margin-top:10px">※ 이 페이지는 GenRank.com 공모전 출품을 위해 만든 비공식 진단 도구입니다. 데이터의 권리와 기준은 GenRank.com에 있습니다.
       · <a href="${GENRANK_WEB}/ko-kr" target="_blank" rel="noopener">GenRank.com에서 전체 순위 보기 ↗</a></p>
+
+    <div class="section-title"><h2>카테고리 원문 · GenRank.com 연결</h2><span class="hint">데이터가 나온 GenRank.com 페이지로 이동 · ${esc(SOURCE_LABEL)}</span></div>
+    <div class="card"><div class="chips" style="margin-top:0">
+      ${Object.entries(snap?.categories || {}).map(([k, c]) => `<a class="chip" href="${GENRANK_WEB}/ko-kr/c/${encodeURIComponent(k)}" target="_blank" rel="noopener">${esc(c.name_ko || k)} <small>GenRank.com ↗</small></a>`).join('')}
+    </div></div>
   </div>`;
 
   const form = $('#searchForm');
@@ -232,7 +242,7 @@ function renderHome() {
     if (!q) { resBox.innerHTML = ''; return; }
     const seq = ++state.searchSeq;
     const local = searchEntitiesLocal(state.snap, q).slice(0, 8);
-    let items = local.map((e) => ({ id: e.id, name: e.name, cat: e.category ? `${e.category.name}${e.category.rank ? ` · ${e.category.rank}위` : ''}` : '' }));
+    let items = local.map((e) => ({ id: e.id, slug: e.slug, name: e.name, cat: e.category ? `${e.category.name}${e.category.rank ? ` · ${e.category.rank}위` : ''}` : '' }));
     if (!items.length && state.live && q.length >= 2) {
       const remote = await liveSearch(q);
       if (seq !== state.searchSeq) return;
@@ -243,7 +253,7 @@ function renderHome() {
       resBox.innerHTML = `<div class="search-results"><a style="cursor:default"><span>‘${esc(q)}’ 검색 결과가 없습니다.</span><small>${state.live ? '다른 이름으로 검색해 보세요.' : '스냅샷에 포함된 브랜드만 검색됩니다. 실시간 모드에서는 전체 검색이 가능합니다.'}</small></a></div>`;
       return;
     }
-    resBox.innerHTML = `<div class="search-results">${items.map((e) => `<a href="#/report/${encodeURIComponent(e.id)}"><span>${esc(e.name)}</span><small>${esc(e.cat)}</small></a>`).join('')}</div>`;
+    resBox.innerHTML = `<div class="search-results">${items.map((e) => `<a href="brand/${encodeURIComponent(e.slug || e.id)}/"><span>${esc(e.name)}</span><small>${esc(e.cat)}</small></a>`).join('')}</div>`;
   }
 
   qInput.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(updateResults, 180); });
@@ -252,7 +262,7 @@ function renderHome() {
     const q = qInput.value.trim();
     if (!q) return;
     const local = searchEntitiesLocal(state.snap, q);
-    if (local.length) { location.hash = `#/report/${encodeURIComponent(local[0].id)}`; return; }
+    if (local.length) { location.href = `brand/${encodeURIComponent(local[0].slug || local[0].id)}/`; return; }
     if (state.live) {
       const remote = await liveSearch(q);
       if (remote.length) { location.hash = `#/report/${encodeURIComponent(remote[0].id)}`; return; }

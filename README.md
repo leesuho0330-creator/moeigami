@@ -1,3 +1,20 @@
+# moeigami — 출품작 모음 저장소
+
+> **GenRank.com 개발·영상 공모전 2027 출품작 — 「불림(BULLIM) — AI 추천 노출 진단서」** (2026-12)
+> 이 저장소의 **`genrank-checkup/`** 폴더가 출품작입니다.
+>
+> - 라이브: https://leesuho0330-creator.github.io/moeigami/genrank-checkup/
+> - 시연 영상: https://leesuho0330-creator.github.io/moeigami/genrank-checkup/demo.html
+> - 소개·실행법·API 경로·한계: [`genrank-checkup/README.md`](genrank-checkup/README.md)
+> - 무엇인지: GenRank.com API v2로 한 브랜드의 AI 추천 노출(4주 등장률·순위 변화·AI 서비스별 차이·인용 출처·공략 질문·지역 지수)을 한 장의 진단서와 처방전으로 보여 주는 정적 웹 도구. 브랜드마다 고유 주소(`brand/<브랜드>/`)와 카테고리 페이지(`category/<key>/`)를 정적 생성합니다.
+> - 실행: `cd genrank-checkup && GENRANK_API_KEY=... python3 fetch/genrank.py --out data/snapshot.json` → `python3 -m http.server 8787` (정적) 또는 `GENRANK_API_KEY=... python3 server.py` (실시간 프록시). `python3 fetch/build_static.py` 로 정적 페이지 재생성.
+> - 쓴 GenRank.com API v2 경로: `GET /entities/{id}/overview`, `GET /entities/search`, `GET /categories?q=`, `GET /categories/{key}/rankings`, `/history`, `/questions`, `/citations`, `/matrix`, `GET /models`, `GET /runs` (모두 `language=ko`)
+> - 테스트: `cd genrank-checkup && python3 -m unittest discover -s tests -t .` (8 OK) · `tests/core.test.html` (12 passed)
+>
+> 아래는 이 저장소의 다른 프로젝트(앱인토스 미니앱 「모의개미」) 문서입니다.
+
+---
+
 # 모의개미 · 앱인토스(Apps in Toss) 미니앱 패키지
 
 `/workspace/mock_stock_app.html` (원본 단일 HTML 앱)을 **앱인토스 WebView 미니앱**으로 올릴 수 있게 패키징한 프로젝트입니다.

@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>불림(BULLIM) — AI 추천 노출 진단서</title>
-<meta name="description" content="AI는 내 가게를 추천하고 있을까? GenRank.com API로 AI 서비스별 추천 노출·순위 변화·인용 출처를 한 장의 진단서로 확인하세요.">
+<meta name="description" content="GenRank.com API v2로 AI 서비스별 추천 노출·순위 변화·인용 출처를 진단하고 처방전을 제안합니다. 브랜드별 고유 진단서 주소와 카테고리 순위 페이지를 제공합니다.">
 <link rel="canonical" href="https://leesuho0330-creator.github.io/moeigami/genrank-checkup/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://leesuho0330-creator.github.io/moeigami/genrank-checkup/">
 <meta property="og:title" content="불림(BULLIM) — AI 추천 노출 진단서">
-<meta property="og:description" content="GenRank.com API v2로 ChatGPT·Claude·Gemini·네이버 AI 등 AI 서비스별 추천 노출·순위 변화·인용 출처를 진단하고 처방전을 제안합니다.">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="GenRank.com API v2로 AI 서비스별 추천 노출·순위 변화·인용 출처를 진단하고 처방전을 제안합니다. 브랜드별 고유 진단서 주소와 카테고리 순위 페이지를 제공합니다.">
+<meta property="og:image" content="https://leesuho0330-creator.github.io/moeigami/genrank-checkup/docs/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="불림(BULLIM) — AI 추천 노출 진단서">
-<meta name="twitter:description" content="AI는 내 가게를 부르고 있을까? GenRank.com API v2 기반 AI 추천 노출 진단서">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"불림(BULLIM) — AI 추천 노출 진단서","url":"https://leesuho0330-creator.github.io/moeigami/genrank-checkup/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ko","description":"GenRank.com API v2로 AI 서비스별 추천 노출·순위 변화·인용 출처를 진단하는 도구","isBasedOn":"https://www.genrank.com","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
-<link rel="stylesheet" href="styles.css?v=20261222e">
+<meta name="twitter:description" content="GenRank.com API v2로 AI 서비스별 추천 노출·순위 변화·인용 출처를 진단하고 처방전을 제안합니다. 브랜드별 고유 진단서 주소와 카테고리 순위 페이지를 제공합니다.">
+<meta name="twitter:image" content="https://leesuho0330-creator.github.io/moeigami/genrank-checkup/docs/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "불림(BULLIM) — AI 추천 노출 진단서", "url": "https://leesuho0330-creator.github.io/moeigami/genrank-checkup/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ko", "isBasedOn": "https://www.genrank.com", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<link rel="stylesheet" href="styles.css?v=20261222f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310131f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffd166' font-family='sans-serif' font-weight='800'%3EB%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -36,8 +38,56 @@
 </header>
 
 <main id="app" tabindex="-1" aria-live="polite">
-  <noscript><p style="padding:24px">이 진단서는 JavaScript가 필요합니다.</p></noscript>
-</main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker">출처: GenRank.com · GenRank.com API v2</div>
+      <h1>AI는 내 가게를<br><em>부르고 있을까?</em></h1>
+      <p class="lead">ChatGPT·Claude·Gemini·네이버 AI에게 “추천해 줘”라고 물으면, 어떤 이름이 대답에 나올까요?
+      GenRank.com의 AI 추천 순위 데이터로 <b>우리 브랜드가 불리는 비율·순위 변화·AI 서비스별 차이·인용 출처</b>를 한 장의 진단서로 보여 드립니다.</p>
+      <p class="muted" style="margin:8px 0 0">소상공인·브랜드 담당자가 다음 주 콘텐츠·캠페인을 정하기 전날 저녁, 우리 가게가 AI 답변에 이름을 올렸는지 확인할 때 여는 도구입니다.</p>
+      <form class="searchbar" id="searchForm" role="search" autocomplete="off" action="#/">
+        <input id="q" name="q" type="search" placeholder="브랜드 이름 검색 (예: 리안헤어)" aria-label="브랜드 검색">
+        <button type="submit">진단서 보기</button>
+      </form>
+      <div id="searchResults"></div>
+      <div class="chips" aria-label="바로 진단해 보기">
+        <a class="chip" href="brand/h%C3%A4agen-dazs/">Häagen-Dazs<small>아이스크림 및 빙과 1위</small></a><a class="chip" href="brand/%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97/">라라스윗<small>아이스크림 및 빙과 2위</small></a><a class="chip" href="brand/%EB%A6%AC%EC%95%88%ED%97%A4%EC%96%B4/">리안헤어<small>뷰티 및 미용 서비스 1위</small></a><a class="chip" href="brand/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC/">모모스커피<small>커피 2위</small></a><a class="chip" href="brand/%EB%B2%A4%EC%95%A4%EC%A0%9C%EB%A6%AC%EC%8A%A4/">벤앤제리스<small>아이스크림 및 빙과 3위</small></a><a class="chip" href="brand/%EB%B8%94%EB%A3%A8%ED%81%B4%EB%9F%BD/">블루클럽<small>뷰티 및 미용 서비스 2위</small></a><a class="chip" href="brand/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4/">스타벅스<small>커피 1위</small></a><a class="chip" href="brand/%EC%8A%A4%ED%8F%AC%EC%95%A0%EB%8B%88/">스포애니<small>피트니스 및 트레이닝 서비스 1위</small></a><a class="chip" href="brand/%EC%A4%80%EC%98%A4%ED%97%A4%EC%96%B4/">준오헤어<small>뷰티 및 미용 서비스 3위</small></a><a class="chip" href="brand/%EC%A7%90%EB%B0%95%EC%8A%A4/">짐박스<small>피트니스 및 트레이닝 서비스 2위</small></a><a class="chip" href="brand/%ED%94%84%EB%A0%8C%EC%A6%88-%EC%8A%A4%ED%81%AC%EB%A6%B0/">프렌즈 스크린<small>피트니스 및 트레이닝 서비스 3위</small></a><a class="chip" href="brand/%ED%94%84%EB%A6%B3%EC%B8%A0/">프릳츠<small>커피 3위</small></a>
+      </div>
+      <div class="notice tiny" style="margin-top:16px">
+        이 페이지의 모든 순위·언급·인용 수치는 GenRank.com API v2에서 받은 값 그대로이며,
+        측정 주는 일요일 00:00 KST에 시작되는 GenRank.com 주간입니다.
+        지금 표시하는 측정 주: <b>2026.12.20(일) 시작 주 · 12.20~12.26 주간</b> · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com에서 전체 순위 보기 ↗</a>
+      </div>
+    </section>
+
+    <div class="how">
+      <div class="card step"><span class="n">1</span><b>브랜드 이름을 찾고</b><span>AI가 자주 묻는 질문(카테고리)에서 내 브랜드가 몇 번째로 불리는지 확인합니다.</span></div>
+      <div class="card step"><span class="n">2</span><b>어느 AI가 부르는지 비교</b><span>같은 질문에도 AI 서비스마다 부르는 브랜드가 다릅니다. 비는 서비스와 그 서비스가 인용하는 출처를 짚어 줍니다.</span></div>
+      <div class="card step"><span class="n">3</span><b>처방전을 받아 다음 주를 준비</b><span>순위 변화·등장률·인용 출처·지역 지수로 지금 할 일 1~5개를 만들어 드립니다. 인쇄도 가능합니다.</span></div>
+    </div>
+
+    <div class="section-title"><h2>이번 주 데이터에서 찾은 것</h2><span class="hint">GenRank.com API v2 응답에서 계산 · 12.20~12.26 주간 · 출처: GenRank.com</span></div>
+    <div class="card"><ul style="margin:0;padding-left:20px;line-height:1.9"><li><b>라라스윗</b>(아이스크림 및 빙과 2위)는 4주 동안 6개 AI 중 <b>2곳</b>(GPT-6 Luna, Naver AI Tab)이 한 번도 부르지 않았습니다.</li><li>4주 답변에서 가장 자주 불린 브랜드는 <b>라라스윗</b> — 「Gemini 3.5 Flash-Lite」에서 17/32회(53%) 답변에 등장했습니다.</li><li>AI가 답을 만들 때 가장 많이 인용한 출처는 <b>blog.naver.com</b> — 이 카테고리에서 102회 인용됐습니다.</li></ul></div>
+
+    <div class="section-title"><h2>이 진단서에 담긴 데이터</h2><span class="hint">출처: GenRank.com · 받은 시각 2026.12.22 03:37 UTC</span></div>
+    <div class="kpi-grid">
+      <div class="card kpi"><div class="k">진단 가능한 브랜드</div><div class="v">12<small> 개</small></div><div class="sub">카테고리 상위 브랜드</div></div>
+      <div class="card kpi"><div class="k">카테고리</div><div class="v">4<small> 개</small></div><div class="sub">질문·순위·인용 출처 포함</div></div>
+      <div class="card kpi"><div class="k">측정 AI 서비스</div><div class="v">6<small> 곳</small></div><div class="sub">GPT-6 Luna · Naver AI Briefing · Claude Haiku 5.5 · Gemini 3.5 Flash-Lite</div></div>
+      <div class="card kpi"><div class="k">측정 주</div><div class="v" style="font-size:18px">12.20~12.26 주간</div><div class="sub">2026.12.20 시작 · 일요일 기준</div></div>
+    </div>
+
+    <div class="section-title"><h2>브랜드별 고유 진단서 주소</h2><span class="hint">브랜드마다 따로 열리는 정적 페이지 · 출처: GenRank.com</span></div>
+    <div class="card"><div class="chips" style="margin-top:0">
+      <a class="chip" href="brand/h%C3%A4agen-dazs/">Häagen-Dazs <small>아이스크림 및 빙과 1위</small></a><a class="chip" href="brand/%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97/">라라스윗 <small>아이스크림 및 빙과 2위</small></a><a class="chip" href="brand/%EB%A6%AC%EC%95%88%ED%97%A4%EC%96%B4/">리안헤어 <small>뷰티 및 미용 서비스 1위</small></a><a class="chip" href="brand/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC/">모모스커피 <small>커피 2위</small></a><a class="chip" href="brand/%EB%B2%A4%EC%95%A4%EC%A0%9C%EB%A6%AC%EC%8A%A4/">벤앤제리스 <small>아이스크림 및 빙과 3위</small></a><a class="chip" href="brand/%EB%B8%94%EB%A3%A8%ED%81%B4%EB%9F%BD/">블루클럽 <small>뷰티 및 미용 서비스 2위</small></a><a class="chip" href="brand/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4/">스타벅스 <small>커피 1위</small></a><a class="chip" href="brand/%EC%8A%A4%ED%8F%AC%EC%95%A0%EB%8B%88/">스포애니 <small>피트니스 및 트레이닝 서비스 1위</small></a><a class="chip" href="brand/%EC%A4%80%EC%98%A4%ED%97%A4%EC%96%B4/">준오헤어 <small>뷰티 및 미용 서비스 3위</small></a><a class="chip" href="brand/%EC%A7%90%EB%B0%95%EC%8A%A4/">짐박스 <small>피트니스 및 트레이닝 서비스 2위</small></a><a class="chip" href="brand/%ED%94%84%EB%A0%8C%EC%A6%88-%EC%8A%A4%ED%81%AC%EB%A6%B0/">프렌즈 스크린 <small>피트니스 및 트레이닝 서비스 3위</small></a><a class="chip" href="brand/%ED%94%84%EB%A6%B3%EC%B8%A0/">프릳츠 <small>커피 3위</small></a>
+    </div></div>
+
+    <div class="section-title"><h2>카테고리 원문 · GenRank.com 연결</h2><span class="hint">데이터가 나온 GenRank.com 페이지로 이동 · 출처: GenRank.com</span></div>
+    <div class="card"><div class="chips" style="margin-top:0"><a class="chip" href="https://www.genrank.com/ko-kr/c/services-beauty" target="_blank" rel="noopener">뷰티 및 미용 서비스 <small>GenRank.com ↗</small></a><a class="chip" href="https://www.genrank.com/ko-kr/c/services-fitness" target="_blank" rel="noopener">피트니스 및 트레이닝 서비스 <small>GenRank.com ↗</small></a><a class="chip" href="https://www.genrank.com/ko-kr/c/products-food-frozen" target="_blank" rel="noopener">아이스크림 및 빙과 <small>GenRank.com ↗</small></a><a class="chip" href="https://www.genrank.com/ko-kr/c/products-food-coffee" target="_blank" rel="noopener">커피 <small>GenRank.com ↗</small></a></div></div>
+
+    <p class="tiny dim" style="margin-top:10px">※ 이 페이지는 GenRank.com 공모전 출품을 위해 만든 비공식 진단 도구입니다. 데이터의 권리와 기준은 GenRank.com에 있습니다.
+      · <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com에서 전체 순위 보기 ↗</a></p>
+  </div></main>
 
 <footer class="foot">
   <div class="foot-in">
@@ -46,6 +96,6 @@
   </div>
 </footer>
 
-<script type="module" src="app.js?v=20261222e"></script>
+<script type="module" src="app.js?v=20261222f"></script>
 </body>
 </html>
