@@ -101,7 +101,7 @@ export function computeScore(report) {
       detail: '1위=만점, 21위 이하=0점 (1~20위 선형)',
     },
     {
-      key: 'coverage', label: '서비스 커버리지', weight: SCORE_WEIGHTS.coverage,
+      key: 'coverage', label: '커버리지', weight: SCORE_WEIGHTS.coverage,
       ratio: cov,
       raw: `${covered}/${surfaces.length}곳`,
       detail: '측정 대상 AI 서비스 중 이 브랜드를 한 번이라도 부른 곳의 수',
