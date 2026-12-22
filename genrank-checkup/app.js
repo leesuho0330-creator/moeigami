@@ -1,9 +1,9 @@
 // 불림(BULLIM) — AI 추천 노출 진단서 (프런트엔드)
-// 데이터: data/snapshot.json (fetch/genrank.mjs 가 GenRank.com API v2 응답을 그대로 저장)
-//   또는 로컬 실시간 모드(server.mjs)가 있으면 /live/* 로 최신 API 결과를 받아온다.
+// 데이터: data/snapshot.json (fetch/genrank.py 가 GenRank.com API v2 응답을 그대로 저장)
+//   또는 로컬 실시간 모드(server.py)가 있으면 /live/* 로 최신 API 결과를 받아온다.
 import {
   buildReport, listEntities, searchEntitiesLocal, compareReports, deltaText, weekLabel, weekLabelFull,
-  fmtDate, toPct, computeScore, gradeOf, SOURCE_LABEL,
+  fmtDate, toPct, computeScore, gradeOf, SOURCE_LABEL, GENRANK_WEB, genrankQuestionUrl,
 } from './core.mjs';
 
 const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0 };
@@ -217,7 +217,8 @@ function renderHome() {
       <div class="card kpi"><div class="k">측정 AI 서비스</div><div class="v">${snap?.models?.length ?? '—'}<small> 곳</small></div><div class="sub">${esc((snap?.models || []).map((m) => m.name).slice(0, 4).join(' · '))}</div></div>
       <div class="card kpi"><div class="k">측정 주</div><div class="v" style="font-size:18px">${week ? esc(weekLabel(week)) : '—'}</div><div class="sub">${week ? esc(fmtDate(week)) + ' 시작 · 일요일 기준' : ''}</div></div>
     </div>
-    <p class="tiny dim" style="margin-top:10px">※ 이 페이지는 GenRank.com 공모전 출품을 위해 만든 비공식 진단 도구입니다. 데이터의 권리와 기준은 GenRank.com에 있습니다.</p>
+    <p class="tiny dim" style="margin-top:10px">※ 이 페이지는 GenRank.com 공모전 출품을 위해 만든 비공식 진단 도구입니다. 데이터의 권리와 기준은 GenRank.com에 있습니다.
+      · <a href="${GENRANK_WEB}/ko-kr" target="_blank" rel="noopener">GenRank.com에서 전체 순위 보기 ↗</a></p>
   </div>`;
 
   const form = $('#searchForm');
@@ -320,14 +321,14 @@ function questionList(report) {
   const qs = (report.questions || []).slice(0, 8);
   if (qs.length) {
     return `<div class="q-list">${qs.map((q) => `<div class="q-item">
-      <div class="q-text">“${esc(q.text)}”</div>
+      <div class="q-text">“${esc(q.text)}”${q.genrankUrl ? ` <a class="tiny" href="${esc(q.genrankUrl)}" target="_blank" rel="noopener" title="GenRank.com에서 이 질문 보기">GenRank.com ↗</a>` : ''}</div>
       <div class="q-bar"><i style="width:${Math.max(2, q.inclusionRate ?? 0)}%"></i></div>
       <div class="q-meta"><span>4주 등장률 ${q.inclusionRate === null || q.inclusionRate === undefined ? '—' : Math.round(q.inclusionRate) + '%'}</span><span>${q.meanRank ? `평균 ${Math.round(q.meanRank)}위` : ''}</span></div>
     </div>`).join('')}</div>`;
   }
   const cq = (report.categoryQuestions || []).slice(0, 8);
   if (cq.length) {
-    return `<div class="q-list">${cq.map((q) => `<div class="q-item"><div class="q-text">“${esc(q.text)}”</div><div class="q-meta"><span>${esc(q.intent || '')}</span></div></div>`).join('')}</div>
+    return `<div class="q-list">${cq.map((q) => `<div class="q-item"><div class="q-text">“${esc(q.text)}”${q.slug ? ` <a class="tiny" href="${esc(genrankQuestionUrl(q.slug))}" target="_blank" rel="noopener">GenRank.com ↗</a>` : ''}</div><div class="q-meta"><span>${esc(q.intent || '')}</span></div></div>`).join('')}</div>
       <p class="tiny dim">※ 이 카테고리의 대표 질문입니다. 질문별 노출은 실시간 모드에서 확인할 수 있습니다.</p>`;
   }
   return '<div class="empty" style="padding:18px">질문 데이터가 없습니다.</div>';
@@ -365,6 +366,7 @@ function renderReportHTML(report) {
           <span class="tag-pill week">측정 주 ${esc(report.weekStart ? weekLabelFull(report.weekStart) : '—')}</span>
           ${report.methodologyVersion ? `<span class="tag-pill">방법론 v${esc(report.methodologyVersion)}</span>` : ''}
           ${report.generatedAt ? `<span class="tag-pill">받은 시각 ${esc(String(report.generatedAt).slice(0, 16).replace('T', ' '))} UTC</span>` : ''}
+          ${e.genrankUrl ? `<a class="tag-pill src" href="${esc(e.genrankUrl)}" target="_blank" rel="noopener">GenRank.com에서 이 브랜드 보기 ↗</a>` : ''}
           ${e.website ? `<a class="tag-pill" href="${esc(e.website)}" target="_blank" rel="noopener">웹사이트 ↗</a>` : ''}
         </div>
       </div>
@@ -397,7 +399,7 @@ function renderReportHTML(report) {
     <div class="section-title"><h2>① AI 서비스별 온도차</h2><span class="hint">같은 질문에도 AI마다 부르는 브랜드가 다릅니다 · ${esc(SOURCE_LABEL)}</span></div>
     <div class="card">${surfaceRows(report.surfaces)}</div>
 
-    <div class="section-title"><h2>② 순위 변화</h2><span class="hint">${p ? `${esc(p.categoryName)} · ${esc(SOURCE_LABEL)}` : ''}</span></div>
+    <div class="section-title"><h2>② 순위 변화</h2><span class="hint">${p ? `${esc(p.categoryName)} · ${esc(SOURCE_LABEL)}${p.categoryUrl ? ` · <a href="${esc(p.categoryUrl)}" target="_blank" rel="noopener">GenRank.com ${esc(p.categoryName)} 순위 전체 보기 ↗</a>` : ''}` : ''}</span></div>
     <div class="card">
       ${rankChart(report.history, report.weekStart)}
       ${(report.history?.points?.length ?? 0) ? `<table style="margin-top:8px"><thead><tr><th>측정 주</th><th class="num">순위</th></tr></thead><tbody>
@@ -428,6 +430,7 @@ function renderReportHTML(report) {
       <button class="btn" type="button" id="printBtn">진단서 인쇄 / PDF 저장</button>
       <button class="btn ghost" type="button" id="jsonBtn">진단 JSON 보기</button>
       <a class="btn ghost" href="#/">다른 브랜드 진단</a>
+      <a class="btn ghost" href="${GENRANK_WEB}/ko-kr" target="_blank" rel="noopener">GenRank.com 전체 순위 ↗</a>
     </div>
     <p class="tiny dim" style="margin-top:12px">출처: GenRank.com · GenRank.com API v2 응답을 그대로 표시하며 임의 보정하지 않습니다. 이 도구는 GenRank.com과 별개의 비공식 진단 도구입니다.</p>
   </div>`;
@@ -523,10 +526,11 @@ GET /entities/search             브랜드 검색 (실시간 모드)</pre>
 
     <h2>3) 데이터는 어떻게 이 페이지에 오나</h2>
     <ul>
-      <li><b>스냅샷 모드(이 배포 페이지)</b>: 저장소의 <code>fetch/genrank.mjs</code>가 API를 호출해 응답을 <code>data/snapshot.json</code>에 그대로 저장하고, 화면(<code>app.js</code>)은 그 파일을 읽습니다. GitHub Actions가 매주 월요일(한국 시간) <code>GENRANK_API_KEY</code> 시크릿으로 이 스냅샷을 갱신합니다.</li>
-      <li><b>실시간 모드(로컬 서버)</b>: <code>GENRANK_API_KEY=grk_... node server.mjs</code>를 실행하면 같은 화면이 <code>/live/*</code> 프록시를 통해 GenRank API를 바로 조회합니다(임의 브랜드 검색 가능). API 키는 서버 환경변수에만 있고 브라우저로 내려가지 않습니다.</li>
-      <li>GenRank API는 CORS 헤더가 없어 브라우저에서 직접 부를 수 없고, 키를 페이지에 넣으면 공개되므로 <b>정적 페이지에는 키가 전혀 들어 있지 않습니다.</b></li>
+      <li><b>스냅샷 모드(이 배포 페이지)</b>: 저장소의 <code>fetch/genrank.py</code>가 GenRank.com API v2를 호출해 응답을 <code>data/snapshot.json</code>에 그대로 저장하고, 화면(<code>app.js</code>)은 그 파일을 읽습니다. 스냅샷은 이번 측정 주(<b>${esc(week ? weekLabelFull(week) : '—')}</b>) 기준이며, 새 측정 주가 나오면 같은 명령으로 갱신합니다.</li>
+      <li><b>실시간 모드(로컬 서버)</b>: <code>GENRANK_API_KEY=grk_... python3 server.py</code>를 실행하면 같은 화면이 <code>/live/*</code> 프록시를 통해 GenRank API를 바로 조회합니다(임의 브랜드 검색 가능). API 키는 서버 환경변수에만 있고 브라우저로 내려가지 않습니다.</li>
+      <li>GenRank API는 CORS 헤더가 없어 브라우저에서 직접 부를 수 없고, 키를 페이지에 넣으면 공개되므로 <b>정적 페이지에는 키가 전혀 들어 있지 않습니다.</b> 진단서의 브랜드·카테고리·질문에는 그 수치가 나온 <b>GenRank.com 원문 페이지</b>(<code>genrank.com/ko-kr/e/…</code> · <code>/ko-kr/c/…</code> · <code>/ko-kr/q/…</code>)로 이어지는 링크가 붙어 있습니다.</li>
     </ul>
+    <p class="muted tiny">GenRank.com 원문: <a href="${GENRANK_WEB}/ko-kr" target="_blank" rel="noopener">전체 지수</a> · <a href="${GENRANK_WEB}/api/v2/docs.md" target="_blank" rel="noopener">API v2 문서</a></p>
 
     <h2>4) 한계와 정직한 고지</h2>
     <ul>

@@ -4,6 +4,12 @@
 
 export const SOURCE_LABEL = '출처: GenRank.com';
 
+// GenRank.com 웹 페이지 주소 (데이터 근거 페이지로 이어지는 링크)
+export const GENRANK_WEB = 'https://www.genrank.com';
+export function genrankEntityUrl(slug) { return `${GENRANK_WEB}/ko-kr/e/${encodeURIComponent(slug || '')}`; }
+export function genrankCategoryUrl(key) { return `${GENRANK_WEB}/ko-kr/c/${encodeURIComponent(key || '')}`; }
+export function genrankQuestionUrl(slug) { return `${GENRANK_WEB}/ko-kr/q/${encodeURIComponent(slug || '')}`; }
+
 // ---------- 숫자 유틸 ----------
 export function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 export function round1(x) { return Math.round(x * 10) / 10; }
@@ -134,6 +140,7 @@ export function buildReport(snapshot, entityId) {
     key: c.key, name: c.name_ko || c.key,
     rank: c.rank, total: c.total, score: c.score,
     mentions4w: c.mentions_4w, questions: c.questions,
+    url: genrankCategoryUrl(c.key),
   })).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   const best = cats[0] || null;
 
@@ -147,6 +154,7 @@ export function buildReport(snapshot, entityId) {
     const delta = previousRank === null || previousRank === undefined ? null : previousRank - rank;
     primary = {
       categoryKey: best.key, categoryName: best.name,
+      categoryUrl: genrankCategoryUrl(best.key),
       rank, total: row?.total ?? best.total ?? catData?.total,
       previousRank, delta, score: row?.score ?? best.score,
       weekStart: catData?.week_start || snapshot.meta?.week_start || null,
@@ -214,6 +222,7 @@ export function buildReport(snapshot, entityId) {
   const questions = (ov.questions || []).map((q) => ({
     slug: q.slug, text: q.text, status: q.status,
     inclusionRate: toPct(q.inclusion_rate_4w), meanRank: q.mean_rank ?? null,
+    genrankUrl: genrankQuestionUrl(q.slug),
   })).sort((a, b) => (b.inclusionRate ?? -1) - (a.inclusionRate ?? -1));
 
   const categoryQuestions = (best ? catData?.questions : []) || [];
@@ -233,6 +242,7 @@ export function buildReport(snapshot, entityId) {
     entity: {
       id: eid, slug: ent.slug, name: ent.name || entityId, type: ent.type || '',
       description: ent.description || '', website: ent.website || '', aliases: ent.aliases || [],
+      genrankUrl: genrankEntityUrl(ent.slug || ent.name || entityId),
     },
     primary, categories: cats, kpi, surfaces, history, coMentions, sources,
     questions, categoryQuestions, regions,
