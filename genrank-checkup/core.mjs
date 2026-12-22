@@ -101,7 +101,7 @@ export function computeScore(report) {
       detail: '1위=만점, 21위 이하=0점 (1~20위 선형)',
     },
     {
-      key: 'coverage', label: 'AI 서비스 커버리지', weight: SCORE_WEIGHTS.coverage,
+      key: 'coverage', label: '서비스 커버리지', weight: SCORE_WEIGHTS.coverage,
       ratio: cov,
       raw: `${covered}/${surfaces.length}곳`,
       detail: '측정 대상 AI 서비스 중 이 브랜드를 한 번이라도 부른 곳의 수',
@@ -327,7 +327,9 @@ export function buildAdvice(report) {
       out.push({
         tag: '순위 유지',
         title: `${p.categoryName} ${p.rank}위 유지`,
-        body: `직전 측정 주와 같은 순위입니다. 바로 위 ${Math.max(1, p.rank - 1)}위와의 차이를 좁히려면 함께 불리는 브랜드와 겹치는 질문을 노려야 합니다.`,
+        body: p.rank === 1
+          ? '1위를 지키고 있습니다. 함께 불리는 브랜드와 겹치는 질문에서 노출을 놓치지 않도록 답변·출처 콘텐츠를 최신으로 유지하세요.'
+          : `직전 측정 주와 같은 순위입니다. 바로 위 ${Math.max(1, p.rank - 1)}위와의 차이를 좁히려면 함께 불리는 브랜드와 겹치는 질문을 노려야 합니다.`,
       });
     } else if (p.delta === null) {
       out.push({
