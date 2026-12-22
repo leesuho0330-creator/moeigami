@@ -500,6 +500,18 @@ def main():
     findings_html = "".join(f"<li>{f}</li>" for f in findings)
     (ROOT / "data" / "findings.json").write_text(json.dumps(findings, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    # 브랜드별 진단 요약(노출 지수 순) — 홈 표·data/scorecards.json
+    cards = sorted([
+        {"name": r["entity"]["name"], "slug": r["entity"]["slug"],
+         "catName": (r["primary"] or {}).get("categoryName", ""), "rank": (r["primary"] or {}).get("rank"),
+         "score": r["score"]["total"], "rate": r["kpi"].get("inclusionRate4w"), "delta": (r["primary"] or {}).get("delta")}
+        for r in entities_sorted], key=lambda c: c["score"], reverse=True)
+    (ROOT / "data" / "scorecards.json").write_text(json.dumps(cards, ensure_ascii=False, indent=1), encoding="utf-8")
+    cards_html = "".join(
+        f'<tr><td class="num">{i + 1}</td><td><a href="{brand_path(c["slug"])}">{esc(c["name"])}</a></td><td>{esc(c["catName"])}</td>'
+        f'<td class="num"><b>{c["score"]}</b>/100</td><td class="num">{(f"{round(c["rate"])}%") if c["rate"] is not None else "—"}</td><td class="num">{c["rank"]}위</td></tr>'
+        for i, c in enumerate(cards))
+
     home = f"""
   <div class="wrap">
     <section class="hero">
@@ -508,6 +520,7 @@ def main():
       <p class="lead">ChatGPT·Claude·Gemini·네이버 AI에게 “추천해 줘”라고 물으면, 어떤 이름이 대답에 나올까요?
       GenRank.com의 AI 추천 순위 데이터로 <b>우리 브랜드가 불리는 비율·순위 변화·AI 서비스별 차이·인용 출처</b>를 한 장의 진단서로 보여 드립니다.</p>
       <p class="muted" style="margin:8px 0 0">소상공인·브랜드 담당자가 다음 주 콘텐츠·캠페인을 정하기 전날 저녁, 우리 가게가 AI 답변에 이름을 올렸는지 확인할 때 여는 도구입니다.</p>
+      <p class="muted" style="margin:4px 0 0">진단서에서 <b>내 브랜드로 저장</b>을 누르면 다음 방문 때 이 화면에 먼저 뜨고, <b>다음 주 점검 일정(.ics)</b>으로 캘린더에 재점검 알림을 넣을 수 있습니다.</p>
       <form class="searchbar" id="searchForm" role="search" autocomplete="off" action="#/">
         <input id="q" name="q" type="search" placeholder="브랜드 이름 검색 (예: 리안헤어)" aria-label="브랜드 검색">
         <button type="submit">진단서 보기</button>
@@ -531,6 +544,9 @@ def main():
 
     <div class="section-title"><h2>이번 주 데이터에서 찾은 것</h2><span class="hint">GenRank.com API v2 응답에서 계산 · {esc(week_label(week))} · {SOURCE_LABEL}</span></div>
     <div class="card"><ul style="margin:0;padding-left:20px;line-height:1.9">{findings_html}</ul></div>
+
+    <div class="section-title"><h2>브랜드별 진단 요약 — 이번 주</h2><span class="hint">노출 지수 순 · {SOURCE_LABEL} · {esc(week_label(week))}</span></div>
+    <div class="card"><table><thead><tr><th class="num">#</th><th>브랜드</th><th>카테고리</th><th class="num">노출 지수</th><th class="num">4주 등장률</th><th class="num">순위</th></tr></thead><tbody>{cards_html}</tbody></table></div>
 
     <div class="section-title"><h2>이 진단서에 담긴 데이터</h2><span class="hint">{SOURCE_LABEL} · 받은 시각 {esc(fmt_date(snap['meta']['generated_at']))} {esc(str(snap['meta']['generated_at'])[11:16])} UTC</span></div>
     <div class="kpi-grid">
@@ -572,7 +588,7 @@ def main():
         end = idx.index('</script>\n', start) + len('</script>\n')
         idx = idx[:start] + new_meta + "\n" + idx[end:]
     # 캐시버스터 버전 올리기(e → f)
-    idx = idx.replace('styles.css?v=20261222e', 'styles.css?v=20261222f').replace('app.js?v=20261222e', 'app.js?v=20261222g')
+    idx = idx.replace('styles.css?v=20261222e', 'styles.css?v=20261222g').replace('app.js?v=20261222e', 'app.js?v=20261222g')
     (ROOT / "index.html").write_text(idx, encoding="utf-8")
 
     # ---- 공유 그림: 홈 ----
@@ -598,7 +614,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {head_html(title, desc, f"{SITE}/{brand_path(e['slug'])}", f"{SITE}/{brand_path(e['slug'])}og.png", {"@context": "https://schema.org", "@type": "Report", "name": title, "about": {"@type": "Brand", "name": e["name"]}, "publisher": {"@type": "Organization", "name": "불림(BULLIM)"}})}
-<link rel="stylesheet" href="../../styles.css?v=20261222f">
+<link rel="stylesheet" href="../../styles.css?v=20261222g">
 </head>
 <body>
 <a class="skip" href="#app">본문으로</a>
@@ -640,7 +656,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {head_html(title, desc, f"{SITE}/category/{key}/", f"{SITE}/category/{key}/og.png", {"@context": "https://schema.org", "@type": "Dataset", "name": title, "isBasedOn": category_url(key)})}
-<link rel="stylesheet" href="../../styles.css?v=20261222f">
+<link rel="stylesheet" href="../../styles.css?v=20261222g">
 </head>
 <body>
 <a class="skip" href="#app">본문으로</a>

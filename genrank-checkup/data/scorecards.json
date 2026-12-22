@@ -1,0 +1,110 @@
+[
+ {
+  "name": "프렌즈 스크린",
+  "slug": "프렌즈-스크린",
+  "catName": "피트니스 및 트레이닝 서비스",
+  "rank": 3,
+  "score": 74,
+  "rate": 55.379999999999995,
+  "delta": 0
+ },
+ {
+  "name": "Häagen-Dazs",
+  "slug": "häagen-dazs",
+  "catName": "아이스크림 및 빙과",
+  "rank": 1,
+  "score": 72,
+  "rate": 41.349999999999994,
+  "delta": 0
+ },
+ {
+  "name": "블루클럽",
+  "slug": "블루클럽",
+  "catName": "뷰티 및 미용 서비스",
+  "rank": 2,
+  "score": 72,
+  "rate": 47.370000000000005,
+  "delta": 0
+ },
+ {
+  "name": "리안헤어",
+  "slug": "리안헤어",
+  "catName": "뷰티 및 미용 서비스",
+  "rank": 1,
+  "score": 71,
+  "rate": 39.25,
+  "delta": 0
+ },
+ {
+  "name": "스포애니",
+  "slug": "스포애니",
+  "catName": "피트니스 및 트레이닝 서비스",
+  "rank": 1,
+  "score": 71,
+  "rate": 40.27,
+  "delta": 0
+ },
+ {
+  "name": "짐박스",
+  "slug": "짐박스",
+  "catName": "피트니스 및 트레이닝 서비스",
+  "rank": 2,
+  "score": 66,
+  "rate": 32.42,
+  "delta": 0
+ },
+ {
+  "name": "모모스커피",
+  "slug": "모모스커피",
+  "catName": "커피",
+  "rank": 2,
+  "score": 63,
+  "rate": 23.68,
+  "delta": 0
+ },
+ {
+  "name": "스타벅스",
+  "slug": "스타벅스",
+  "catName": "커피",
+  "rank": 1,
+  "score": 63,
+  "rate": 19.689999999999998,
+  "delta": 0
+ },
+ {
+  "name": "준오헤어",
+  "slug": "준오헤어",
+  "catName": "뷰티 및 미용 서비스",
+  "rank": 3,
+  "score": 63,
+  "rate": 28.720000000000002,
+  "delta": 0
+ },
+ {
+  "name": "프릳츠",
+  "slug": "프릳츠",
+  "catName": "커피",
+  "rank": 3,
+  "score": 62,
+  "rate": 11.540000000000001,
+  "delta": 1
+ },
+ {
+  "name": "벤앤제리스",
+  "slug": "벤앤제리스",
+  "catName": "아이스크림 및 빙과",
+  "rank": 3,
+  "score": 61,
+  "rate": 31.4,
+  "delta": 0
+ },
+ {
+  "name": "라라스윗",
+  "slug": "라라스윗",
+  "catName": "아이스크림 및 빙과",
+  "rank": 2,
+  "score": 55,
+  "rate": 19.830000000000002,
+  "delta": 0
+ }
+]
