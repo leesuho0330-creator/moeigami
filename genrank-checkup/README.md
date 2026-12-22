@@ -6,6 +6,7 @@
 - 라이브(정적): https://leesuho0330-creator.github.io/moeigami/genrank-checkup/
 - 소스: https://github.com/leesuho0330-creator/moeigami/tree/main/genrank-checkup
 - 데이터 출처: **GenRank.com API v2** — https://www.genrank.com/api/v2/docs.md (화면 곳곳에 `출처: GenRank.com` 과 측정 주 표시)
+- 시연 영상(1분 18초 · 1920×1080): https://leesuho0330-creator.github.io/moeigami/genrank-checkup/demo.html (`docs/bullim_demo.mp4`)
 
 ![진단서 예시](docs/screenshot-report.png)
 
