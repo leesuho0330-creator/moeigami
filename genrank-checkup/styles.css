@@ -210,3 +210,7 @@ select.sel { background: var(--panel-2); color: var(--txt); border: 1px solid va
   .chart text { fill: #333; }
   a { color: #111; }
 }
+
+/* 처방전 항목 이어서 할 일 링크 */
+.ad-link{display:inline-block;margin-top:6px;font-size:13px;color:#ffd166;text-decoration:none;border-bottom:1px dotted rgba(255,209,102,.5)}
+.ad-link:hover{color:#fff;border-bottom-color:#fff}

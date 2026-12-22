@@ -6,7 +6,7 @@ import {
   fmtDate, toPct, computeScore, gradeOf, SOURCE_LABEL, GENRANK_WEB, genrankQuestionUrl,
 } from './core.mjs?v=20261222e';
 
-const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0, findings: [] };
+const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0, findings: [], scorecards: [] };
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const app = () => $('#app');
@@ -35,6 +35,7 @@ async function loadSnapshot() {
     } catch (e) { /* try next */ }
   }
   try { const fr = await fetch('data/findings.json', { cache: 'no-cache' }); if (fr.ok) state.findings = await fr.json(); } catch (e) { /* ignore */ }
+  try { const sr = await fetch('data/scorecards.json', { cache: 'no-cache' }); if (sr.ok) state.scorecards = await sr.json(); } catch (e) { /* ignore */ }
   if (!state.snap) { const b = document.querySelector('#modeBadge'); if (b) b.textContent = '데이터를 불러오지 못했습니다'; }
 }
 
@@ -178,6 +179,15 @@ function demoBanner() {
     : '';
 }
 
+function savedHomeBlock() {
+  const ids = savedIds();
+  if (!ids.length || !state.entities?.length) return '';
+  const items = ids.map((id) => state.entities.find((e) => e.id === id)).filter(Boolean);
+  if (!items.length) return '';
+  return `<div class="section-title"><h2>저장한 내 브랜드</h2><span class="hint">이 브라우저에 저장됨 · 다음 방문 때도 이 화면에 먼저 표시됩니다</span></div>
+  <div class="card"><div class="chips" style="margin-top:0">${items.map((e) => `<a class="chip" href="brand/${encodeURIComponent(e.slug || e.id)}/">${esc(e.name)}${e.category ? `<small>${esc(e.category.name)} ${e.category.rank ? `${e.category.rank}위` : ''}</small>` : ''}</a>`).join('')}</div></div>`;
+}
+
 function renderHome() {
   const snap = state.snap;
   const nEnt = state.entities.length;
@@ -193,6 +203,7 @@ function renderHome() {
       <p class="lead">ChatGPT·Claude·Gemini·네이버 AI에게 “추천해 줘”라고 물으면, 어떤 이름이 대답에 나올까요?
       GenRank.com의 AI 추천 순위 데이터로 <b>우리 브랜드가 불리는 비율·순위 변화·AI 서비스별 차이·인용 출처</b>를 한 장의 진단서로 보여 드립니다.</p>
       <p class="muted" style="margin:8px 0 0">소상공인·브랜드 담당자가 다음 주 콘텐츠·캠페인을 정하기 전날 저녁, 우리 가게가 AI 답변에 이름을 올렸는지 확인할 때 여는 도구입니다.</p>
+      <p class="muted" style="margin:4px 0 0">진단서에서 <b>내 브랜드로 저장</b>을 누르면 다음 방문 때 이 화면에 먼저 뜨고, <b>다음 주 점검 일정(.ics)</b>으로 캘린더에 재점검 알림을 넣을 수 있습니다.</p>
       <form class="searchbar" id="searchForm" role="search" autocomplete="off">
         <input id="q" name="q" type="search" placeholder="브랜드 이름 검색 (예: ${esc(chips[0]?.name || '맘스터치')})" aria-label="브랜드 검색">
         <button type="submit">진단서 보기</button>
@@ -216,6 +227,13 @@ function renderHome() {
 
     ${state.findings?.length ? `<div class="section-title"><h2>이번 주 데이터에서 찾은 것</h2><span class="hint">GenRank.com API v2 응답에서 계산 · ${esc(week ? weekLabel(week) : '')} · ${esc(SOURCE_LABEL)}</span></div>
     <div class="card"><ul style="margin:0;padding-left:20px;line-height:1.9">${state.findings.map((f) => `<li>${f}</li>`).join('')}</ul></div>` : ''}
+
+    ${state.scorecards?.length ? `<div class="section-title"><h2>브랜드별 진단 요약 — 이번 주</h2><span class="hint">노출 지수 순 · ${esc(SOURCE_LABEL)} · ${esc(week ? weekLabel(week) : '')}</span></div>
+    <div class="card"><table><thead><tr><th class="num">#</th><th>브랜드</th><th>카테고리</th><th class="num">노출 지수</th><th class="num">4주 등장률</th><th class="num">순위</th></tr></thead><tbody>
+      ${state.scorecards.map((c, i) => `<tr><td class="num">${i + 1}</td><td><a href="brand/${encodeURIComponent(c.slug)}/">${esc(c.name)}</a></td><td>${esc(c.catName)}</td><td class="num"><b>${c.score}</b>/100</td><td class="num">${c.rate === null || c.rate === undefined ? '—' : `${Math.round(c.rate)}%`}</td><td class="num">${c.rank}위</td></tr>`).join('')}
+    </tbody></table></div>` : ''}
+
+    ${savedHomeBlock()}
 
     <div class="section-title"><h2>이 진단서에 담긴 데이터</h2><span class="hint">${esc(SOURCE_LABEL)} · ${snap?.meta?.generated_at ? `받은 시각 ${esc(fmtDate(snap.meta.generated_at))} ${esc(String(snap.meta.generated_at).slice(11, 16))} UTC` : ''}</span></div>
     <div class="kpi-grid">
@@ -312,9 +330,59 @@ function surfaceRows(surfaces) {
   }).join('');
 }
 
-function adviceCards(advice) {
+function adviceLink(a, report) {
+  const p = report.primary;
+  if (a.tag === '인용 출처 공략' && report.sources?.domains?.[0]) {
+    const d = report.sources.domains[0];
+    const u = d.urls?.[0]?.url || (d.domain ? `https://${d.domain}` : '');
+    if (u) return `<a class="ad-link" href="${esc(u)}" target="_blank" rel="noopener">AI가 가장 많이 인용한 출처 페이지 열기 ↗</a>`;
+  }
+  if ((a.tag === '등장률' || a.tag === '순위 하락') && report.questions?.length) {
+    const q = report.questions.find((x) => (x.inclusionRate ?? 100) < 50) || report.questions[0];
+    if (q?.genrankUrl) return `<a class="ad-link" href="${esc(q.genrankUrl)}" target="_blank" rel="noopener">GenRank.com 질문 페이지에서 이 질문 보기 ↗</a>`;
+  }
+  if (p?.categoryUrl) return `<a class="ad-link" href="${esc(p.categoryUrl)}" target="_blank" rel="noopener">GenRank.com ${esc(p.categoryName)} 순위에서 확인 ↗</a>`;
+  return '';
+}
+function adviceCards(advice, report) {
   if (!advice?.length) return '';
-  return `<div class="advice">${advice.map((a) => `<div class="ad"><span class="tag">${esc(a.tag)}</span><div><b>${esc(a.title)}</b><p>${esc(a.body)}</p></div></div>`).join('')}</div>`;
+  return `<div class="advice">${advice.map((a) => `<div class="ad"><span class="tag">${esc(a.tag)}</span><div><b>${esc(a.title)}</b><p>${esc(a.body)}</p>${report ? adviceLink(a, report) : ''}</div></div>`).join('')}</div>`;
+}
+
+// ---------- 내 브랜드 저장(localStorage) · 다음 주 점검 일정(.ics) ----------
+const SAVE_KEY = 'bullim.saved.v1';
+function savedIds() { try { const v = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function isSaved(id) { return savedIds().includes(id); }
+function toggleSaved(id) {
+  const cur = savedIds();
+  const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(next)); } catch (e) { /* ignore */ }
+  return next.includes(id);
+}
+function icsTime(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z'); }
+function downloadIcs(report) {
+  const e = report.entity, p = report.primary;
+  const ws = report.weekStart || '2026-12-20';
+  const base = new Date(`${ws}T00:00:00+09:00`).getTime();
+  const start = new Date(base + 8 * 86400000 + 9 * 3600000); // 다음 주 월요일 09:00 KST
+  const end = new Date(start.getTime() + 3600000);
+  const site = location.origin + location.pathname.replace(/index\.html$/, '');
+  const url = `${site}brand/${encodeURIComponent(e.slug || e.id)}/`;
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BULLIM//AI 추천 노출 진단서//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:bullim-${e.slug || e.id}-${ws}@bullim`, `DTSTAMP:${icsTime(new Date())}`,
+    `DTSTART:${icsTime(start)}`, `DTEND:${icsTime(end)}`,
+    `SUMMARY:[불림] ${e.name} AI 추천 노출 재점검 (${weekLabel(ws)} → 다음 주)`,
+    `DESCRIPTION:지난 주 진단서: 노출 지수 ${report.score.total}/100${p ? ` · ${p.categoryName} ${p.rank}위` : ''}. 새 측정 주가 나오면 다시 진단하세요. ${url} · 출처: GenRank.com`,
+    `URL:${url}`, 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', `DESCRIPTION:불림 재점검: ${e.name}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR',
+  ];
+  const body = lines.join('\r\n');
+  const blob = new Blob([body], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bullim_checkup_${e.slug || e.id}_${ws}.ics`;
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 function sourceDomains(sources) {
@@ -435,16 +503,18 @@ function renderReportHTML(report) {
       ${report.regions.slice(0, 10).map((r) => `<tr><td>${esc(r.region_slug)}</td><td>${esc(r.category_key)}</td><td class="num">${r.rank}위</td><td class="num">${esc(r.week_start || '')}</td></tr>`).join('')}
     </tbody></table></div>` : ''}
 
-    <div class="section-title"><h2>처방전</h2><span class="hint">위 수치에서 규칙으로 만든 다음 행동</span></div>
-    ${adviceCards(report.advice)}
+    <div class="section-title"><h2>처방전</h2><span class="hint">위 수치에서 규칙으로 만든 다음 행동 · 각 항목에서 GenRank.com 원문으로 이어집니다</span></div>
+    ${adviceCards(report.advice, report)}
 
     <div class="actions">
-      <button class="btn" type="button" id="printBtn">진단서 인쇄 / PDF 저장</button>
+      <button class="btn" type="button" id="saveBtn">${isSaved(e.id) ? '✓ 내 브랜드로 저장됨' : '내 브랜드로 저장'}</button>
+      <button class="btn ghost" type="button" id="icsBtn">다음 주 점검 일정(.ics) 캘린더에 추가</button>
+      <button class="btn ghost" type="button" id="printBtn">진단서 인쇄 / PDF 저장</button>
       <button class="btn ghost" type="button" id="jsonBtn">진단 JSON 보기</button>
       <a class="btn ghost" href="#/">다른 브랜드 진단</a>
       <a class="btn ghost" href="${GENRANK_WEB}/ko-kr" target="_blank" rel="noopener">GenRank.com 전체 순위 ↗</a>
     </div>
-    <p class="tiny dim" style="margin-top:12px">출처: GenRank.com · GenRank.com API v2 응답을 그대로 표시하며 임의 보정하지 않습니다. 이 도구는 GenRank.com과 별개의 비공식 진단 도구입니다.</p>
+    <p class="tiny dim" style="margin-top:12px">출처: GenRank.com · GenRank.com API v2 응답을 그대로 표시하며 임의 보정하지 않습니다. 이 도구는 GenRank.com과 별개의 비공식 진단 도구입니다. · 고유 주소: <a href="brand/${encodeURIComponent(e.slug || e.id)}/">brand/${esc(e.slug || e.id)}/</a></p>
   </div>`;
 }
 
@@ -459,6 +529,8 @@ async function renderReportView(id) {
   document.title = `${report.entity.name} — AI 추천 노출 진단서 | 불림`;
 
   const pBtn = $('#printBtn'); if (pBtn) pBtn.addEventListener('click', () => window.print());
+  const sBtn = $('#saveBtn'); if (sBtn) sBtn.addEventListener('click', () => { const on = toggleSaved(report.entity.id); sBtn.textContent = on ? '✓ 내 브랜드로 저장됨' : '내 브랜드로 저장'; });
+  const iBtn = $('#icsBtn'); if (iBtn) iBtn.addEventListener('click', () => downloadIcs(report));
   const jBtn = $('#jsonBtn'); if (jBtn) jBtn.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `bullim_${report.entity.slug || report.entity.id}_${report.weekStart || 'week'}.json`; a.click(); URL.revokeObjectURL(a.href);
