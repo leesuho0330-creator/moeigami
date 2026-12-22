@@ -135,13 +135,19 @@ export function buildReport(snapshot, entityId) {
   const ent = ov.entity || {};
   const eid = ent.id || entityId;
 
-  // 엔티티의 카테고리 순위 목록
+  // 엔티티의 카테고리 순위 목록 (스냅샷에 있는 카테고리를 먼저 고른다 — 그 카테고리에만 순위·이력·인용 데이터가 있다)
+  const snapCats = snapshot.categories || {};
   const cats = (ov.categories || []).map((c) => ({
     key: c.key, name: c.name_ko || c.key,
     rank: c.rank, total: c.total, score: c.score,
     mentions4w: c.mentions_4w, questions: c.questions,
     url: genrankCategoryUrl(c.key),
-  })).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
+  })).sort((a, b) => {
+    const aIn = snapCats[a.key] ? 0 : 1;
+    const bIn = snapCats[b.key] ? 0 : 1;
+    if (aIn !== bIn) return aIn - bIn;
+    return (a.rank ?? 999) - (b.rank ?? 999);
+  });
   const best = cats[0] || null;
 
   // 주 카테고리(최고 순위)의 이번 주·직전 주 순위
@@ -161,26 +167,44 @@ export function buildReport(snapshot, entityId) {
     };
   }
 
-  // AI 서비스별: overview.models (+ matrix cell)
+  // AI 서비스별: overview.models가 있으면 그걸 쓰고, 없으면 카테고리 matrix의 이 브랜드 row(서비스별 멘션/시도)를 쓴다.
   const modelMeta = new Map((snapshot.models || []).map((m) => [m.model_id, m]));
   const matrix = best ? catData?.matrix : null;
   const mRow = matrix?.rows?.find((r) => r.id === eid || r.slug === ent.slug);
   const cellByModel = new Map((mRow?.cells || []).map((c) => [c.model_id, c]));
-  const surfaces = (ov.models || []).map((m) => {
-    const meta = modelMeta.get(m.model_id) || {};
-    const cell = cellByModel.get(m.model_id);
-    const trials = cell?.trials ?? m.trials ?? null;
-    const mentions = cell?.mentions ?? m.mentions ?? null;
-    return {
-      model_id: m.model_id,
-      name: matrix?.surfaces?.find((s) => s.model_id === m.model_id)?.name || meta.name || m.model_id,
-      provider: meta.provider || '',
-      weight: meta.weight ?? matrix?.surfaces?.find((s) => s.model_id === m.model_id)?.weight ?? null,
-      trials, mentions, meanRank: m.mean_rank ?? null,
-      rate: trials ? rate(mentions, trials) : null,
-      inMatrix: Boolean(cell),
-    };
-  }).sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1));
+  const rawSurfaces = (ov.models?.length
+    ? ov.models.map((m) => {
+        const meta = modelMeta.get(m.model_id) || {};
+        const cell = cellByModel.get(m.model_id);
+        const trials = cell?.trials ?? m.trials ?? null;
+        const mentions = cell?.mentions ?? m.mentions ?? null;
+        return {
+          model_id: m.model_id,
+          name: matrix?.surfaces?.find((s) => s.model_id === m.model_id)?.name || meta.name || m.model_id,
+          provider: meta.provider || '',
+          weight: meta.weight ?? matrix?.surfaces?.find((s) => s.model_id === m.model_id)?.weight ?? null,
+          trials, mentions, meanRank: m.mean_rank ?? null,
+          rate: trials ? rate(mentions, trials) : null,
+          inMatrix: Boolean(cell),
+        };
+      })
+    : (matrix?.surfaces || []).map((s) => {
+        const meta = modelMeta.get(s.model_id) || {};
+        const cell = cellByModel.get(s.model_id);
+        const trials = cell?.trials ?? null;
+        const mentions = cell?.mentions ?? null;
+        const w = meta.weight ?? (s.weight != null ? s.weight / 100 : null);
+        return {
+          model_id: s.model_id,
+          name: s.name || meta.name || s.model_id,
+          provider: meta.provider || '',
+          weight: w,
+          trials, mentions, meanRank: null,
+          rate: trials ? rate(mentions, trials) : null,
+          inMatrix: Boolean(cell),
+        };
+      })).sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1));
+  const surfaces = rawSurfaces;
 
   // 순위 히스토리(주 카테고리): categories[key].history 에서 이 엔티티 points
   let history = { weeks: [], points: [] };

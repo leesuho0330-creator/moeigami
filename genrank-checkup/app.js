@@ -4,7 +4,7 @@
 import {
   buildReport, listEntities, searchEntitiesLocal, compareReports, deltaText, weekLabel, weekLabelFull,
   fmtDate, toPct, computeScore, gradeOf, SOURCE_LABEL, GENRANK_WEB, genrankQuestionUrl,
-} from './core.mjs';
+} from './core.mjs?v=20261222b';
 
 const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0 };
 
@@ -393,7 +393,7 @@ function renderReportHTML(report) {
       <div class="card kpi"><div class="k">4주 등장률</div><div class="v">${pctText(kpi.inclusionRate4w)}</div><div class="sub">${nText(kpi.mentions4w)}회 / ${nText(kpi.trials4w)}회 답변</div></div>
       <div class="card kpi"><div class="k">최고 순위</div><div class="v">${p?.rank ? `${p.rank}<small>위</small>` : '—'}</div><div class="sub">${p ? `${esc(p.categoryName)} · 전체 ${nText(p.total)}개 중 · ${deltaSpan(p.delta)}` : ''}</div></div>
       <div class="card kpi"><div class="k">AI 서비스 커버리지</div><div class="v">${covered}<small>/${report.surfaces?.length ?? 0}곳</small></div><div class="sub">${bestSurf ? `가장 많이 부른 곳 ${esc(bestSurf.name)}` : ''}</div></div>
-      <div class="card kpi"><div class="k">4주 언급</div><div class="v">${nText(kpi.mentions4w)}<small>회</small></div><div class="sub">${zeroSurf.length ? `${zeroSurf.length}곳은 아직 0회` : '모든 서비스에서 언급'}</div></div>
+      <div class="card kpi"><div class="k">4주 언급</div><div class="v">${nText(kpi.mentions4w)}<small>회</small></div><div class="sub">${!(report.surfaces?.length) ? '서비스별 데이터 없음' : zeroSurf.length ? `${zeroSurf.length}곳은 아직 0회` : '모든 서비스에서 언급'}</div></div>
     </div>
 
     <div class="section-title"><h2>① AI 서비스별 온도차</h2><span class="hint">같은 질문에도 AI마다 부르는 브랜드가 다릅니다 · ${esc(SOURCE_LABEL)}</span></div>
