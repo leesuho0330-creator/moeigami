@@ -572,7 +572,7 @@ def main():
         end = idx.index('</script>\n', start) + len('</script>\n')
         idx = idx[:start] + new_meta + "\n" + idx[end:]
     # 캐시버스터 버전 올리기(e → f)
-    idx = idx.replace('styles.css?v=20261222e', 'styles.css?v=20261222f').replace('app.js?v=20261222e', 'app.js?v=20261222f')
+    idx = idx.replace('styles.css?v=20261222e', 'styles.css?v=20261222f').replace('app.js?v=20261222e', 'app.js?v=20261222g')
     (ROOT / "index.html").write_text(idx, encoding="utf-8")
 
     # ---- 공유 그림: 홈 ----
