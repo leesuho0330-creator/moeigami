@@ -54,9 +54,10 @@ GenRank API는 CORS 헤더가 없어 브라우저에서 직접 호출할 수 없
 ```
 GenRank.com API v2  ──fetch/genrank.py──▶  data/snapshot.json  ──app.js──▶  진단서 화면
 ```
-- `fetch/genrank.py`가 API를 호출해 응답을 그대로 `data/snapshot.json`에 저장합니다.
-- GitHub Actions 워크플로(`.github/workflows/genrank-checkup-refresh.yml`)가 매주 월요일 03:00 KST(+수동 실행)에 `GENRANK_API_KEY` **저장소 시크릿**으로 스냅샷을 갱신하고 커밋합니다.
+- `fetch/genrank.py`가 API를 호출해 응답을 그대로 `data/snapshot.json`에 저장합니다. (2026-12-22 발급 키로 생성: 측정 주 2026-12-20, 요청 40회, 카테고리 4개·브랜드 12곳)
+- 새 측정 주가 나오면 `fetch/genrank.py`를 다시 실행해 `data/snapshot.json`을 갱신합니다. (`.github/workflows/genrank-checkup-refresh.yml` 워크플로 파일은 저장소에 아직 올리지 못했습니다 — GitHub 연결 앱에 workflows 권한이 없어 거부됨. 수동 갱신.)
 - 페이지에는 키가 없고, 방문자는 아무 것도 설치하지 않고 진단서를 봅니다.
+- 진단서의 브랜드·카테고리·질문에는 그 수치가 나온 **GenRank.com 원문 페이지**(`genrank.com/ko-kr/e/…`, `/ko-kr/c/…`, `/ko-kr/q/…`)로 이어지는 링크가 붙어 있습니다.
 
 ### 2) 실시간 모드 — 로컬 서버 (임의 브랜드 검색·실시간 조회)
 ```
@@ -109,6 +110,12 @@ genrank-checkup/
 ├─ tests/core.test.mjs / core.test.html  core.mjs 테스트
 └─ docs/                 스크린샷
 ```
+
+## 검색 노출
+
+- `index.html`에 canonical·OG/Twitter 메타·JSON-LD(WebApplication)를 넣었습니다.
+- `sitemap.xml`, `llms.txt`(AI 검색·에이전트용 요약)를 함께 배포합니다.
+- 별도 빌드·프레임워크 없이 정적 HTML/JS라 첫 응답이 빠르고, 화면의 모든 수치에 `출처: GenRank.com`과 측정 주를 표시합니다.
 
 ## 정직한 한계 고지
 
