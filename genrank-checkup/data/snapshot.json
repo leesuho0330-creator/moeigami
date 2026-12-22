@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "GenRank.com API v2",
-  "generated_at": "2026-12-22T03:28:09Z",
+  "generated_at": "2026-12-22T03:37:05Z",
   "language": "ko",
   "week_start": "2026-12-20",
   "methodology_version": "7.2",
@@ -315,140 +315,1095 @@
       "slug": "리안헤어",
       "name": "리안헤어",
       "current_rank": 1,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 4,
+        "score": 247.6033
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 2,
+        "score": 221.4869
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 2,
+        "score": 215.0487
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 1,
+        "score": 225.42
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 2,
+        "score": 214.9136
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 2,
+        "score": 209.988
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 2,
+        "score": 213.6873
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 1,
+        "score": 216.8592
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 1,
+        "score": 215.5157
+       }
+      ]
      },
      {
       "id": "b620db1c-89d2-4247-9b1b-f239b48c7f9c",
       "slug": "블루클럽",
       "name": "블루클럽",
       "current_rank": 2,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 6,
+        "score": 49.6328
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 5,
+        "score": 234.0499
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 1,
+        "score": 224.4762
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 1,
+        "score": 227.9315
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 2,
+        "score": 220.8082
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 1,
+        "score": 225.7412
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 226.5332
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 1,
+        "score": 217.5461
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 2,
+        "score": 215.0764
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 2,
+        "score": 209.1608
+       }
+      ]
      },
      {
       "id": "61887c16-3078-4d3f-aab1-24fce6e19c63",
       "slug": "준오헤어",
       "name": "준오헤어",
       "current_rank": 3,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 4,
+        "score": 53.307
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 1,
+        "score": 303.1264
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 5,
+        "score": 204.1096
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 6,
+        "score": 196.8833
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 3,
+        "score": 211.6019
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 3,
+        "score": 192.4528
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 3,
+        "score": 199.1259
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 3,
+        "score": 188.9274
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 3,
+        "score": 199.2822
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 3,
+        "score": 203.1363
+       }
+      ]
      },
      {
       "id": "b8743417-09c8-4a37-8ce2-41fc44a31712",
       "slug": "포쉬네일",
       "name": "포쉬네일",
       "current_rank": 4,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 8,
+        "score": 44.7173
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 8,
+        "score": 201.0018
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 8,
+        "score": 162.3236
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 8,
+        "score": 167.6066
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 8,
+        "score": 131.8098
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 7,
+        "score": 134.2274
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 4,
+        "score": 144.8538
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 4,
+        "score": 165.1927
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 4,
+        "score": 193.1756
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 4,
+        "score": 202.0001
+       }
+      ]
      },
      {
       "id": "11b3e3c4-a1a4-43b5-80bc-4084f9da9434",
       "slug": "반디인하우스",
       "name": "반디인하우스",
       "current_rank": 5,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 32,
+        "score": 22.29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 15,
+        "score": 120.8729
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 22,
+        "score": 76.2392
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 16,
+        "score": 94.8952
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 18,
+        "score": 88.4117
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 14,
+        "score": 102.5476
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 8,
+        "score": 126.8346
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 5,
+        "score": 154.622
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 5,
+        "score": 170.1922
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 5,
+        "score": 183.3217
+       }
+      ]
      },
      {
       "id": "618fcbd5-c148-4a6c-bbc9-59319adde692",
       "slug": "약손명가",
       "name": "약손명가",
       "current_rank": 6,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 19,
+        "score": 29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 2,
+        "score": 281.8756
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 4,
+        "score": 212.2584
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 5,
+        "score": 205.634
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 4,
+        "score": 180.2671
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 5,
+        "score": 138.0077
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 5,
+        "score": 139.0609
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 9,
+        "score": 121.7614
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 9,
+        "score": 119.7844
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 6,
+        "score": 132.8443
+       }
+      ]
      },
      {
       "id": "ffa8917a-3a43-4ab7-9ee7-bb8c664abfe0",
       "slug": "lloydbomb",
       "name": "Lloydbomb",
       "current_rank": 7,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 7,
+        "score": 47.1017
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 9,
+        "score": 197.0592
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 9,
+        "score": 150.9326
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 9,
+        "score": 146.6327
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 6,
+        "score": 144.5541
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 4,
+        "score": 143.9128
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 6,
+        "score": 138.6176
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 6,
+        "score": 135.5499
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 6,
+        "score": 136.586
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 7,
+        "score": 132.698
+       }
+      ]
      },
      {
       "id": "6b95ea9f-23ac-4e24-8d34-7d7e4daef941",
       "slug": "반얀트리-클럽-앤-스파-서울",
       "name": "반얀트리 클럽 앤 스파 서울",
       "current_rank": 8,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 20,
+        "score": 100.8549
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 17,
+        "score": 84.4061
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 12,
+        "score": 108.4603
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 9,
+        "score": 123.5251
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 11,
+        "score": 114.9608
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 7,
+        "score": 133.4074
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 7,
+        "score": 128.1907
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 8,
+        "score": 129.5596
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 8,
+        "score": 126.9295
+       }
+      ]
      },
      {
       "id": "9b83e073-c4db-4456-af0e-d28a3e8603e6",
       "slug": "나이스가이",
       "name": "나이스가이",
       "current_rank": 9,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 9,
+        "score": 41.9228
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 12,
+        "score": 150.6014
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 10,
+        "score": 122.6549
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 10,
+        "score": 125.3399
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 12,
+        "score": 106.2547
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 9,
+        "score": 119.7507
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 9,
+        "score": 125.3367
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 8,
+        "score": 124.5995
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 7,
+        "score": 135.1059
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 9,
+        "score": 115.8822
+       }
+      ]
      },
      {
       "id": "fdeef96b-6119-4cf5-b8e6-d26b8d2b28ae",
       "slug": "네이버-예약",
       "name": "네이버 예약",
       "current_rank": 10,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 6,
+        "score": 203.9072
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 7,
+        "score": 169.4787
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 7,
+        "score": 173.3999
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 10,
+        "score": 119.2374
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 10,
+        "score": 118.3464
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 11,
+        "score": 108.38
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 12,
+        "score": 97.0805
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 12,
+        "score": 101.8509
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 10,
+        "score": 115.2228
+       }
+      ]
      },
      {
       "id": "edd6dadd-90ca-425d-a386-40572fc1b51d",
       "slug": "더풋샵",
       "name": "더풋샵",
       "current_rank": 11,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 81,
+        "score": 15.2384
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 21,
+        "score": 100.4993
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 13,
+        "score": 100.2496
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 13,
+        "score": 108.1624
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 14,
+        "score": 101.1207
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 13,
+        "score": 103.3207
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 12,
+        "score": 104.2655
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 10,
+        "score": 98.8969
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 13,
+        "score": 98.4606
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 11,
+        "score": 98.8912
+       }
+      ]
      },
      {
       "id": "907bb392-910c-4ac2-8f04-1c176f68bbbb",
       "slug": "토리헤어",
       "name": "토리헤어",
       "current_rank": 15,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 36,
+        "score": 22.29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 14,
+        "score": 125.5354
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 14,
+        "score": 99.7433
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 14,
+        "score": 106.5461
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 17,
+        "score": 90.9265
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 15,
+        "score": 90.6834
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 15,
+        "score": 88.7907
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 14,
+        "score": 91.5874
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 10,
+        "score": 105.2666
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 15,
+        "score": 93.1142
+       }
+      ]
      },
      {
       "id": "57dc9232-3357-4ac2-8f0f-8d5dbed262bc",
       "slug": "빌리캣-바버샵",
       "name": "빌리캣 바버샵",
       "current_rank": 23,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 3,
+        "score": 55.2312
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 22,
+        "score": 97.0857
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 43,
+        "score": 50.0365
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 60,
+        "score": 36.1573
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 22,
+        "score": 70.7613
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 22,
+        "score": 75.051
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 21,
+        "score": 74.9152
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 19,
+        "score": 77.2297
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 20,
+        "score": 79.9524
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 23,
+        "score": 68.5995
+       }
+      ]
      },
      {
       "id": "f4de74fe-695e-41e5-b14c-089c8f5383b6",
       "slug": "박승철헤어스투디오",
       "name": "박승철헤어스투디오",
       "current_rank": 24,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 10,
+        "score": 180.651
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 12,
+        "score": 112.3636
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 15,
+        "score": 104.6614
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 15,
+        "score": 97.1829
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 16,
+        "score": 89.656
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 25,
+        "score": 65.1637
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 27,
+        "score": 64.6718
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 30,
+        "score": 58.481
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 24,
+        "score": 67.3916
+       }
+      ]
      },
      {
       "id": "c2ab24df-405d-43c6-b11d-3c1fbb23f23d",
       "slug": "인스타그램",
       "name": "인스타그램",
       "current_rank": 27,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 7,
+        "score": 201.52
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 6,
+        "score": 185.5933
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 4,
+        "score": 208.9571
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 7,
+        "score": 136.5188
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 6,
+        "score": 137.1411
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 10,
+        "score": 112.4294
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 21,
+        "score": 76.3485
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 22,
+        "score": 79.6782
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 27,
+        "score": 65.7352
+       }
+      ]
      },
      {
       "id": "9209d012-45f3-494f-879c-f22839be3d4f",
       "slug": "네이버-지도",
       "name": "네이버 지도",
       "current_rank": 29,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 3,
+        "score": 255.325
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 3,
+        "score": 213.6417
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 3,
+        "score": 213.1848
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 5,
+        "score": 157.9674
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 8,
+        "score": 121.9681
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 16,
+        "score": 86.1118
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 22,
+        "score": 72.1983
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 25,
+        "score": 68.383
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 29,
+        "score": 59.3021
+       }
+      ]
      },
      {
       "id": "548d5f6b-5565-447d-b086-c4cb339aabec",
       "slug": "차홍룸",
       "name": "차홍룸",
       "current_rank": 38,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 5,
+        "score": 51.29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 25,
+        "score": 88.4706
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 30,
+        "score": 62.1376
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 28,
+        "score": 63.5582
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 24,
+        "score": 69.6458
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 23,
+        "score": 69.23
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 23,
+        "score": 67.882
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 25,
+        "score": 67.9696
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 29,
+        "score": 59.2852
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 38,
+        "score": 47.6498
+       }
+      ]
      },
      {
       "id": "614542eb-b6ab-4992-9538-d82a72742ada",
       "slug": "차홍아르더",
       "name": "차홍아르더",
       "current_rank": 65,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 2,
+        "score": 58
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 34,
+        "score": 68.1549
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 39,
+        "score": 51.8275
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 35,
+        "score": 54.0485
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 44,
+        "score": 42.148
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 60,
+        "score": 33.8187
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 51,
+        "score": 39.0829
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 52,
+        "score": 37.2256
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 52,
+        "score": 37.0475
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 65,
+        "score": 33.004
+       }
+      ]
      },
      {
       "id": "838cf81a-64e4-4563-a3f2-febfcedcc888",
       "slug": "엉클부스",
       "name": "엉클부스",
       "current_rank": 295,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 1,
+        "score": 90.3659
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 44,
+        "score": 53.4974
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 40,
+        "score": 51.714
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 42,
+        "score": 48.7624
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 70,
+        "score": 30.6118
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 70,
+        "score": 29.453
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 94,
+        "score": 24.0147
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 132,
+        "score": 18.1468
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 255,
+        "score": 11.6468
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 295,
+        "score": 10.8223
+       }
+      ]
      },
      {
       "id": "8ee05288-dc89-4510-af12-e1e32c2f2f17",
       "slug": "miniluxe-2",
       "name": "MiniLuxe",
       "current_rank": null,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 10,
+        "score": 41
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 2973,
+        "score": 0.5765
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 2551,
+        "score": 1.0842
+       }
+      ]
      }
     ]
    },
@@ -2628,112 +3583,913 @@
       "slug": "스포애니",
       "name": "스포애니",
       "current_rank": 1,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 5,
+        "score": 103.4205
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 1,
+        "score": 466.887
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 1,
+        "score": 368.967
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 1,
+        "score": 383.8205
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 1,
+        "score": 444.9326
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 1,
+        "score": 446.0569
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 462.9246
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 1,
+        "score": 457.0505
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 1,
+        "score": 443.4764
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 1,
+        "score": 459.9838
+       }
+      ]
      },
      {
       "id": "58172ce4-e853-400c-a596-738da309449c",
       "slug": "짐박스",
       "name": "짐박스",
       "current_rank": 2,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 7,
+        "score": 95.379
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 2,
+        "score": 285.507
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 2,
+        "score": 224.4566
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 2,
+        "score": 208.9147
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 3,
+        "score": 202.1452
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 3,
+        "score": 208.109
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 3,
+        "score": 229.5897
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 2,
+        "score": 235.3338
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 2,
+        "score": 239.036
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 2,
+        "score": 230.935
+       }
+      ]
      },
      {
       "id": "8da9a80c-6dd1-4b01-99f9-08d22e2f88aa",
       "slug": "프렌즈-스크린",
       "name": "프렌즈 스크린",
       "current_rank": 3,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 2,
+        "score": 128.9209
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 7,
+        "score": 159.9351
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 6,
+        "score": 183.7111
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 3,
+        "score": 204.5171
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 2,
+        "score": 209.377
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 2,
+        "score": 238.249
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 2,
+        "score": 230.0397
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 3,
+        "score": 209.8784
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 3,
+        "score": 209.2284
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 3,
+        "score": 201.803
+       }
+      ]
      },
      {
       "id": "b000ece0-22e2-4500-89bc-de75c7425a2f",
       "slug": "sg골프",
       "name": "SG골프",
       "current_rank": 4,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 8,
+        "score": 89.9892
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 4,
+        "score": 196.0484
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 3,
+        "score": 197.605
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 5,
+        "score": 192.4819
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 5,
+        "score": 185.0974
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 5,
+        "score": 192.8669
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 5,
+        "score": 192.3689
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 4,
+        "score": 186.7043
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 4,
+        "score": 191.5959
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 4,
+        "score": 190.4511
+       }
+      ]
      },
      {
       "id": "02ae95d2-2579-4eea-84a8-9e9c2483a056",
       "slug": "더클라임",
       "name": "더클라임",
       "current_rank": 5,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 11,
+        "score": 143.6966
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 7,
+        "score": 149.6542
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 7,
+        "score": 149.1002
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 7,
+        "score": 143.7467
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 8,
+        "score": 144.4792
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 9,
+        "score": 147.886
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 8,
+        "score": 156.5679
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 7,
+        "score": 171.9502
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 5,
+        "score": 181.1381
+       }
+      ]
      },
      {
       "id": "73162eb6-9909-44ce-a0f3-c3863d3809e4",
       "slug": "골프존",
       "name": "골프존",
       "current_rank": 6,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 3,
+        "score": 118
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 3,
+        "score": 214.5917
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 5,
+        "score": 188.5671
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 6,
+        "score": 187.2306
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 4,
+        "score": 190.2982
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 4,
+        "score": 205.3258
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 4,
+        "score": 201.4236
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 6,
+        "score": 181.6856
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 5,
+        "score": 181.7273
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 6,
+        "score": 175.2573
+       }
+      ]
      },
      {
       "id": "4b5051b5-f5eb-4198-90cf-812cf8bd15a9",
       "slug": "에이블짐",
       "name": "에이블짐",
       "current_rank": 7,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 52,
+        "score": 22.29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 5,
+        "score": 189.7214
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 4,
+        "score": 192.735
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 4,
+        "score": 194.0278
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 6,
+        "score": 164.8863
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 6,
+        "score": 188.9658
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 6,
+        "score": 187.956
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 5,
+        "score": 184.2423
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 6,
+        "score": 177.8042
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 7,
+        "score": 164.1437
+       }
+      ]
      },
      {
       "id": "ab2875be-c5db-4c5d-855e-a7409ff06780",
       "slug": "애니타임-피트니스",
       "name": "애니타임 피트니스",
       "current_rank": 8,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 4,
+        "score": 103.6151
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 10,
+        "score": 144.4213
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 9,
+        "score": 131.9653
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 8,
+        "score": 142.468
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 9,
+        "score": 134.3216
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 9,
+        "score": 131.482
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 8,
+        "score": 150.3106
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 9,
+        "score": 146.7752
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 8,
+        "score": 154.3987
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 8,
+        "score": 161.1527
+       }
+      ]
      },
      {
       "id": "be3b68a5-e16b-489d-9d3c-358b6443633e",
       "slug": "골프존파크",
       "name": "골프존파크",
       "current_rank": 9,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 10,
+        "score": 71
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 13,
+        "score": 112.7116
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 11,
+        "score": 125.8215
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 9,
+        "score": 135.1022
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 8,
+        "score": 142.611
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 7,
+        "score": 160.2998
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 7,
+        "score": 156.7402
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 7,
+        "score": 162.5193
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 9,
+        "score": 152.631
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 9,
+        "score": 151.2093
+       }
+      ]
      },
      {
       "id": "0886a67b-69ed-48b2-b529-766418f36dd9",
       "slug": "바디채널",
       "name": "바디채널",
       "current_rank": 10,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 12,
+        "score": 128.6625
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 12,
+        "score": 105.6623
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 13,
+        "score": 88.034
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 14,
+        "score": 81.7212
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 12,
+        "score": 98.7095
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 13,
+        "score": 91.0443
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 12,
+        "score": 100.2845
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 12,
+        "score": 117.8148
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 10,
+        "score": 138.1681
+       }
+      ]
      },
      {
       "id": "aa3fd5fe-925e-4de9-9860-2a421c0ed333",
       "slug": "커브스",
       "name": "커브스",
       "current_rank": 12,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 9,
+        "score": 153.649
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 10,
+        "score": 128.084
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 10,
+        "score": 134.9337
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 10,
+        "score": 130.0214
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 10,
+        "score": 124.1239
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 10,
+        "score": 125.6134
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 10,
+        "score": 120.8898
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 10,
+        "score": 127.1659
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 12,
+        "score": 125.4377
+       }
+      ]
      },
      {
       "id": "cb1c9c21-1d73-42db-98a2-547e638b3ccc",
       "slug": "gdr",
       "name": "GDR",
       "current_rank": 20,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 1,
+        "score": 129
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 28,
+        "score": 67.0525
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 59,
+        "score": 30.0294
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 31,
+        "score": 51.9052
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 26,
+        "score": 55.086
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 25,
+        "score": 56.2735
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 19,
+        "score": 69.1564
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 28,
+        "score": 57.9833
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 29,
+        "score": 63.1113
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 20,
+        "score": 76.4817
+       }
+      ]
      },
      {
       "id": "aee18e84-45a7-431c-8dd9-8e74b2291be7",
       "slug": "다짐",
       "name": "다짐",
       "current_rank": 28,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 69,
+        "score": 19.6328
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 6,
+        "score": 161.4511
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 8,
+        "score": 140.9874
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 11,
+        "score": 128.6976
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 11,
+        "score": 121.9629
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 11,
+        "score": 117.5577
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 14,
+        "score": 90.2486
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 15,
+        "score": 80.3366
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 17,
+        "score": 81.9879
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 28,
+        "score": 63.2499
+       }
+      ]
      },
      {
       "id": "d20aeef6-3cbc-4013-8b65-694796146475",
       "slug": "플래닛-피트니스",
       "name": "플래닛 피트니스",
       "current_rank": 33,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 6,
+        "score": 95.5722
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 39,
+        "score": 53.4086
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 20,
+        "score": 69.6574
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 21,
+        "score": 63.9442
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 23,
+        "score": 56.8597
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 19,
+        "score": 62.7512
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 31,
+        "score": 50.8033
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 38,
+        "score": 41.7138
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 36,
+        "score": 43.5192
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 33,
+        "score": 52.0323
+       }
+      ]
      },
      {
       "id": "775f21e0-e2d6-4d7d-8a09-e41f151b6464",
       "slug": "gdr-아카데미",
       "name": "GDR 아카데미",
       "current_rank": 80,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 11,
+        "score": 70
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 8,
+        "score": 153.7061
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 13,
+        "score": 103.4245
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 18,
+        "score": 75.0987
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 28,
+        "score": 52.8212
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 28,
+        "score": 51.3033
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 46,
+        "score": 34.4469
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 52,
+        "score": 33.436
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 44,
+        "score": 38.7819
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 80,
+        "score": 24.0018
+       }
+      ]
      },
      {
       "id": "7e280486-5e0a-4cd9-9e91-6a8a57df2b97",
       "slug": "crunch-fitness",
       "name": "Crunch Fitness",
       "current_rank": 524,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 9,
+        "score": 72.5135
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 98,
+        "score": 25.5878
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 87,
+        "score": 20.6478
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 136,
+        "score": 14.9517
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 177,
+        "score": 12.7377
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 145,
+        "score": 14.8862
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 187,
+        "score": 12.3611
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 221,
+        "score": 11.3486
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 212,
+        "score": 10.7073
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 524,
+        "score": 4.7294
+       }
+      ]
      }
     ]
    },
@@ -4913,189 +6669,1381 @@
       "slug": "häagen-dazs",
       "name": "Häagen-Dazs",
       "current_rank": 1,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 2,
+        "score": 67.4115
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 1,
+        "score": 99.3881
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 1,
+        "score": 105.2495
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 1,
+        "score": 110.8293
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 1,
+        "score": 109.7382
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 1,
+        "score": 128.9482
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 2,
+        "score": 116.9277
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 1,
+        "score": 126.3191
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 1,
+        "score": 135.421
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 1,
+        "score": 142.112
+       }
+      ]
      },
      {
       "id": "b3037f99-a497-44c5-8889-ed30afb25789",
       "slug": "라라스윗",
       "name": "라라스윗",
       "current_rank": 2,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 4,
+        "score": 59
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 2,
+        "score": 85.8021
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 2,
+        "score": 91.4657
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 2,
+        "score": 100.8441
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 2,
+        "score": 107.9917
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 2,
+        "score": 121.7912
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 130.0309
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 2,
+        "score": 120.9493
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 2,
+        "score": 117.0921
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 2,
+        "score": 113.4273
+       }
+      ]
      },
      {
       "id": "b36c9bda-53d8-474e-8e24-cf2f15450fca",
       "slug": "벤앤제리스",
       "name": "벤앤제리스",
       "current_rank": 3,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 28,
+        "score": 29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 4,
+        "score": 72.2448
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 3,
+        "score": 65.1995
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 3,
+        "score": 72.5764
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 3,
+        "score": 61.7053
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 3,
+        "score": 68.3964
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 4,
+        "score": 54.0354
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 3,
+        "score": 58.2914
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 3,
+        "score": 65.5713
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 3,
+        "score": 62.9545
+       }
+      ]
      },
      {
       "id": "c5346b10-d595-4f60-b39c-f7a0151577b3",
       "slug": "메로나",
       "name": "메로나",
       "current_rank": 4,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 5,
+        "score": 53.2922
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 6,
+        "score": 58.122
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 4,
+        "score": 53.1172
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 5,
+        "score": 43.8083
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 5,
+        "score": 44.4918
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 5,
+        "score": 46.552
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 6,
+        "score": 46.4999
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 4,
+        "score": 57.1534
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 4,
+        "score": 50.7279
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 4,
+        "score": 45.2818
+       }
+      ]
      },
      {
       "id": "18fae6d6-a201-4ce1-8b8d-3148cd82a2b4",
       "slug": "나뚜루",
       "name": "나뚜루",
       "current_rank": 5,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 40,
+        "score": 23.0587
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 3,
+        "score": 78.934
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 6,
+        "score": 43.1936
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 9,
+        "score": 31.9168
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 8,
+        "score": 37.3565
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 14,
+        "score": 27.9031
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 12,
+        "score": 29.4621
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 8,
+        "score": 38.038
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 7,
+        "score": 37.4338
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 5,
+        "score": 41.7513
+       }
+      ]
      },
      {
       "id": "de7df578-3fcd-44e9-bd28-3c60979ac08a",
       "slug": "돼지바-저당",
       "name": "돼지바 저당",
       "current_rank": 6,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-11-01",
+        "rank": 155,
+        "score": 6.9059
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 55,
+        "score": 12.1975
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 37,
+        "score": 15.4158
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 24,
+        "score": 21.4053
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 19,
+        "score": 24.4576
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 13,
+        "score": 31.1592
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 11,
+        "score": 32.6762
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 6,
+        "score": 39.2899
+       }
+      ]
      },
      {
       "id": "f516daa3-d0b5-4bca-ac9e-24cd2414f8de",
       "slug": "빙그레-투게더",
       "name": "빙그레 투게더",
       "current_rank": 7,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 1,
+        "score": 82.9228
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 5,
+        "score": 58.4329
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 5,
+        "score": 47.3118
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 4,
+        "score": 47.1423
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 4,
+        "score": 50.1713
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 4,
+        "score": 58.3858
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 5,
+        "score": 51.7589
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 5,
+        "score": 50.0907
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 5,
+        "score": 39.5192
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 7,
+        "score": 36.012
+       }
+      ]
      },
      {
       "id": "c4cd7bcc-98e9-48d9-aa38-ca6594491e34",
       "slug": "스키니피그",
       "name": "스키니피그",
       "current_rank": 8,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 47,
+        "score": 22.29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 46,
+        "score": 22.5974
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 7,
+        "score": 41.3073
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 6,
+        "score": 42.7228
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 9,
+        "score": 35.9902
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 9,
+        "score": 34.1786
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 9,
+        "score": 33.949
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 10,
+        "score": 37.426
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 10,
+        "score": 33.0722
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 8,
+        "score": 34.4946
+       }
+      ]
      },
      {
       "id": "72d61d0f-6d8d-4afd-87cd-34f52bdf0b3a",
       "slug": "노브랜드-복순도가-쌀젤라또",
       "name": "노브랜드 × 복순도가 쌀젤라또",
       "current_rank": 9,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-11-01",
+        "rank": 32,
+        "score": 18.1802
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 57,
+        "score": 12.1201
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 92,
+        "score": 9.0901
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 41,
+        "score": 15.0901
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 58,
+        "score": 12
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 28,
+        "score": 20.0239
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 15,
+        "score": 29.1489
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 9,
+        "score": 31.5497
+       }
+      ]
      },
      {
       "id": "662dae26-4d58-45f6-9322-22cf6356c9e7",
       "slug": "빙그레-딥앤로우",
       "name": "빙그레 딥앤로우",
       "current_rank": 10,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 255,
+        "score": 4.3694
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 107,
+        "score": 9.1595
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 118,
+        "score": 7.686
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 59,
+        "score": 11.9674
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 25,
+        "score": 21.0849
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 29,
+        "score": 20.2369
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 20,
+        "score": 25.7743
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 14,
+        "score": 31.04
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 10,
+        "score": 31.4538
+       }
+      ]
      },
      {
       "id": "4ff4b846-df18-4a8c-b06b-b39516b32a75",
       "slug": "빙그레",
       "name": "빙그레",
       "current_rank": 11,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 72,
+        "score": 17.2809
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 64,
+        "score": 12.9027
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 78,
+        "score": 10.369
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 199,
+        "score": 4.3837
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 126,
+        "score": 6.2092
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 28,
+        "score": 20.3977
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 15,
+        "score": 30.0207
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 9,
+        "score": 35.0134
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 11,
+        "score": 30.2634
+       }
+      ]
      },
      {
       "id": "15a63f95-6c8a-41dd-b53e-f4f6089e60a0",
       "slug": "월드콘",
       "name": "월드콘",
       "current_rank": 12,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 6,
+        "score": 52.674
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 17,
+        "score": 29.4963
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 9,
+        "score": 31.7487
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 11,
+        "score": 28.3392
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 16,
+        "score": 26.8783
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 10,
+        "score": 32.1518
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 11,
+        "score": 31.0546
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 12,
+        "score": 31.9592
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 12,
+        "score": 31.8869
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 12,
+        "score": 29.5235
+       }
+      ]
      },
      {
       "id": "d1057b7b-51e4-4705-aaa0-0653f5bd8260",
       "slug": "단백질과자점-프로틴-아이스-그릭요거트",
       "name": "단백질과자점 프로틴 아이스 그릭요거트",
       "current_rank": 13,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 97,
+        "score": 14.2168
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 33,
+        "score": 17.6084
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 59,
+        "score": 11.7389
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 17,
+        "score": 23.9936
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 11,
+        "score": 31.9615
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 8,
+        "score": 36.5836
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 7,
+        "score": 38.6499
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 6,
+        "score": 37.9468
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 13,
+        "score": 28.3047
+       }
+      ]
      },
      {
       "id": "3c641b27-5918-4f6a-8fee-54f319c906d6",
       "slug": "gs25",
       "name": "GS25",
       "current_rank": 19,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 38,
+        "score": 23.9518
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 34,
+        "score": 17.5726
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 27,
+        "score": 19.3639
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 12,
+        "score": 31.7312
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 8,
+        "score": 36.2277
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 10,
+        "score": 33.9132
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 11,
+        "score": 33.512
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 21,
+        "score": 25.3013
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 19,
+        "score": 24.5066
+       }
+      ]
      },
      {
       "id": "a854659c-f3b7-4484-ba0f-03ec60165afe",
       "slug": "엄마는-외계인",
       "name": "엄마는 외계인",
       "current_rank": 20,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 26,
+        "score": 29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 101,
+        "score": 13.8352
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 26,
+        "score": 20.1355
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 10,
+        "score": 30.2329
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 10,
+        "score": 32.2115
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 7,
+        "score": 37.129
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 7,
+        "score": 40.8851
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 9,
+        "score": 37.5886
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 13,
+        "score": 31.1049
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 20,
+        "score": 24.4121
+       }
+      ]
      },
      {
       "id": "40d89c5c-5e4c-4b13-839d-1db9b6fad502",
       "slug": "하겐다즈-마카다미아넛",
       "name": "하겐다즈 마카다미아넛",
       "current_rank": 21,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 89,
+        "score": 14.9807
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 12,
+        "score": 26.9904
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 7,
+        "score": 39.2218
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 7,
+        "score": 38.3441
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 6,
+        "score": 39.935
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 3,
+        "score": 57.0681
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 6,
+        "score": 48.8087
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 8,
+        "score": 36.4938
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 21,
+        "score": 23.9984
+       }
+      ]
      },
      {
       "id": "8cf93140-d875-4802-a5bc-3115fedd81b9",
       "slug": "ben-jerry-s-half-baked",
       "name": "Ben & Jerry’s Half Baked",
       "current_rank": 32,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 25,
+        "score": 29
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 55,
+        "score": 20.9426
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 8,
+        "score": 33.0461
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 8,
+        "score": 33.1129
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 11,
+        "score": 32.1464
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 12,
+        "score": 28.8687
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 26,
+        "score": 21.9898
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 36,
+        "score": 17.7898
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 37,
+        "score": 16.309
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 32,
+        "score": 17.7135
+       }
+      ]
      },
      {
       "id": "535387dc-abc9-48d8-b54e-cf164a51d23e",
       "slug": "배스킨라빈스",
       "name": "배스킨라빈스",
       "current_rank": 36,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 3,
+        "score": 59
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 20,
+        "score": 27.7556
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 56,
+        "score": 13.8778
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 62,
+        "score": 11.1245
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 30,
+        "score": 19.5933
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 32,
+        "score": 18.6276
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 18,
+        "score": 24.5149
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 17,
+        "score": 28.6596
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 22,
+        "score": 24.6596
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 36,
+        "score": 16.8409
+       }
+      ]
      },
      {
       "id": "3140651d-0894-460e-85d4-e08ac09f6bab",
       "slug": "붕어싸만코",
       "name": "붕어싸만코",
       "current_rank": 40,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 9,
+        "score": 34.6703
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 51,
+        "score": 21.0264
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 30,
+        "score": 18.694
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 32,
+        "score": 17.7108
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 139,
+        "score": 6.4747
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 180,
+        "score": 4.6668
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 181,
+        "score": 4.6319
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 60,
+        "score": 12.4058
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 85,
+        "score": 9.8174
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 40,
+        "score": 15.7916
+       }
+      ]
      },
      {
       "id": "edda5276-92fc-4801-ad60-76f0cab9998e",
       "slug": "ben-jerry-s-chocolate-chip-cookie-dough-2",
       "name": "Ben & Jerry's Chocolate Chip Cookie Dough",
       "current_rank": 50,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 9,
+        "score": 38.2423
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 28,
+        "score": 19.1212
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 18,
+        "score": 23.2627
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 14,
+        "score": 27.541
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 29,
+        "score": 19.7445
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 23,
+        "score": 22.959
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 45,
+        "score": 15.3888
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 44,
+        "score": 15.5469
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 50,
+        "score": 13.3017
+       }
+      ]
      },
      {
       "id": "e5fbe950-d30e-492a-8c45-9d6dcdc560fc",
       "slug": "마이노멀-저당-아이스크림",
       "name": "마이노멀 저당 아이스크림",
       "current_rank": 54,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 10,
+        "score": 38.1272
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 16,
+        "score": 24.3387
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 14,
+        "score": 25.2068
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 25,
+        "score": 21.4359
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 27,
+        "score": 20.8066
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 46,
+        "score": 15.8874
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 93,
+        "score": 9.4613
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 52,
+        "score": 13.6747
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 54,
+        "score": 12.6972
+       }
+      ]
      },
      {
       "id": "0b2b50bc-b848-424d-88d0-472cb2c568fd",
       "slug": "ben-jerry-s-vanilla-ice-cream",
       "name": "Ben & Jerry's Vanilla Ice Cream",
       "current_rank": 84,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 7,
+        "score": 40.9181
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 10,
+        "score": 30.9591
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 12,
+        "score": 27.0929
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 18,
+        "score": 23.5966
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 33,
+        "score": 18.6171
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 52,
+        "score": 13.3671
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 94,
+        "score": 9.3391
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 64,
+        "score": 11.5
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 84,
+        "score": 9.6427
+       }
+      ]
      },
      {
       "id": "bc67fb6c-daa2-4812-85f4-886abab3ca2c",
       "slug": "라라스윗-저당-멜론바",
       "name": "라라스윗 저당 멜론바",
       "current_rank": 109,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 8,
+        "score": 41
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 64,
+        "score": 18.3953
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 48,
+        "score": 15.5573
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 63,
+        "score": 11.0485
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 104,
+        "score": 8.2863
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 205,
+        "score": 4.094
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 225,
+        "score": 3.5629
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 178,
+        "score": 5.0453
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 171,
+        "score": 5.0453
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 109,
+        "score": 8.261
+       }
+      ]
      },
      {
       "id": "e1d7db41-028d-425b-a63d-5278a28472e6",
       "slug": "halo-top-2",
       "name": "Halo Top",
       "current_rank": 131,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 18,
+        "score": 27.9927
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 18,
+        "score": 23.9516
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 21,
+        "score": 21.8756
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 6,
+        "score": 39.6407
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 18,
+        "score": 25.1624
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 21,
+        "score": 23.7926
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 30,
+        "score": 19.9153
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 95,
+        "score": 8.8204
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 131,
+        "score": 6.8204
+       }
+      ]
      },
      {
       "id": "efbb918a-7164-4a80-831f-4b6934addaeb",
       "slug": "나이스케키-nicekekki",
       "name": "나이스케키 (Nicekekki)",
       "current_rank": null,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 8,
+        "score": 38.7528
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 246,
+        "score": 4.5
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 326,
+        "score": 3
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 359,
+        "score": 2.25
+       }
+      ]
      },
      {
       "id": "1db87e2d-e034-4921-a4d7-77418d8120a9",
       "slug": "롯데웰푸드-제로-칼로리-라인",
       "name": "롯데웰푸드 제로 칼로리 라인",
       "current_rank": null,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 7,
+        "score": 42.6914
+       }
+      ]
      },
      {
       "id": "5c6c156f-350d-426a-85de-5e784a8a2657",
       "slug": "빙그레-딥앤로우-쫀득초코바",
       "name": "빙그레 딥앤로우 쫀득초코바",
       "current_rank": null,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 10,
+        "score": 31.5135
+       }
+      ]
      }
     ]
    },
@@ -7115,168 +10063,1242 @@
       "slug": "스타벅스",
       "name": "스타벅스",
       "current_rank": 1,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 20,
+        "score": 17.6578
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 8,
+        "score": 48.1771
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 4,
+        "score": 46.7746
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 5,
+        "score": 44.2767
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 2,
+        "score": 62.5949
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 3,
+        "score": 52.1073
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 2,
+        "score": 69.817
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 1,
+        "score": 84.1491
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 1,
+        "score": 87.825
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 1,
+        "score": 95.393
+       }
+      ]
      },
      {
       "id": "49c3f6e1-d09f-4886-b1fa-b3a876f1962a",
       "slug": "모모스커피",
       "name": "모모스커피",
       "current_rank": 2,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 9,
+        "score": 36.2034
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 1,
+        "score": 143.8608
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 1,
+        "score": 101.0704
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 1,
+        "score": 83.0244
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 1,
+        "score": 75.3916
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 1,
+        "score": 73.4275
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 1,
+        "score": 72.3007
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 2,
+        "score": 79.5994
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 2,
+        "score": 82.9312
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 2,
+        "score": 79.9574
+       }
+      ]
      },
      {
       "id": "7670f0b1-24a9-4863-8d9c-f62c06471549",
       "slug": "프릳츠",
       "name": "프릳츠",
       "current_rank": 3,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 6,
+        "score": 46.0692
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 3,
+        "score": 80.2735
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 3,
+        "score": 57.6485
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 3,
+        "score": 56.8688
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 6,
+        "score": 40.155
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 8,
+        "score": 39.8354
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 6,
+        "score": 51.6163
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 4,
+        "score": 58.8683
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 4,
+        "score": 53.1263
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 3,
+        "score": 53.0255
+       }
+      ]
      },
      {
       "id": "a176e399-6680-49aa-a3a1-7eb2b7d86e52",
       "slug": "테라로사",
       "name": "테라로사",
       "current_rank": 4,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 5,
+        "score": 50.7523
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 2,
+        "score": 89.2073
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 2,
+        "score": 65.7967
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 2,
+        "score": 70.2801
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 3,
+        "score": 62.2204
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 2,
+        "score": 59.1749
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 3,
+        "score": 69.2775
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 3,
+        "score": 70.6292
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 3,
+        "score": 62.4694
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 4,
+        "score": 52.4937
+       }
+      ]
      },
      {
       "id": "4614f97a-397a-413d-9806-4eac052dd3bd",
       "slug": "블루보틀",
       "name": "블루보틀",
       "current_rank": 5,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 2,
+        "score": 71.1767
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 19,
+        "score": 31.7187
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 11,
+        "score": 32.146
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 6,
+        "score": 40.2013
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 5,
+        "score": 44.8586
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 4,
+        "score": 48.669
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 7,
+        "score": 51.1958
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 7,
+        "score": 49.4384
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 5,
+        "score": 51.9035
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 5,
+        "score": 47.8834
+       }
+      ]
      },
      {
       "id": "b557293f-367b-434c-88a3-cf06f963bd3d",
       "slug": "메가커피",
       "name": "메가커피",
       "current_rank": 6,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 43,
+        "score": 22.0567
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 9,
+        "score": 36.5757
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 7,
+        "score": 36.249
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 10,
+        "score": 36.0522
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 10,
+        "score": 31.6076
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 13,
+        "score": 32.9781
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 13,
+        "score": 34.2812
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 11,
+        "score": 40.9588
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 6,
+        "score": 47.6112
+       }
+      ]
      },
      {
       "id": "2c441e63-29f9-4098-ad0e-30a228c02e07",
       "slug": "컴포즈커피",
       "name": "컴포즈커피",
       "current_rank": 7,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 51,
+        "score": 19.744
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 25,
+        "score": 20.1187
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 22,
+        "score": 23.231
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 14,
+        "score": 27.974
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 12,
+        "score": 27.9017
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 9,
+        "score": 37.7866
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 10,
+        "score": 39.4695
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 9,
+        "score": 44.1109
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 7,
+        "score": 44.4018
+       }
+      ]
      },
      {
       "id": "95b567ab-34d1-4b2f-b2a5-2f2cd18cb6da",
       "slug": "brazil-cerrado-coffee-bean",
       "name": "Brazil Cerrado coffee bean",
       "current_rank": 8,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 9,
+        "score": 41.1262
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 22,
+        "score": 22.0631
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 20,
+        "score": 23.5658
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 12,
+        "score": 29.5765
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 39,
+        "score": 15.5449
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 16,
+        "score": 28.5176
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 11,
+        "score": 39.406
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 14,
+        "score": 35.4056
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 8,
+        "score": 43.8718
+       }
+      ]
      },
      {
       "id": "bb9c7389-9e93-49a4-b96a-eb55ef57467c",
       "slug": "아르페지오",
       "name": "아르페지오",
       "current_rank": 9,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 6,
+        "score": 50.3804
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 20,
+        "score": 25.1902
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 17,
+        "score": 26.5869
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 9,
+        "score": 37.0341
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 6,
+        "score": 45.9776
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 4,
+        "score": 56.1576
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 5,
+        "score": 55.3362
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 7,
+        "score": 45.5883
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 9,
+        "score": 41.3091
+       }
+      ]
      },
      {
       "id": "f2b34170-f75c-4921-8d0a-320bf7d81f71",
       "slug": "illy-coffee-brand",
       "name": "illy",
       "current_rank": 10,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 17,
+        "score": 32.624
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 24,
+        "score": 21.3222
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 33,
+        "score": 17.2851
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 4,
+        "score": 46.2421
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 7,
+        "score": 41.4743
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 5,
+        "score": 55.3146
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 6,
+        "score": 51.9006
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 6,
+        "score": 45.6229
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 10,
+        "score": 39.5562
+       }
+      ]
      },
      {
       "id": "6636af1b-6b17-4381-8a90-6824e01978b3",
       "slug": "네스프레소-볼루토",
       "name": "네스프레소 볼루토",
       "current_rank": 12,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 10,
+        "score": 40.6921
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 6,
+        "score": 45.445
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 9,
+        "score": 35.0858
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 7,
+        "score": 40.1519
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 5,
+        "score": 47.624
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 8,
+        "score": 46.0721
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 8,
+        "score": 48.1657
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 10,
+        "score": 44.1037
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 12,
+        "score": 38.285
+       }
+      ]
      },
      {
       "id": "7f4b58ab-d1b0-45bf-ba2b-b446546ce442",
       "slug": "브라질",
       "name": "브라질",
       "current_rank": 14,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-11-01",
+        "rank": 66,
+        "score": 11.4775
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 104,
+        "score": 7.6517
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 65,
+        "score": 10.2388
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 16,
+        "score": 24.9302
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 11,
+        "score": 33.9414
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 9,
+        "score": 39.5
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 8,
+        "score": 45.25
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 14,
+        "score": 34.25
+       }
+      ]
      },
      {
       "id": "485d9aaa-266c-4347-9aad-e96075548ba7",
       "slug": "nespresso-2",
       "name": "Nespresso",
       "current_rank": 17,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 3,
+        "score": 60.1907
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 30,
+        "score": 27.1136
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 21,
+        "score": 23.0056
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 31,
+        "score": 17.7865
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 48,
+        "score": 13.1319
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 45,
+        "score": 14.0706
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 10,
+        "score": 35.1051
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 12,
+        "score": 35.4471
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 17,
+        "score": 32.887
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 17,
+        "score": 30.7598
+       }
+      ]
      },
      {
       "id": "3143ea8b-dda9-4f50-9727-af6cacf64201",
       "slug": "맥심-모카골드-마일드",
       "name": "맥심 모카골드 마일드",
       "current_rank": 19,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 14,
+        "score": 34.1549
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 10,
+        "score": 34.1549
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 14,
+        "score": 30.7699
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 19,
+        "score": 24
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 19,
+        "score": 22.062
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 23,
+        "score": 22.062
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 20,
+        "score": 24.9406
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 20,
+        "score": 27.1883
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 19,
+        "score": 27.1883
+       }
+      ]
      },
      {
       "id": "025a2ae6-b65b-43ae-bad3-6392c27ff91f",
       "slug": "바리스타룰스-에스프레소라떼",
       "name": "바리스타룰스 에스프레소라떼",
       "current_rank": 26,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 20,
+        "score": 31.0448
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 8,
+        "score": 41.4907
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 8,
+        "score": 35.6605
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 20,
+        "score": 22.9954
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 22,
+        "score": 21.2342
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 38,
+        "score": 17.6418
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 49,
+        "score": 14.4811
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 31,
+        "score": 20.7311
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 26,
+        "score": 22.0554
+       }
+      ]
      },
      {
       "id": "3df1ef5c-1ed0-4b81-a902-40be486db65d",
       "slug": "카누-마일드-로스트-아메리카노",
       "name": "카누 마일드 로스트 아메리카노",
       "current_rank": 27,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 11,
+        "score": 40.3474
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 14,
+        "score": 29.7255
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 13,
+        "score": 30.9214
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 8,
+        "score": 37.3812
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 9,
+        "score": 36.9282
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 14,
+        "score": 30.9772
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 18,
+        "score": 25.6361
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 16,
+        "score": 33.5272
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 27,
+        "score": 21.6283
+       }
+      ]
      },
      {
       "id": "9ff63e78-3b2f-482a-bb27-38d8311f530a",
       "slug": "커피리브레",
       "name": "커피리브레",
       "current_rank": 39,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 10,
+        "score": 31.1486
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 5,
+        "score": 72.7864
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 12,
+        "score": 30.9696
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 11,
+        "score": 31.33
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 17,
+        "score": 24.9294
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 27,
+        "score": 19.6578
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 29,
+        "score": 19.8326
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 36,
+        "score": 17.4604
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 54,
+        "score": 12.2161
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 39,
+        "score": 17.6449
+       }
+      ]
      },
      {
       "id": "34368757-b0a5-4798-9532-5e1e2ba74fd9",
       "slug": "lavazza",
       "name": "Lavazza",
       "current_rank": 53,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 8,
+        "score": 38.1109
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 50,
+        "score": 20.0361
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 77,
+        "score": 10.1506
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 71,
+        "score": 9.7671
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 23,
+        "score": 21.4863
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 35,
+        "score": 16.9044
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 41,
+        "score": 17.092
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 40,
+        "score": 16.4592
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 55,
+        "score": 12.1425
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 53,
+        "score": 12.8502
+       }
+      ]
      },
      {
       "id": "6402a637-5e09-49b3-9946-50c85d1e19c6",
       "slug": "네스프레소-아르페지오",
       "name": "네스프레소 아르페지오",
       "current_rank": 60,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 65,
+        "score": 17.4903
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 5,
+        "score": 45.8381
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 4,
+        "score": 45.0555
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 18,
+        "score": 24.6768
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 20,
+        "score": 21.9191
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 104,
+        "score": 7.1226
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 66,
+        "score": 10.8544
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 60,
+        "score": 10.8544
+       }
+      ]
      },
      {
       "id": "7c88b878-1b55-4314-a6a9-4d11961b316b",
       "slug": "stumptown-2",
       "name": "Stumptown",
       "current_rank": 62,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 4,
+        "score": 53.8035
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 27,
+        "score": 28.4667
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 31,
+        "score": 18.4512
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 26,
+        "score": 19.7173
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 25,
+        "score": 21.2328
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 28,
+        "score": 19.6553
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 33,
+        "score": 19.0792
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 30,
+        "score": 19.7367
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 41,
+        "score": 16.6088
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 62,
+        "score": 10.6851
+       }
+      ]
      },
      {
       "id": "3d994d75-c97b-446a-b980-0731cacdc35f",
       "slug": "카누",
       "name": "카누",
       "current_rank": 65,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 28,
+        "score": 14.6959
+       },
+       {
+        "week_start": "2026-10-25",
+        "rank": 7,
+        "score": 48.4841
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 7,
+        "score": 42.9168
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 10,
+        "score": 32.0402
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 11,
+        "score": 30.2133
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 14,
+        "score": 25.5649
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 27,
+        "score": 20.4652
+       },
+       {
+        "week_start": "2026-12-06",
+        "rank": 32,
+        "score": 19.6392
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 49,
+        "score": 13.6894
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 65,
+        "score": 10.12
+       }
+      ]
      },
      {
       "id": "e1efa1bc-51ff-4b1c-8730-a6203774b76a",
       "slug": "나무사이로",
       "name": "나무사이로",
       "current_rank": 216,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-25",
+        "rank": 4,
+        "score": 79.5273
+       },
+       {
+        "week_start": "2026-11-01",
+        "rank": 48,
+        "score": 14.5065
+       },
+       {
+        "week_start": "2026-11-08",
+        "rank": 29,
+        "score": 18.7986
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 93,
+        "score": 7.7179
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 130,
+        "score": 5.7227
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 126,
+        "score": 5.7227
+       },
+       {
+        "week_start": "2026-12-13",
+        "rank": 224,
+        "score": 3.2337
+       },
+       {
+        "week_start": "2026-12-20",
+        "rank": 216,
+        "score": 3.2337
+       }
+      ]
      },
      {
       "id": "7f6cb250-3a87-4fb5-bac9-00cfcb73c4df",
       "slug": "counter-culture-2",
       "name": "Counter Culture",
       "current_rank": null,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 7,
+        "score": 41
+       }
+      ]
      },
      {
       "id": "1b52cd6e-2453-47e3-8fed-6979ae1b8717",
       "slug": "일리",
       "name": "일리",
       "current_rank": null,
-      "points": []
+      "points": [
+       {
+        "week_start": "2026-10-18",
+        "rank": 1,
+        "score": 75.5462
+       },
+       {
+        "week_start": "2026-11-15",
+        "rank": 657,
+        "score": 0.3548
+       },
+       {
+        "week_start": "2026-11-22",
+        "rank": 652,
+        "score": 0.3548
+       },
+       {
+        "week_start": "2026-11-29",
+        "rank": 652,
+        "score": 0.3548
+       }
+      ]
      }
     ]
    },
@@ -18109,7 +22131,7 @@
     "methodology_version": "7.2",
     "week_start": "2026-12-20",
     "measured_at": null,
-    "generated_at": "2026-12-22T03:28:08.206Z"
+    "generated_at": "2026-12-22T03:36:51.635Z"
    },
    "entity": {
     "id": "0dcec988-af33-4d25-aca3-f1f2023c14c5",
@@ -20870,7 +24892,7 @@
     "methodology_version": "7.2",
     "week_start": "2026-12-20",
     "measured_at": null,
-    "generated_at": "2026-12-22T02:56:11.713Z"
+    "generated_at": "2026-12-22T03:28:09.756Z"
    },
    "entity": {
     "id": "7670f0b1-24a9-4863-8d9c-f62c06471549",
