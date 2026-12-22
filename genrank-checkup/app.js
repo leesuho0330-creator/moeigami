@@ -4,7 +4,7 @@
 import {
   buildReport, listEntities, searchEntitiesLocal, compareReports, deltaText, weekLabel, weekLabelFull,
   fmtDate, toPct, computeScore, gradeOf, SOURCE_LABEL, GENRANK_WEB, genrankQuestionUrl,
-} from './core.mjs?v=20261222b';
+} from './core.mjs?v=20261222c';
 
 const state = { snap: null, live: false, liveChecked: false, entities: [], searchSeq: 0 };
 
@@ -16,6 +16,7 @@ function esc(s) {
 }
 function pctText(v) { return v === null || v === undefined || Number.isNaN(Number(v)) ? '—' : `${Math.round(Number(v))}%`; }
 function nText(v) { return v === null || v === undefined ? '—' : Number(v).toLocaleString('ko-KR'); }
+function prettyUrl(u) { const s = String(u || '').replace(/^https?:\/\//, ''); try { return decodeURI(s).slice(0, 56); } catch (e) { return s.slice(0, 56); } }
 function deltaSpan(delta) {
   if (delta === null || delta === undefined) return '<span class="tag-pill">신규</span>';
   if (delta > 0) return `<span class="up">▲${delta}</span>`;
@@ -313,7 +314,7 @@ function sourceDomains(sources) {
   return `${totalByType.length ? `<div class="chips" style="margin-top:0;margin-bottom:10px">${totalByType.map((t) => `<span class="tag-pill">${esc(t.type)} ${t.n}회</span>`).join('')}</div>` : ''}
   <div class="src-domains">${ds.slice(0, 8).map((d) => `<div class="src-item">
     <div class="d"><span>${esc(d.domain)}</span><span class="muted">${nText(d.responses)}회</span></div>
-    <div class="t">${esc(typeLabels[d.type] || d.type || '')} · 질문 ${nText(d.questions)}개${d.models ? ` · AI ${nText(d.models)}곳` : ''}${d.urls?.length ? `<br><span class="dim">예: ${esc(String(d.urls[0].url || '').replace(/^https?:\/\//, '').slice(0, 56))}</span>` : ''}</div>
+    <div class="t">${esc(typeLabels[d.type] || d.type || '')} · 질문 ${nText(d.questions)}개${d.models ? ` · AI ${nText(d.models)}곳` : ''}${d.urls?.length ? `<br><span class="dim">예: ${esc(prettyUrl(d.urls[0].url))}</span>` : ''}</div>
   </div>`).join('')}</div>`;
 }
 
