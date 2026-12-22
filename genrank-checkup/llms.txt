@@ -38,3 +38,9 @@
 - 노출 지수(0~100)와 처방전 문구는 이 도구가 공개 산식·규칙으로 계산한 값이며 GenRank.com 공식 점수가 아닙니다.
 - 스냅샷은 카테고리 4개·브랜드 12곳만 수록합니다(요청 한도 보호).
 - GenRank.com과 별개의 비공식 출품작입니다.
+
+## 고유 주소 (정적 페이지)
+- 브랜드 진단서: https://leesuho0330-creator.github.io/moeigami/genrank-checkup/brand/{slug}/
+- 카테고리: https://leesuho0330-creator.github.io/moeigami/genrank-checkup/category/{key}/
+- sitemap: https://leesuho0330-creator.github.io/moeigami/genrank-checkup/sitemap.xml
+- 시연 영상: https://leesuho0330-creator.github.io/moeigami/genrank-checkup/demo.html
