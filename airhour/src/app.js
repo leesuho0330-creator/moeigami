@@ -223,7 +223,14 @@ async function handleSubmit(e) {
 
   try {
     let transport = null;
-    if (input.offline) transport = createFixtureTransport(await loadFixtures());
+    let offlineNow;
+    if (input.offline) {
+      const fx = await loadFixtures();
+      transport = createFixtureTransport(fx);
+      // The snapshot is one moment in time: run the offline demo "as of" its capture,
+      // so the 24/48 h horizon still lands inside the captured hours on any later day.
+      if (fx && fx.capturedAt) offlineNow = () => Date.parse(fx.capturedAt);
+    }
     const http = createHttpClient({
       transport,
       cache,
@@ -238,7 +245,7 @@ async function handleSubmit(e) {
       model: settings.model,
       apiKey: settings.apiKey
     });
-    const orchestrator = createOrchestrator({ http, llm, memory, emit: onRunEvent });
+    const orchestrator = createOrchestrator({ http, llm, memory, emit: onRunEvent, now: offlineNow });
     const run = await orchestrator.run(input);
     run.offline = input.offline;
     lastRun = run;
