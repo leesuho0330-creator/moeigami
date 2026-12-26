@@ -53,6 +53,7 @@ Each node is a **span** (`id`, `status`, `durationMs`, `attempts`, `cacheHit`, `
 | `completed` | Every span ok, full model, narrative passed verification without fallback |
 | `degraded` | Something was lost but the product still answered: air-quality outage → weather-only, LLM failure/bad JSON/failed verification → template, flaky network retried |
 | `failed` | A critical agent failed (invalid location, place not found, malformed forecast, no window) |
+| `pair` | Go & Return result — `null` when off, `{available:false}` when no pair fits within `returnWithin` h |
 
 ## 2. Agent contracts
 
@@ -64,8 +65,9 @@ Each node is a **span** (`id`, `status`, `durationMs`, `attempts`, `cacheHit`, `
 | **AirQuality** | `geo` | 72 hourly rows × PM2.5, PM10, O₃, NO₂, SO₂, CO, UV, US AQI, EU AQI | **degradable** → weather-only mode |
 | **Analyst** | request + both series | scored timeline (every hour), top-3 non-overlapping windows, fact sheet | fatal (`NO_WINDOW`, `HORIZON_NOT_COVERED`) |
 | **Critic** | all of the above | checks + warnings + `confidence ∈ {high, medium, low}` | non-fatal |
+| **Round-trip planner** (Go & Return, added 2026-12-26) | request (`returnWithin`, `gapMin`, `durationMin`, `daylightOnly`) + scored timeline | `pair: {withinHours, gapMin, out, back, combined, awayMin, alternatives[]}` or `{available:false}`; spans only when `returnWithin > 0` | non-fatal → `facts.pair` |
 | **Narrative** | fact sheet + language + LLM config | `{summary, tips[], caution}` + provider metadata + fallback reason | never fatal (template fallback) |
-| **Verifier** | narrative + fact sheet | `{ok, claims[], violations[], banned[], schemaErrors[]}`; replaces failing drafts with the template | fatal only if the template itself fails (cannot happen; tests) |
+| **Verifier** | narrative + fact sheet (incl. `pair.out.score`, `pair.back.score`, `pair.combined`) | `{ok, claims[], violations[], banned[], schemaErrors[]}`; replaces failing drafts with the template | fatal only if the template itself fails (cannot happen; tests) |
 | **Memory** | request, geo, analysis, final | profile + history entry in `localStorage` | non-fatal |
 
 ### Fact sheet
@@ -168,7 +170,7 @@ src/
     fixtures.js           offline transport replaying the captured Open-Meteo snapshot
   agents/
     data.js               Geocoder, Forecast, AirQuality agents + endpoints
-    reasoning.js          Analyst, Critic agents
+    reasoning.js          Analyst, Critic, Round-trip planner agents
     language.js           Narrative, Verifier agents + template narrative + grounding
     memory.js             localStorage memory agent
     orchestrator.js       DAG runtime, spans, events, state machine

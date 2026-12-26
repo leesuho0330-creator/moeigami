@@ -26,6 +26,9 @@ import { scoreHour, koreanGrade, POLLUTANTS } from "../src/core/scoring.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const offline = process.env.AIRHOUR_OFFLINE === "1";
+// AIRHOUR_NOW pins the clock (ISO string) so tests / replays of the bundled
+// snapshot get the same "now" as the day it was captured.
+const nowFn = process.env.AIRHOUR_NOW ? () => Date.parse(process.env.AIRHOUR_NOW) : () => Date.now();
 let transport = null;
 if (offline) {
   const fixtures = JSON.parse(fs.readFileSync(path.join(here, "../src/data/fixtures.json"), "utf8"));
@@ -53,6 +56,8 @@ const TOOLS = [
         sensitivity: { type: "string", enum: ["general", "senior", "child", "respiratory"], default: "general" },
         horizonHours: { type: "number", enum: [24, 48], default: 24 },
         daylightOnly: { type: "boolean", default: false },
+        returnWithin: { type: "number", minimum: 0, maximum: 48, default: 0, description: "Go & Return: be home again within this many hours of now (0 = off)" },
+        gapMin: { type: "number", minimum: 0, maximum: 480, default: 30, description: "Minimum minutes spent at the destination between the outbound and return legs" },
         language: { type: "string", enum: ["en", "ko"], default: "en" }
       },
       required: ["location"]
@@ -99,11 +104,12 @@ const text = (obj) => ({ content: [{ type: "text", text: typeof obj === "string"
 async function callTool(name, args = {}) {
   if (name === "plan_outdoor_window") {
     if (!args.location) throw new Error("location is required");
-    const orch = createOrchestrator({ http, llm: { provider: "template" }, memory: null });
+    const orch = createOrchestrator({ http, llm: { provider: "template" }, memory: null, now: nowFn });
     const run = await orch.run({
       location: args.location, activity: args.activity || "walk", durationMin: args.durationMin || 60,
       sensitivity: args.sensitivity || "general", horizonHours: args.horizonHours || 24,
-      daylightOnly: Boolean(args.daylightOnly), language: args.language || "en"
+      daylightOnly: Boolean(args.daylightOnly), returnWithin: args.returnWithin || 0, gapMin: args.gapMin || 30,
+      language: args.language || "en"
     });
     if (run.state === "failed") return { isError: true, ...text({ error: run.error, spans: run.spans.map((s) => ({ name: s.name, status: s.status, error: s.error })) }) };
     return text({
@@ -137,7 +143,7 @@ async function callTool(name, args = {}) {
     const geo = geoOut.result;
     const fOut = await forecastAgent(geo, { http });
     const aOut = await airQualityAgent(geo, { http });
-    const nowMs = Date.now();
+    const nowMs = nowFn();
     const fRow = fOut.result.rows.find((r) => r.epochMs >= nowMs) || fOut.result.rows[0];
     const aRow = aOut.result.rows.find((r) => r.time === fRow.time) || { a: null };
     const scored = scoreHour({ ...fRow, a: aRow.a }, { activity: args.activity || "walk", sensitivity: args.sensitivity || "general" });
@@ -152,8 +158,8 @@ async function callTool(name, args = {}) {
   if (name === "score_conditions") {
     const a = args || {};
     const row = {
-      time: new Date().toISOString().slice(0, 13) + ":00",
-      epochMs: Date.now(),
+      time: new Date(nowFn()).toISOString().slice(0, 13) + ":00",
+      epochMs: nowFn(),
       w: {
         temp: a.temperature_c ?? null, apparent: a.apparent_c ?? a.temperature_c ?? null,
         precipProb: a.precip_prob ?? 0, wind: a.wind_kmh ?? null, gust: a.gust_kmh ?? null,

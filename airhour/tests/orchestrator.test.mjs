@@ -11,6 +11,10 @@ import { createMemory } from "../src/agents/memory.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixtures = JSON.parse(fs.readFileSync(path.join(here, "../src/data/fixtures.json"), "utf8"));
+// The snapshot starts 2026-12-19T00:00 KST. Pin the clock to 01:00 KST that day so
+// the 24/48 h horizon still lands inside the captured hours, whenever CI runs.
+const FIXED_NOW = Date.parse("2026-12-18T16:00:00Z");
+const clock = () => FIXED_NOW;
 
 function makeHttp(transport) {
   return createHttpClient({
@@ -50,6 +54,7 @@ test("full pipeline completes with fixtures and template narrative", async () =>
     http: makeHttp(),
     llm: { provider: "template" },
     memory: createMemory(fakeStorage()),
+    now: clock,
     emit: (e) => events.push(e)
   });
   const run = await orch.run({ location: "Seoul", activity: "run", durationMin: 60, sensitivity: "general", horizonHours: 24, language: "en" });
@@ -73,7 +78,7 @@ test("full pipeline completes with fixtures and template narrative", async () =>
 
 test("the second identical run is served from cache", async () => {
   const http = makeHttp();
-  const orch = createOrchestrator({ http, llm: { provider: "template" }, memory: createMemory(null) });
+  const orch = createOrchestrator({ http, llm: { provider: "template" }, memory: createMemory(null), now: clock });
   await orch.run({ location: "Seoul", activity: "walk", durationMin: 30, sensitivity: "general", horizonHours: 24 });
   const second = await orch.run({ location: "Seoul", activity: "walk", durationMin: 30, sensitivity: "general", horizonHours: 24 });
   assert.equal(second.spans.find((s) => s.name === "forecast").cacheHit, true);
@@ -86,7 +91,7 @@ test("unknown place fails fast with PLACE_NOT_FOUND", async () => {
     if (url.includes("geocoding-api")) return { results: [] };
     throw new Error("should not be called");
   };
-  const orch = createOrchestrator({ http: makeHttp(transport), llm: { provider: "template" }, memory: createMemory(null) });
+  const orch = createOrchestrator({ http: makeHttp(transport), llm: { provider: "template" }, memory: createMemory(null), now: clock });
   const run = await orch.run({ location: "Atlantis", activity: "walk", durationMin: 60 });
   assert.equal(run.state, "failed");
   assert.equal(run.error.code, "PLACE_NOT_FOUND");
@@ -100,7 +105,7 @@ test("air quality failure degrades to weather-only mode instead of failing the r
     if (url.includes("air-quality-api")) throw new Error("blocked by test");
     return fixture(url);
   };
-  const orch = createOrchestrator({ http: makeHttp(transport), llm: { provider: "template" }, memory: createMemory(null) });
+  const orch = createOrchestrator({ http: makeHttp(transport), llm: { provider: "template" }, memory: createMemory(null), now: clock });
   const run = await orch.run({ location: "Seoul", activity: "walk", durationMin: 60 });
   assert.equal(run.state, "degraded");
   assert.equal(run.spans.find((s) => s.name === "airQuality").status, "failed");
@@ -119,7 +124,7 @@ test("an LLM that fabricates numbers is caught by the verifier and replaced", as
       model: "bad-model", usage: null, latencyMs: 10
     })
   };
-  const orch = createOrchestrator({ http: makeHttp(), llm, memory: createMemory(null) });
+  const orch = createOrchestrator({ http: makeHttp(), llm, memory: createMemory(null), now: clock });
   const run = await orch.run({ location: "Seoul", activity: "run", durationMin: 60 });
   assert.equal(run.state, "degraded");
   assert.equal(run.verification.usedFallback, true);
@@ -147,7 +152,7 @@ test("a grounded LLM narrative is kept and marked as the provider", async () => 
       };
     }
   };
-  const orch = createOrchestrator({ http: makeHttp(), llm, memory: createMemory(null) });
+  const orch = createOrchestrator({ http: makeHttp(), llm, memory: createMemory(null), now: clock });
   const run = await orch.run({ location: "Seoul", activity: "run", durationMin: 60, language: "en" });
   assert.equal(run.state, "completed");
   assert.equal(run.verification.usedFallback, false);
@@ -160,7 +165,7 @@ test("a grounded LLM narrative is kept and marked as the provider", async () => 
 test("memory persists profile and caps history at 20 entries", async () => {
   const storage = fakeStorage();
   const memory = createMemory(storage);
-  const orch = createOrchestrator({ http: makeHttp(), llm: { provider: "template" }, memory });
+  const orch = createOrchestrator({ http: makeHttp(), llm: { provider: "template" }, memory, now: clock });
   const run = await orch.run({ location: "Seoul", activity: "cycle", durationMin: 45, sensitivity: "child", horizonHours: 24 });
   assert.equal(run.memory.saved, true);
   const loaded = memory.load();
@@ -177,14 +182,14 @@ test("memory persists profile and caps history at 20 entries", async () => {
 });
 
 test("Korean language produces a Korean template narrative", async () => {
-  const orch = createOrchestrator({ http: makeHttp(), llm: { provider: "template" }, memory: createMemory(null) });
+  const orch = createOrchestrator({ http: makeHttp(), llm: { provider: "template" }, memory: createMemory(null), now: clock });
   const run = await orch.run({ location: "Seoul", activity: "walk", durationMin: 60, sensitivity: "senior", language: "ko" });
   assert.match(run.verification.narrative.summary, /가장 좋은 시간대/);
   assert.equal(run.verification.ok, true);
 });
 
 test("daylight-only produces windows inside sunrise–sunset", async () => {
-  const orch = createOrchestrator({ http: makeHttp(), llm: { provider: "template" }, memory: createMemory(null) });
+  const orch = createOrchestrator({ http: makeHttp(), llm: { provider: "template" }, memory: createMemory(null), now: clock });
   const run = await orch.run({ location: "Seoul", activity: "walk", durationMin: 60, daylightOnly: true, horizonHours: 24 });
   assert.equal(run.state, "completed");
   for (const w of run.facts.windows) {

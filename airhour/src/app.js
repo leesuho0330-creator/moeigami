@@ -27,6 +27,7 @@ const SPAN_TITLES = {
   forecast: "Forecast",
   airQuality: "Air quality",
   analyst: "Exposure analyst",
+  planner: "Round-trip planner",
   critic: "Critic",
   narrative: "Narrative",
   verifier: "Verifier",
@@ -124,6 +125,7 @@ function applyPrefs() {
     }
   }
   if (prefs.daylightOnly != null) $("#daylightOnly").checked = Boolean(prefs.daylightOnly);
+  if (prefs.returnWithin != null) $("#returnWithin").value = String(prefs.returnWithin);
   if (prefs.language) $("#language").value = prefs.language;
 }
 
@@ -136,6 +138,7 @@ function readForm() {
     sensitivity: fd.get("sensitivity") || "general",
     horizonHours: Number(fd.get("horizonHours") || 24),
     daylightOnly: $("#daylightOnly").checked,
+    returnWithin: Number($("#returnWithin").value || 0),
     offline: $("#offlineMode").checked,
     language: $("#language").value || "en"
   };
@@ -309,6 +312,24 @@ function renderResult(run) {
     </div>`;
   }).join("");
 
+  const pr = run.pair;
+  const pairHtml = pr && pr.available
+    ? `<section class="panel">
+        <header class="panelhead"><h2>Go &amp; return</h2><span class="pill">home within ${pr.withinHours} h · ${pr.gapMin} min stay</span></header>
+        <div class="windows">
+          <div class="win best"><span class="rank">OUT</span>
+            <div><div class="wt">${esc(pr.out.day === "Today" ? "Today" : pr.out.day)} · ${esc(pr.out.start)}–${esc(pr.out.end)}</div><div class="wd">leave · ${esc(f.activity)} · ${f.durationMin} min</div></div>
+            <div class="ws"><strong style="color:${gradeFor(pr.out.score).color}">${num(pr.out.score)}</strong><span>${esc(pr.out.grade)} · /100</span></div></div>
+          <div class="win"><span class="rank">BACK</span>
+            <div><div class="wt">${esc(pr.back.day === "Today" ? "Today" : pr.back.day)} · ${esc(pr.back.start)}–${esc(pr.back.end)}</div><div class="wd">head home · ${esc(f.activity)} · ${f.durationMin} min</div></div>
+            <div class="ws"><strong style="color:${gradeFor(pr.back.score).color}">${num(pr.back.score)}</strong><span>${esc(pr.back.grade)} · /100</span></div></div>
+        </div>
+        <p class="muted">Combined exposure <b>${num(pr.combined)}/100</b> · away about ${Math.round(pr.awayMin / 6) / 10} h · the planner checked every departure whose return lands before ${pr.withinHours} h from now.</p>
+      </section>`
+    : pr && pr.available === false
+      ? `<section class="panel"><header class="panelhead"><h2>Go &amp; return</h2><span class="pill warn">no pair</span></header><p class="muted">No out-and-back pair fits within ${pr.withinHours} h. Try a longer return window or a shorter activity.</p></section>`
+      : "";
+
   const tl = run.analysis.timeline.slice(0, f.horizonHours);
   const bestStartMs = Date.parse(`${best.startLocal}:00Z`) - run.analysis.tzOffset * 1000;
   const bestEndMs = bestStartMs + f.durationMin * 60000;
@@ -387,6 +408,8 @@ function renderResult(run) {
           <header class="panelhead"><h2>Top windows</h2><span class="pill">${f.windows.length} ranked</span></header>
           <div class="windows">${winHtml}</div>
         </section>
+
+        ${pairHtml}
 
         <section class="panel">
           <header class="panelhead"><h2>Exposure score · next ${f.horizonHours} h</h2><span class="pill">0 = cleanest · 100 = worst</span></header>

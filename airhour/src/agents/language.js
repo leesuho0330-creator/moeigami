@@ -42,6 +42,12 @@ export function templateNarrative(facts, language = "en") {
     const summary = `${facts.city}의 ${dayText(best.day, "ko")} ${best.start}~${best.end}가 가장 좋은 시간대입니다. ${facts.activity} ${facts.durationMin}분, ${facts.sensitivity} 기준 노출 위험 ${score}/100(${best.gradeKo}). ${driverPart}`;
     const tips = [];
     if (alt) tips.push(`다음으로 좋은 시간대는 ${dayText(alt.day, "ko")} ${alt.start}~${alt.end} (${alt.score}/100)입니다.`);
+    const pr = facts.pair;
+    if (pr && pr.available) {
+      tips.push(`왕복(${pr.withinHours}시간 안에 귀가): ${dayText(pr.out.day, "ko")} ${pr.out.start}~${pr.out.end}에 나가서 ${dayText(pr.back.day, "ko")} ${pr.back.start}~${pr.back.end}에 돌아오는 조합이 가장 좋습니다(나가기 ${num(pr.out.score)}/100, 돌아오기 ${num(pr.back.score)}/100).`);
+    } else if (pr && pr.available === false) {
+      tips.push(`${pr.withinHours}시간 안에 다녀오는 왕복 조합을 찾지 못했습니다. 시간을 더 늘려 보세요.`);
+    }
     if (n(m.precip_prob) && m.precip_prob >= 40) tips.push(`강수 확률이 ${num(m.precip_prob, 0)}%입니다. 우산을 챙기세요.`);
     else if (n(m.apparent_c) && m.apparent_c <= 2) tips.push(`체감 온도가 ${num(m.apparent_c, 1)}°C입니다. 따뜻하게 입으세요.`);
     else if (n(m.uv) && m.uv >= 5) tips.push(`자외선 지수가 ${num(m.uv, 1)}입니다. 자외선 차단에 신경 쓰세요.`);
@@ -59,6 +65,12 @@ export function templateNarrative(facts, language = "en") {
   const summary = `Best window: ${best.day} ${best.start}–${best.end} in ${facts.city} — exposure risk ${score}/100 (${best.grade}) for ${facts.durationMin} min of ${facts.activity.toLowerCase()} as a ${facts.sensitivity.toLowerCase()} profile. ${driverPart}`;
   const tips = [];
   if (alt) tips.push(`Next best: ${alt.day} ${alt.start}–${alt.end} at ${alt.score}/100.`);
+  const pr = facts.pair;
+  if (pr && pr.available) {
+    tips.push(`Go & return (home within ${pr.withinHours} h): leave ${pr.out.day} ${pr.out.start}–${pr.out.end}, head back ${pr.back.day} ${pr.back.start}–${pr.back.end} — out ${num(pr.out.score)}/100, return ${num(pr.back.score)}/100.`);
+  } else if (pr && pr.available === false) {
+    tips.push(`No go-&-return pair fits within ${pr.withinHours} h — try a longer window.`);
+  }
   if (n(m.precip_prob) && m.precip_prob >= 40) tips.push(`Precipitation chance is ${num(m.precip_prob, 0)}% — take rain protection.`);
   else if (n(m.apparent_c) && m.apparent_c <= 2) tips.push(`It will feel like ${num(m.apparent_c, 1)}°C — dress in warm layers.`);
   else if (n(m.uv) && m.uv >= 5) tips.push(`UV index reaches ${num(m.uv, 1)} — use sun protection.`);
@@ -156,7 +168,8 @@ function unitFamily(rawUnit) {
 export function factFamilies(facts) {
   const m = facts.metrics || {};
   const pick = (...vals) => vals.filter(n);
-  const scores = [facts.score, facts.core, facts.personal, ...(facts.windows || []).map((w) => w.score)];
+  const pair = facts.pair && facts.pair.available ? [facts.pair.combined, facts.pair.out?.score, facts.pair.back?.score] : [];
+  const scores = [facts.score, facts.core, facts.personal, ...(facts.windows || []).map((w) => w.score), ...pair];
   return {
     ugm3: pick(m.pm2_5, m.pm10, m.ozone, m.nitrogen_dioxide, m.sulphur_dioxide, m.carbon_monoxide, facts.core),
     c: pick(m.temp_c, m.apparent_c),
