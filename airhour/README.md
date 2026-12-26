@@ -14,14 +14,38 @@ verifier that checks the story against the numbers.
 - **Source:** this folder of the repository (`moeigami/airhour`) · MIT License
 - **Runs entirely in the browser** — no account, no server, no API key required (optional LLM via Settings)
 
+## ForgeHacks December 2026 — what we added during the event
+
+AirHour was first built and submitted on **19 Dec 2026** (GenHacks · Syntax Hacks 2026 · Zyrelyx). For
+**ForgeHacks December 2026** (building window 21–27 Dec 2026 ET) we added the following on **26 Dec 2026**:
+
+- **Go & Return** — a new 10th agent, the *Round-trip planner* (`roundTripAgent` in
+  `src/agents/reasoning.js`) built on a new pure planner `findRoundTrip(timeline, opts)` in
+  `src/core/scoring.js`. It pairs an outbound window with a later return window so the user is home
+  within N hours (`returnWithin` 4–24 h) with at least `gapMin` minutes at the destination, and picks
+  the lowest combined exposure score. Shows a go / return card, plus up to 2 alternative pairs.
+- **New request options** `returnWithin` / `gapMin` — form select (Go & return · home again within),
+  `normalizeRequest`, orchestrator span `planner` (only when the option is on), and the MCP tool
+  schema (`plan_outdoor_window`).
+- **Narrative + Verifier** — the template prints the go / return pair in English and Korean, and
+  the pair's scores are added to the verifier's fact pool so LLM narratives that quote them are
+  grounded like every other claim. An impossible window logs an honest `no pair` note.
+- **Tests** — `tests/roundtrip.test.mjs` (9 cases: pairing, gap, deadline, daylight, pipeline,
+  Korean narrative, impossible window). The suite is now clock-pinned to the fixture snapshot day,
+  so **54/54 tests pass** (`node --test tests/`) whenever it runs.
+
+Everything else (scoring model, the original 9 agents, UI) is the 19 Dec build, unchanged. Live:
+https://leesuho0330-creator.github.io/moeigami/airhour/
+
 ![AirHour result screen](docs/screenshots/result.png)
 
 ## What it does
 
 1. You enter a **place** (city name or `lat,lon`), **activity** (walk · run · cycle · kids play · commute),
    **duration**, **profile** (general adult · senior · child · asthma/respiratory), a 24 h or 48 h
-   horizon, optional **daylight-only**, and the narrative language (English / 한국어).
-2. A DAG of nine small agents runs (and shows itself running):
+   horizon, optional **daylight-only**, optional **Go & Return** (home again within 4–24 h), and the
+   narrative language (English / 한국어).
+2. A DAG of ten small agents runs (and shows itself running):
 
    | # | Agent | Job |
    | --- | --- | --- |
@@ -31,17 +55,39 @@ verifier that checks the story against the numbers.
    | 4 | Air quality | 72 h hourly PM2.5, PM10, O₃, NO₂, SO₂, CO, AQI (Open-Meteo) |
    | 5 | Analyst | score every hour with the transparent exposure model, rank non-overlapping windows |
    | 6 | Critic | coverage, gaps, grid mismatch, freshness → confidence level |
-   | 7 | Narrative | write the plan from the Analyst's fact sheet (LLM if configured, else template) |
-   | 8 | Verifier | ground every unit-bearing number, block guarantee/medical wording, replace failing drafts |
-   | 9 | Memory | save profile + plan locally (`localStorage`) |
+   | 7 | Round-trip planner | *Go & Return only:* pair an outbound window with a later return window so you are home within N hours (lowest combined score) |
+   | 8 | Narrative | write the plan from the Analyst's fact sheet (LLM if configured, else template) |
+   | 9 | Verifier | ground every unit-bearing number, block guarantee/medical wording, replace failing drafts |
+   | 10 | Memory | save profile + plan locally (`localStorage`) |
 
 3. You get: the **best window**, the **top 3 windows**, a **48 h exposure timeline**, conditions for
    the start hour, tips and a caution, a **verifier badge** (e.g. “6 numeric claims grounded”), the
-   **critic's confidence**, and a full **trace** you can export as JSON.
+   **critic's confidence**, and a full **trace** you can export as JSON. With **Go & Return** on, the
+   result also shows a **go / return pair** card and a round-trip tip in the plan.
 
 Also included: a **Trace** tab (span waterfall + JSON export), a **Memory** tab (local history),
 an **offline demo mode** driven by a captured Open-Meteo snapshot, and an **MCP server** exposing
-AirHour's tools to any MCP client.
+AirHour's tools to any MCP client (`plan_outdoor_window` accepts `returnWithin` and `gapMin`).
+
+## Go & Return (added 2026-12-26)
+
+A single best window answers “when should I go?”. Most outings have to come back too — a school run,
+a market trip, an errand with a child. Pick **Go & return · home again within** 4 / 6 / 8 / 12 / 24 h
+and the Round-trip planner agent searches every departure window `out` and every later return window
+`back` that satisfy:
+
+- `back.start ≥ out.end + gapMin` (default 30 min at the destination),
+- `back.end ≤ now + withinHours` (you are home before the deadline),
+- both legs inside sunrise–sunset when **Daylight only** is ticked,
+
+and picks the pair with the lowest **combined score** = mean of the two leg scores (0–100, same model).
+It returns the best pair plus up to two alternatives, and the narrative template prints the pair
+(`leave 08:00–09:00, head back 15:00–16:00 — out 21.0/100, return 18.5/100`). All the pair's numbers
+are added to the Verifier's fact pool, so an LLM narrative that quotes them is grounded like any other
+claim. When no pair fits, the run still completes and the plan says so — no silent fallback.
+
+Pure function: `findRoundTrip(timeline, opts)` in `src/core/scoring.js`; agent: `roundTripAgent` in
+`src/agents/reasoning.js`; tests: `tests/roundtrip.test.mjs` (9 cases).
 
 ## The score (0–100)
 
@@ -82,6 +128,8 @@ python3 -m http.server 8080
 
 Turn on **Offline demo fixtures** in the form to run the whole pipeline with no network (bundled
 snapshot of Open-Meteo data for Seoul, Busan and Tokyo, captured 2026-12-18T19:16Z).
+The unit and MCP tests pin the clock to that snapshot day (`now: () => FIXED_NOW` in the tests,
+`AIRHOUR_NOW` for the MCP server) so the suite gives the same result whenever it runs.
 
 ### Optional LLM narrative
 
@@ -94,7 +142,7 @@ snapshot of Open-Meteo data for Seoul, Busan and Tokyo, captured 2026-12-18T19:1
 ### Tests and evaluation (Node ≥ 18)
 
 ```bash
-node --test tests/            # 45 unit tests (scoring, http, verifier, orchestrator, mcp)
+node --test tests/            # 54 unit tests (scoring, http, verifier, orchestrator, round-trip, mcp)
 node scripts/evaluate.mjs     # golden scenarios · fault injection · adversarial verifier · latency
 node scripts/smoke.mjs Seoul run 60 general 24 en   # one pipeline run in the terminal
 node mcp/airhour-mcp.mjs      # MCP server over stdio (set AIRHOUR_OFFLINE=1 for fixtures)

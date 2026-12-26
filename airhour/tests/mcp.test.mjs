@@ -10,7 +10,8 @@ const serverPath = path.join(here, "../mcp/airhour-mcp.mjs");
 
 function startServer() {
   const child = spawn(process.execPath, [serverPath], {
-    env: { ...process.env, AIRHOUR_OFFLINE: "1" },
+    // Pin the clock to the fixture snapshot day (2026-12-19 01:00 KST).
+    env: { ...process.env, AIRHOUR_OFFLINE: "1", AIRHOUR_NOW: "2026-12-18T16:00:00Z" },
     stdio: ["pipe", "pipe", "inherit"]
   });
   const rl = readline.createInterface({ input: child.stdout });
@@ -51,6 +52,7 @@ test("MCP server: initialize, list tools, and call tools over stdio", async () =
   assert.deepEqual(names, ["air_quality_now", "geocode_place", "plan_outdoor_window", "score_conditions"]);
   const planTool = list.result.tools.find((x) => x.name === "plan_outdoor_window");
   assert.deepEqual(planTool.inputSchema.required, ["location"]);
+  assert.ok(planTool.inputSchema.properties.returnWithin, "Go & Return option is exposed to MCP clients");
 
   // Pure tool: PM2.5 = 35 -> sub-index 45 for a general adult walking
   const scored = await request("tools/call", { name: "score_conditions", arguments: { pm2_5: 35, pm10: 20, ozone: 40, temperature_c: 15, apparent_c: 15 } });

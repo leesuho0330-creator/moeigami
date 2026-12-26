@@ -78,6 +78,16 @@
       </fieldset>
 
       <label class="check"><input type="checkbox" id="daylightOnly" /> Daylight only (sunrise–sunset)</label>
+      <label class="select">Go &amp; return · home again within
+        <select id="returnWithin">
+          <option value="0" selected>Off — single window</option>
+          <option value="4">4 h</option>
+          <option value="6">6 h</option>
+          <option value="8">8 h</option>
+          <option value="12">12 h</option>
+          <option value="24">24 h</option>
+        </select>
+      </label>
       <label class="check"><input type="checkbox" id="offlineMode" /> Offline demo fixtures (no network)</label>
 
       <label class="select">Narrative language
@@ -150,7 +160,7 @@
       </article>
       <article>
         <h3>2 · Reasoning agents</h3>
-        <p><b>Analyst</b> scores every hour with a transparent deterministic model (WHO 2021 + Korean MOE PM bands, sensitivity and ventilation multipliers, weather comfort). <b>Critic</b> checks coverage, gaps, grid match and freshness and sets a confidence level.</p>
+        <p><b>Analyst</b> scores every hour with a transparent deterministic model (WHO 2021 + Korean MOE PM bands, sensitivity and ventilation multipliers, weather comfort). <b>Critic</b> checks coverage, gaps, grid match and freshness and sets a confidence level. <b>Round-trip planner</b> (Go &amp; Return) pairs an outbound window with a later return window so you are home within N hours.</p>
       </article>
       <article>
         <h3>3 · Language agents</h3>
@@ -184,7 +194,7 @@ PM10  anchors: 0→0 · 30→15 · 80→45 · 150→75 · 300→100 µg/m³</pre
     </ul>
 
     <h3>Test &amp; evaluation</h3>
-    <p id="aboutEval" class="muted">45 unit tests cover scoring boundaries, retry/backoff/circuit-breaker behaviour, verifier violations, the orchestrator's degraded paths and the MCP server. See <code>docs/EVALUATION.md</code> in the repository.</p>
+    <p id="aboutEval" class="muted">54 unit tests cover scoring boundaries, the Go &amp; Return planner, retry/backoff/circuit-breaker behaviour, verifier violations, the orchestrator's degraded paths and the MCP server. See <code>docs/EVALUATION.md</code> in the repository.</p>
 
     <h3>Data &amp; credits</h3>
     <ul class="bullets">

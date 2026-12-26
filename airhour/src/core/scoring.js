@@ -334,6 +334,124 @@ export function findWindows(timeline, opts = {}) {
   return chosen;
 }
 
+/**
+ * Average score of a window that starts at timeline[i] and lasts durationMin.
+ * Returns null when the window would run past the end of the timeline or
+ * touch an hour without a score.
+ */
+function windowAt(timeline, i, durationMin, utcOffsetSeconds) {
+  const start = timeline[i];
+  let remaining = durationMin;
+  let idx = i;
+  let acc = 0;
+  let covered = 0;
+  while (remaining > 0 && idx < timeline.length) {
+    const take = Math.min(60, remaining);
+    const h = timeline[idx];
+    if (h.score == null) return null;
+    acc += h.score * take;
+    covered += take;
+    remaining -= take;
+    idx += 1;
+  }
+  if (covered < durationMin) return null;
+  const avg = acc / covered;
+  return {
+    startIdx: i,
+    startMs: start.epochMs,
+    endMs: start.epochMs + durationMin * 60000,
+    startLocal: epochToLocal(start.epochMs, utcOffsetSeconds),
+    endLocal: epochToLocal(start.epochMs + durationMin * 60000, utcOffsetSeconds),
+    score: Number(avg.toFixed(1)),
+    grade: gradeFor(avg)
+  };
+}
+
+/** True when [startLocal, endLocal] sits inside sunrise..sunset of that day. */
+function insideDaylight(startLocal, endLocal, daily) {
+  if (!daily || !Array.isArray(daily.sunrise) || !daily.sunrise.length) return true;
+  const dateKey = startLocal.slice(0, 10);
+  const di = (daily.time || daily.sunrise.map((s) => s.slice(0, 10))).indexOf(dateKey);
+  if (di < 0) return false;
+  return startLocal >= daily.sunrise[di] && endLocal <= daily.sunset[di];
+}
+
+/**
+ * findRoundTrip — "Go & Return" planner.
+ *
+ * A single best window answers "when should I go?". Going out and coming back
+ * is a pair of windows: the outing must end early enough that the return leg
+ * still lands home before the deadline (`withinHours` from now). This finds the
+ * pair (out, back) with the lowest combined exposure score.
+ *
+ * @param {Array} timeline  scored hours ascending (same input as findWindows)
+ * @param {object} opts
+ *   durationMin        length of each leg in minutes (15..240)
+ *   nowMs              current epoch ms
+ *   withinHours        be home again within this many hours of now (0 = off)
+ *   gapMin             minimum stay at the destination between the legs (default 30)
+ *   daylightOnly       both legs must sit inside sunrise..sunset
+ *   daily, utcOffsetSeconds
+ *   limit              how many pairs to return (default 3)
+ *
+ * @returns null when the option is off or no pair fits, otherwise
+ *   { enabled, withinHours, gapMin, deadlineMs, pairs: [{ out, back, combined, awayMin, gapMin }] }
+ */
+export function findRoundTrip(timeline, opts = {}) {
+  const {
+    durationMin = 60,
+    nowMs = Date.now(),
+    withinHours = 0,
+    gapMin = 30,
+    daylightOnly = false,
+    daily = null,
+    utcOffsetSeconds = 0,
+    limit = 3
+  } = opts;
+
+  if (!withinHours || withinHours <= 0) return null;
+  const deadlineMs = nowMs + withinHours * 3600 * 1000;
+  const gapMs = Math.max(0, gapMin) * 60000;
+
+  const legs = [];
+  for (let i = 0; i < timeline.length; i += 1) {
+    const w = windowAt(timeline, i, durationMin, utcOffsetSeconds);
+    if (!w) continue;
+    if (w.startMs < nowMs) continue;
+    if (w.endMs > deadlineMs) break;
+    if (daylightOnly && !insideDaylight(w.startLocal, w.endLocal, daily)) continue;
+    legs.push(w);
+  }
+
+  const candidates = [];
+  for (const out of legs) {
+    for (const back of legs) {
+      if (back.startMs < out.endMs + gapMs) continue;
+      const combined = Number(((out.score + back.score) / 2).toFixed(1));
+      candidates.push({
+        out,
+        back,
+        combined,
+        awayMin: Math.round((back.endMs - out.startMs) / 60000),
+        gapMin: Math.round((back.startMs - out.endMs) / 60000)
+      });
+    }
+  }
+  if (!candidates.length) return null;
+
+  candidates.sort((a, b) => a.combined - b.combined || a.out.startMs - b.out.startMs || a.back.startMs - b.back.startMs);
+
+  const chosen = [];
+  for (const c of candidates) {
+    if (chosen.length >= limit) break;
+    // one pair per departure time: the best return for that departure is already first
+    if (chosen.some((p) => p.out.startMs === c.out.startMs)) continue;
+    chosen.push(c);
+  }
+
+  return { enabled: true, withinHours, gapMin: Math.max(0, gapMin), deadlineMs, pairs: chosen };
+}
+
 /** Build the hourly timeline from merged rows. */
 export function buildTimeline(rows, opts = {}) {
   const horizonHours = opts.horizonHours ?? 48;

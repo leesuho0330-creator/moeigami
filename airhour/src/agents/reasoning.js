@@ -11,7 +11,7 @@
 
 import {
   ACTIVITY, SENSITIVITY, POLLUTANTS, POLLUTANT_BY_KEY,
-  buildTimeline, findWindows, epochToLocal, hhmm, dayLabel, scoreHour
+  buildTimeline, findWindows, findRoundTrip, epochToLocal, hhmm, dayLabel, scoreHour
 } from "../core/scoring.js";
 import { AgentError } from "./data.js";
 
@@ -149,6 +149,69 @@ export function analystAgent({ request, geo, forecast, air, nowMs }) {
     notes: [
       `${timeline.length} hours scored · best ${hhmm(best.startLocal)}–${hhmm(best.endLocal)} (${best.score})`,
       degraded ? "weather-only: air quality unavailable" : `driver ${facts.driver}`
+    ]
+  };
+}
+
+/**
+ * roundTripAgent — the "Go & Return" planner (added 2026-12-26).
+ *
+ * When the request asks to be home again within N hours, the best single
+ * window is not enough: the outing has to end with time for the return leg.
+ * This agent pairs an outbound window with a later return window so that
+ * (a) the stay lasts at least `gapMin` minutes, (b) the return ends before
+ * now + N hours, and (c) the combined exposure score is as low as possible.
+ */
+export function roundTripAgent({ request, analysis, daily = null, nowMs }) {
+  const withinHours = Number(request.returnWithin) || 0;
+  const gapMin = request.gapMin ?? 30;
+  if (!withinHours) return { result: null, notes: ["round trip off"] };
+
+  const plan = findRoundTrip(analysis.timeline, {
+    durationMin: request.durationMin,
+    nowMs,
+    withinHours,
+    gapMin,
+    daylightOnly: request.daylightOnly,
+    daily,
+    utcOffsetSeconds: analysis.tzOffset,
+    limit: 3
+  });
+
+  if (!plan) {
+    return {
+      result: { enabled: true, available: false, withinHours, gapMin },
+      notes: [`no go-&-return pair fits within ${withinHours} h`]
+    };
+  }
+
+  const fmt = (w) => ({
+    day: dayLabel(w.startLocal, analysis.todayLocal),
+    start: hhmm(w.startLocal),
+    end: hhmm(w.endLocal),
+    startLocal: w.startLocal,
+    endLocal: w.endLocal,
+    date: w.startLocal.slice(0, 10),
+    score: w.score,
+    grade: w.grade.label,
+    gradeKo: w.grade.ko
+  });
+
+  const [best, ...rest] = plan.pairs;
+  return {
+    result: {
+      enabled: true,
+      available: true,
+      withinHours,
+      gapMin: plan.gapMin,
+      out: fmt(best.out),
+      back: fmt(best.back),
+      combined: best.combined,
+      awayMin: best.awayMin,
+      alternatives: rest.map((p) => ({ out: fmt(p.out), back: fmt(p.back), combined: p.combined }))
+    },
+    notes: [
+      `leave ${hhmm(best.out.startLocal)}–${hhmm(best.out.endLocal)} · back ${hhmm(best.back.startLocal)}–${hhmm(best.back.endLocal)} · combined ${best.combined}`
     ]
   };
 }

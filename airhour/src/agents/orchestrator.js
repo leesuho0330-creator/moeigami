@@ -18,7 +18,7 @@
 
 import { ACTIVITY, SENSITIVITY } from "../core/scoring.js";
 import { AgentError, geocodeAgent, forecastAgent, airQualityAgent } from "./data.js";
-import { analystAgent, critiqueAgent } from "./reasoning.js";
+import { analystAgent, critiqueAgent, roundTripAgent } from "./reasoning.js";
 import { narrativeAgent, verifierAgent } from "./language.js";
 
 export function normalizeRequest(input = {}) {
@@ -35,8 +35,11 @@ export function normalizeRequest(input = {}) {
   const horizonHours = Number(input.horizonHours) === 48 ? 48 : 24;
   const language = input.language === "ko" ? "ko" : "en";
   const daylightOnly = Boolean(input.daylightOnly);
+  // Go & Return (2026-12-26): 0 = off, otherwise "be home again within N hours".
+  const returnWithin = Math.min(48, Math.max(0, Math.round(Number(input.returnWithin) || 0)));
+  const gapMin = Math.min(480, Math.max(0, Math.round(Number(input.gapMin) || 30)));
 
-  return { location: rawLocation, activity, durationMin, sensitivity, horizonHours, language, daylightOnly };
+  return { location: rawLocation, activity, durationMin, sensitivity, horizonHours, language, daylightOnly, returnWithin, gapMin };
 }
 
 export function createOrchestrator({ http, llm, memory, now = () => Date.now(), emit = () => {} } = {}) {
@@ -62,6 +65,7 @@ export function createOrchestrator({ http, llm, memory, now = () => Date.now(), 
       analysis: null,
       facts: null,
       critique: null,
+      pair: null,
       narrative: null,
       verification: null,
       memory: null,
@@ -199,7 +203,18 @@ export function createOrchestrator({ http, llm, memory, now = () => Date.now(), 
     );
     record.critique = cOut.result;
 
+    /* 5b ── Round-trip planner (only when "home again within N h" is asked for) */
+    if (request.returnWithin > 0) {
+      const pOut = await step(
+        { name: "planner", title: "Round-trip planner", role: "Pair the outing with a return window" },
+        async () => roundTripAgent({ request, analysis, daily: fOut.result.daily ?? null, nowMs: startedAt }),
+        { critical: false }
+      );
+      record.pair = pOut?.result || null;
+    }
+
     const facts = { ...analysis.facts, confidence: cOut.result.confidence };
+    if (record.pair) facts.pair = record.pair;
     record.facts = facts;
 
     /* 6 ── Narrative (LLM or template; never fatal) */
